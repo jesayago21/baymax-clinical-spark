@@ -1,0 +1,39 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Databases, Vector Indexes & Runtime Artifacts
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/qdrant_storage/
+data/*.pkl
+logs/*.log
+logs/*.jsonl
+
+# Models & Training Outputs (never commit weights)
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+training/outputs/
+runs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
