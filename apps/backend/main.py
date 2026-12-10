@@ -1,0 +1,193 @@
+"""API FastAPI principal de Baymax Clinical Assistant (DGX Spark).
+
+Arranque en el DGX Spark:
+    uv run uvicorn apps.backend.main:app --host 0.0.0.0 --port 8000 --reload
+"""
+
+from __future__ import annotations
+
+import os
+import urllib.request
+from pathlib import Path
+from typing import Any, Literal
+
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
+from pydantic import BaseModel, Field
+
+from apps.backend.orchestrator.agent import BaymaxClinicalOrchestrator
+from apps.backend.security.session_auth import (
+    SessionAuthError,
+    SessionRole,
+    create_session_token,
+    verify_session_token,
+)
+from apps.backend.vision.schemas import StudyType
+from apps.mcp_servers.clinica_db.seed_data import resolve_db_path
+from apps.mcp_servers.clinica_db.service import (
+    check_pharmacy_availability_impl,
+    get_patient_profile_impl,
+    schedule_priority_appointment_impl,
+)
+
+app = FastAPI(
+    title="Baymax Clinical Assistant API (DGX Spark)",
+    version="0.1.0",
+    description="Backend Zero-Trust con LLM local + LoRA, Visión Qwen3-VL, RAG Híbrido y MCPs.",
+)
+
+orchestrator = BaymaxClinicalOrchestrator()
+
+
+class SessionLoginRequest(BaseModel):
+    patient_id: str = Field(..., examples=["P-001"])
+    role: SessionRole = "patient"
+    assigned_patient_ids: list[str] | None = None
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    requested_patient_id: str | None = None
+    save_soap_draft: bool = False
+    auto_schedule_specialty: str | None = None
+
+
+class AppointmentRequest(BaseModel):
+    specialty: str = Field(..., min_length=3, max_length=80)
+    priority: Literal["CRITICA", "ALTA", "MEDIA", "BAJA"] = "MEDIA"
+    reason_summary: str = Field(..., min_length=5, max_length=500)
+
+
+def _extract_bearer(authorization: str | None) -> str:
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Falta header Authorization: Bearer <session_token>.")
+    return authorization.split(" ", 1)[1].strip()
+
+
+def _probe_url(url: str) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=2) as resp:  # noqa: S310
+            return 200 <= resp.status < 300
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@app.post("/auth/session")
+def create_session(req: SessionLoginRequest) -> dict[str, Any]:
+    """Emite un token HMAC-SHA256 vinculado estrictamente al paciente seleccionado."""
+    try:
+        token = create_session_token(
+            req.patient_id,
+            role=req.role,
+            assigned_patient_ids=req.assigned_patient_ids,
+        )
+        claims = verify_session_token(token)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    orchestrator.audit.log_event(
+        "AUTH_SESSION_CREATED",
+        {"role": claims.role},
+        patient_id=claims.patient_id,
+        session_id=claims.session_id,
+    )
+    prof = get_patient_profile_impl(token)
+    return {
+        "ok": True,
+        "session_token": token,
+        "session_id": claims.session_id,
+        "patient_id": claims.patient_id,
+        "role": claims.role,
+        "profile_preview": prof.get("profile") if prof.get("ok") else None,
+    }
+
+
+@app.post("/chat")
+def clinical_chat(
+    req: ChatRequest,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    token = _extract_bearer(authorization)
+    return orchestrator.handle_clinical_turn(
+        session_token=token,
+        user_message=req.message,
+        requested_patient_id=req.requested_patient_id,
+        save_soap_draft=req.save_soap_draft,
+        auto_schedule_specialty=req.auto_schedule_specialty,
+    )
+
+
+@app.post("/vision/analyze")
+async def vision_analyze(
+    study_type: StudyType = Form(...),
+    message: str = Form("Analiza esta imagen clínica y genera una orientación con nota SOAP."),
+    save_soap_draft: bool = Form(False),
+    file: UploadFile = File(...),
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    token = _extract_bearer(authorization)
+    image_bytes = await file.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="La imagen subida está vacía.")
+    return orchestrator.handle_clinical_turn(
+        session_token=token,
+        user_message=message,
+        vision_bytes=image_bytes,
+        study_type=study_type,
+        save_soap_draft=save_soap_draft,
+    )
+
+
+@app.get("/pharmacy")
+def pharmacy_lookup(query: str) -> dict[str, Any]:
+    return check_pharmacy_availability_impl(query)
+
+
+@app.post("/appointments")
+def book_appointment(
+    req: AppointmentRequest,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    token = _extract_bearer(authorization)
+    try:
+        verify_session_token(token)
+    except SessionAuthError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return schedule_priority_appointment_impl(
+        token,
+        specialty=req.specialty,
+        priority=req.priority,
+        reason_summary=req.reason_summary,
+    )
+
+
+@app.get("/audit/logs")
+def get_audit_logs(limit: int = 40) -> dict[str, Any]:
+    return {
+        "ok": True,
+        "entries": orchestrator.audit.read_recent(limit=limit),
+    }
+
+
+@app.get("/audit/verify")
+def verify_audit() -> dict[str, Any]:
+    return orchestrator.audit.verify_chain()
+
+
+@app.get("/health")
+def health_check() -> dict[str, Any]:
+    llm_root = os.getenv("LLM_BASE_URL", "http://127.0.0.1:8080/v1").replace("/v1", "")
+    vlm_root = os.getenv("VLM_BASE_URL", "http://127.0.0.1:8081/v1").replace("/v1", "")
+    qdrant_root = os.getenv("QDRANT_URL", "http://127.0.0.1:6333").rstrip("/")
+    db_file = Path(resolve_db_path())
+
+    return {
+        "ok": True,
+        "vision_mode": os.getenv("VISION_MODE", "mock"),
+        "services": {
+            "llm_baymax_8080": _probe_url(f"{llm_root}/health"),
+            "vlm_qwen_8081": _probe_url(f"{vlm_root}/health"),
+            "qdrant_6333": _probe_url(f"{qdrant_root}/healthz"),
+            "clinica_sqlite_ready": db_file.exists(),
+        },
+        "audit_chain": orchestrator.audit.verify_chain(),
+    }
