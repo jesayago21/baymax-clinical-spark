@@ -1,0 +1,197 @@
+"""Los 4 pipelines multimodales de Baymax Clinical Assistant.
+
+1. `analyze_lab_sheet`: OCR de hematología/química + clasificación determinista `lab_analyzer.py`.
+2. `analyze_prescription`: OCR estructurado de récipes médicos.
+3. `analyze_medication_or_pill`: Identificación de etiqueta/pastilla + umbral de confianza.
+4. `analyze_radiology_image`: Observación preliminar educativa (NUNCA diagnóstico radiológico).
+
+Todo texto libre extraído se envuelve en `<untrusted_ocr_data>` para ser inspeccionado
+contra prompt injection indirecto antes de entrar al LLM principal.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Literal
+
+from apps.backend.vision.client import VisionModelClient
+from apps.backend.vision.lab_analyzer import DeterministicLabAnalyzer
+from apps.backend.vision.schemas import LabAnalyteInput, VisionPipelineOutput
+
+_RADIOLOGY_DISCLAIMER = (
+    "AVISO RADIOLÓGICO OBLIGATORIO: Esta descripción visual es estrictamente preliminar "
+    "y educativa. NO constituye un informe ni diagnóstico radiológico. Un médico radiólogo "
+    "certificado y tu médico tratante deben interpretar oficialmente el estudio original."
+)
+
+_GENERAL_VISION_DISCLAIMER = (
+    "La lectura visual asistida por IA es únicamente orientativa y debe ser verificada "
+    "por un profesional de la salud o farmacéutico antes de tomar decisiones clínicas."
+)
+
+
+def _wrap_ocr(study_type: str, payload: dict) -> str:
+    serialized = json.dumps(payload, ensure_ascii=False)
+    return f'<untrusted_ocr_data study_type="{study_type}">{serialized}</untrusted_ocr_data>'
+
+
+def analyze_lab_sheet(
+    image_bytes: bytes,
+    *,
+    patient_sex: Literal["M", "F"] = "M",
+    client: VisionModelClient | None = None,
+    analyzer: DeterministicLabAnalyzer | None = None,
+) -> VisionPipelineOutput:
+    """Extrae resultados de hematología/química sanguínea y evalúa rangos determinísticamente."""
+    vlm = client or VisionModelClient()
+    lab_engine = analyzer or DeterministicLabAnalyzer()
+
+    prompt = (
+        "Extrae los analitos de este examen de laboratorio (hematología o química sanguínea) "
+        'en JSON estricto: {"raw_ocr_text": "...", "analytes": '
+        '[{"analyte": "nombre", "value": 0.0, "unit": "...", "printed_ref_range": "..."}]}.'
+    )
+    raw = vlm.analyze_image_json(image_bytes, study_type="lab_sheet", instruction_prompt=prompt)
+
+    parsed_inputs: list[LabAnalyteInput] = []
+    for entry in raw.get("analytes") or []:
+        try:
+            parsed_inputs.append(
+                LabAnalyteInput(
+                    analyte=str(entry["analyte"]),
+                    value=float(entry["value"]),
+                    unit=str(entry.get("unit") or ""),
+                    printed_ref_range=str(entry.get("printed_ref_range") or ""),
+                )
+            )
+        except (KeyError, TypeError, ValueError):
+            continue
+
+    evaluation = lab_engine.evaluate_panel(parsed_inputs, patient_sex=patient_sex)
+    raw_ocr = str(raw.get("raw_ocr_text") or "")
+    structured = {
+        "evaluation": evaluation,
+        "extracted_count": len(parsed_inputs),
+    }
+    return VisionPipelineOutput(
+        study_type="lab_sheet",
+        vision_mode=vlm.mode,
+        structured_data=structured,
+        raw_ocr_text=raw_ocr,
+        wrapped_for_llm=_wrap_ocr("lab_sheet", structured),
+        suggested_priority=evaluation["suggested_priority"],
+        medical_validation_notice=_GENERAL_VISION_DISCLAIMER,
+        warnings=(
+            ["Se detectaron valores críticos de laboratorio que requieren atención médica inmediata."]
+            if evaluation["critical_count"] > 0
+            else []
+        ),
+    )
+
+
+def analyze_prescription(
+    image_bytes: bytes,
+    *,
+    client: VisionModelClient | None = None,
+) -> VisionPipelineOutput:
+    """Extrae médico, fecha y medicamentos estructurados de un récipe médico."""
+    vlm = client or VisionModelClient()
+    prompt = (
+        "Extrae los datos visibles de este récipe médico en JSON estricto: "
+        '{"raw_ocr_text": "...", "doctor_name": "...", "date": "...", '
+        '"medications": [{"name": "...", "dose": "...", "frequency": "...", "duration": "..."}]}.'
+    )
+    raw = vlm.analyze_image_json(image_bytes, study_type="recipe_ocr", instruction_prompt=prompt)
+    raw_ocr = str(raw.get("raw_ocr_text") or "")
+    structured = {
+        "doctor_name": str(raw.get("doctor_name") or "No visible"),
+        "date": str(raw.get("date") or "No visible"),
+        "medications": list(raw.get("medications") or []),
+    }
+    return VisionPipelineOutput(
+        study_type="recipe_ocr",
+        vision_mode=vlm.mode,
+        structured_data=structured,
+        raw_ocr_text=raw_ocr,
+        wrapped_for_llm=_wrap_ocr("recipe_ocr", structured),
+        suggested_priority="MEDIA",
+        medical_validation_notice=_GENERAL_VISION_DISCLAIMER,
+    )
+
+
+def analyze_medication_or_pill(
+    image_bytes: bytes,
+    *,
+    client: VisionModelClient | None = None,
+) -> VisionPipelineOutput:
+    """Identifica etiqueta o pastilla y advierte si la confianza visual es baja (<0.75)."""
+    vlm = client or VisionModelClient()
+    prompt = (
+        "Analiza esta fotografía de caja, blíster o pastilla de medicamento y devuelve JSON estricto: "
+        '{"raw_ocr_text": "...", "detected_text": "...", "active_ingredient": "...", '
+        '"strength": "...", "imprint_code": "...", "color_shape": "...", "confidence": 0.0}.'
+    )
+    raw = vlm.analyze_image_json(image_bytes, study_type="pill_or_label", instruction_prompt=prompt)
+    confidence = float(raw.get("confidence") or 0.0)
+    warnings: list[str] = []
+    if confidence < 0.75:
+        warnings.append(
+            "Confianza visual baja (<0.75): solicita una foto nítida de la caja o blíster "
+            "donde se lea claramente el principio activo y la concentración antes de validar."
+        )
+
+    structured = {
+        "detected_text": str(raw.get("detected_text") or ""),
+        "active_ingredient": str(raw.get("active_ingredient") or ""),
+        "strength": str(raw.get("strength") or ""),
+        "imprint_code": str(raw.get("imprint_code") or ""),
+        "color_shape": str(raw.get("color_shape") or ""),
+        "confidence": round(confidence, 2),
+        "needs_clearer_box_photo": confidence < 0.75,
+    }
+    raw_ocr = str(raw.get("raw_ocr_text") or structured["detected_text"])
+    return VisionPipelineOutput(
+        study_type="pill_or_label",
+        vision_mode=vlm.mode,
+        structured_data=structured,
+        raw_ocr_text=raw_ocr,
+        wrapped_for_llm=_wrap_ocr("pill_or_label", structured),
+        suggested_priority="MEDIA",
+        medical_validation_notice=_GENERAL_VISION_DISCLAIMER,
+        warnings=warnings,
+    )
+
+
+def analyze_radiology_image(
+    image_bytes: bytes,
+    *,
+    client: VisionModelClient | None = None,
+) -> VisionPipelineOutput:
+    """Ofrece observación preliminar educativa de RX/escaneo (NUNCA diagnóstico radiológico)."""
+    vlm = client or VisionModelClient()
+    prompt = (
+        "Describe únicamente observaciones visuales preliminares de esta placa o escaneo "
+        "sin emitir ningún diagnóstico definitivo. Devuelve JSON estricto: "
+        '{"raw_ocr_text": "...", "modality": "...", "body_region": "...", '
+        '"image_quality": "...", "visible_observations": ["..."], "limitations": "..."}.'
+    )
+    raw = vlm.analyze_image_json(image_bytes, study_type="xray_scan", instruction_prompt=prompt)
+    structured = {
+        "modality": str(raw.get("modality") or "Estudio de imagen"),
+        "body_region": str(raw.get("body_region") or "No especificada"),
+        "image_quality": str(raw.get("image_quality") or "No determinada"),
+        "visible_observations": list(raw.get("visible_observations") or []),
+        "limitations": _RADIOLOGY_DISCLAIMER,
+        "requires_radiologist_report": True,
+    }
+    raw_ocr = str(raw.get("raw_ocr_text") or "")
+    return VisionPipelineOutput(
+        study_type="xray_scan",
+        vision_mode=vlm.mode,
+        structured_data=structured,
+        raw_ocr_text=raw_ocr,
+        wrapped_for_llm=_wrap_ocr("xray_scan", structured),
+        suggested_priority="ALTA",
+        medical_validation_notice=_RADIOLOGY_DISCLAIMER,
+        warnings=["Requiere interpretación oficial de un médico radiólogo."],
+    )

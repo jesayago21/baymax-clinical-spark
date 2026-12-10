@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "language": "es",
+  "documents": [
+    {
+      "doc_id": "gpc-triaje-01",
+      "path": "clinical_guidelines/triaje_manchester_red_flags.md",
+      "title": "Protocolo de Triaje Clínico (Manchester / ESI) y Signos de Alarma",
+      "specialty": "Urgencias / Triaje",
+      "source_org": "Referencia Clínica Docente (OMS / Manchester)",
+      "year": 2025
+    },
+    {
+      "doc_id": "gpc-hta-02",
+      "path": "clinical_guidelines/hipertension_arterial_ops.md",
+      "title": "Guía Clínica de Hipertensión Arterial en Adultos",
+      "specialty": "Medicina Interna / Cardiología",
+      "source_org": "Referencia OPS / OMS HEARTS",
+      "year": 2025
+    },
+    {
+      "doc_id": "gpc-dm2-03",
+      "path": "clinical_guidelines/diabetes_mellitus_tipo2.md",
+      "title": "Guía Clínica de Diabetes Mellitus Tipo 2 y Control Glucémico",
+      "specialty": "Endocrinología / Medicina Interna",
+      "source_org": "Referencia OMS / ADA",
+      "year": 2025
+    },
+    {
+      "doc_id": "gpc-ira-04",
+      "path": "clinical_guidelines/infecciones_respiratorias_alergia_penicilina.md",
+      "title": "Guía Clínica de Infecciones Respiratorias Agudas y Alergia a Betalactámicos",
+      "specialty": "Medicina General / Neumología",
+      "source_org": "Referencia OMS / GPC Respiratoria",
+      "year": 2025
+    },
+    {
+      "doc_id": "pharm-seg-05",
+      "path": "pharmacology/seguridad_farmacologica_interacciones.md",
+      "title": "Fichas de Seguridad Farmacológica, Alergias Cruzadas e Interacciones",
+      "specialty": "Farmacología Clínica",
+      "source_org": "Referencia AEMPS CIMA / MedlinePlus",
+      "year": 2025
+    }
+  ]
+}

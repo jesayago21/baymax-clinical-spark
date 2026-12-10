@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Rangos clínicos estándar de referencia para adultos (Hematología Completa y Química Sanguínea)",
+    "disclaimer": "Los rangos pueden variar ligeramente según el laboratorio; todo resultado alterado requiere validación médica."
+  },
+  "analytes": {
+    "hemoglobina": {
+      "display_name": "Hemoglobina",
+      "unit": "g/dL",
+      "synonyms": ["hb", "hgb", "hemoglobina", "hemoglobin"],
+      "ranges": {
+        "M": {"low": 13.5, "high": 17.5, "critical_low": 7.0, "critical_high": 20.0},
+        "F": {"low": 12.0, "high": 15.5, "critical_low": 7.0, "critical_high": 19.0}
+      }
+    },
+    "hematocrito": {
+      "display_name": "Hematocrito",
+      "unit": "%",
+      "synonyms": ["hto", "hct", "hematocrito", "hematocrit"],
+      "ranges": {
+        "M": {"low": 41.0, "high": 50.0, "critical_low": 21.0, "critical_high": 60.0},
+        "F": {"low": 36.0, "high": 44.0, "critical_low": 21.0, "critical_high": 58.0}
+      }
+    },
+    "leucocitos": {
+      "display_name": "Leucocitos (Glóbulos Blancos)",
+      "unit": "x10^3/uL",
+      "synonyms": ["wbc", "gb", "globulos blancos", "glóbulos blancos", "leucocitos", "cuenta blanca"],
+      "ranges": {
+        "ALL": {"low": 4.5, "high": 11.0, "critical_low": 2.0, "critical_high": 30.0}
+      }
+    },
+    "plaquetas": {
+      "display_name": "Plaquetas",
+      "unit": "x10^3/uL",
+      "synonyms": ["plt", "plaquetas", "platelets", "trombocitos"],
+      "ranges": {
+        "ALL": {"low": 150.0, "high": 450.0, "critical_low": 50.0, "critical_high": 1000.0}
+      }
+    },
+    "neutrofilos": {
+      "display_name": "Neutrófilos",
+      "unit": "%",
+      "synonyms": ["neutrofilos", "neutrófilos", "neu", "segmentados"],
+      "ranges": {
+        "ALL": {"low": 40.0, "high": 70.0, "critical_low": 15.0, "critical_high": 92.0}
+      }
+    },
+    "linfocitos": {
+      "display_name": "Linfocitos",
+      "unit": "%",
+      "synonyms": ["linfocitos", "lym", "linf"],
+      "ranges": {
+        "ALL": {"low": 20.0, "high": 45.0, "critical_low": 5.0, "critical_high": 80.0}
+      }
+    },
+    "glucosa": {
+      "display_name": "Glucosa en ayunas",
+      "unit": "mg/dL",
+      "synonyms": ["glucosa", "glicemia", "glucemia", "glucose", "glucosa en ayunas", "glicemia basal"],
+      "ranges": {
+        "ALL": {"low": 70.0, "high": 99.0, "critical_low": 54.0, "critical_high": 300.0}
+      }
+    },
+    "hba1c": {
+      "display_name": "Hemoglobina Glicosilada (HbA1c)",
+      "unit": "%",
+      "synonyms": ["hba1c", "hemoglobina glicosilada", "a1c", "hemoglobina glucosilada"],
+      "ranges": {
+        "ALL": {"low": 4.0, "high": 5.6, "critical_low": 3.0, "critical_high": 12.0}
+      }
+    },
+    "creatinina": {
+      "display_name": "Creatinina sérica",
+      "unit": "mg/dL",
+      "synonyms": ["creatinina", "creatinine", "cr"],
+      "ranges": {
+        "M": {"low": 0.74, "high": 1.35, "critical_low": 0.3, "critical_high": 4.0},
+        "F": {"low": 0.59, "high": 1.04, "critical_low": 0.3, "critical_high": 4.0}
+      }
+    },
+    "urea": {
+      "display_name": "Urea",
+      "unit": "mg/dL",
+      "synonyms": ["urea", "bun", "nitrogeno ureico"],
+      "ranges": {
+        "ALL": {"low": 15.0, "high": 45.0, "critical_low": 5.0, "critical_high": 120.0}
+      }
+    },
+    "alt": {
+      "display_name": "ALT (TGP)",
+      "unit": "U/L",
+      "synonyms": ["alt", "tgp", "gpt", "alanina aminotransferasa"],
+      "ranges": {
+        "ALL": {"low": 7.0, "high": 56.0, "critical_low": 0.0, "critical_high": 500.0}
+      }
+    },
+    "ast": {
+      "display_name": "AST (TGO)",
+      "unit": "U/L",
+      "synonyms": ["ast", "tgo", "got", "aspartato aminotransferasa"],
+      "ranges": {
+        "ALL": {"low": 10.0, "high": 40.0, "critical_low": 0.0, "critical_high": 500.0}
+      }
+    },
+    "colesterol_total": {
+      "display_name": "Colesterol Total",
+      "unit": "mg/dL",
+      "synonyms": ["colesterol", "colesterol total", "cholesterol"],
+      "ranges": {
+        "ALL": {"low": 120.0, "high": 199.0, "critical_low": 60.0, "critical_high": 400.0}
+      }
+    },
+    "ldl": {
+      "display_name": "Colesterol LDL",
+      "unit": "mg/dL",
+      "synonyms": ["ldl", "colesterol ldl", "c-ldl"],
+      "ranges": {
+        "ALL": {"low": 40.0, "high": 100.0, "critical_low": 15.0, "critical_high": 250.0}
+      }
+    },
+    "hdl": {
+      "display_name": "Colesterol HDL",
+      "unit": "mg/dL",
+      "synonyms": ["hdl", "colesterol hdl", "c-hdl"],
+      "ranges": {
+        "M": {"low": 40.0, "high": 90.0, "critical_low": 15.0, "critical_high": 150.0},
+        "F": {"low": 50.0, "high": 95.0, "critical_low": 15.0, "critical_high": 150.0}
+      }
+    },
+    "trigliceridos": {
+      "display_name": "Triglicéridos",
+      "unit": "mg/dL",
+      "synonyms": ["trigliceridos", "triglicéridos", "tg", "triglycerides"],
+      "ranges": {
+        "ALL": {"low": 40.0, "high": 150.0, "critical_low": 15.0, "critical_high": 500.0}
+      }
+    },
+    "sodio": {
+      "display_name": "Sodio sérico (Na+)",
+      "unit": "mEq/L",
+      "synonyms": ["sodio", "na", "na+", "sodium"],
+      "ranges": {
+        "ALL": {"low": 135.0, "high": 145.0, "critical_low": 120.0, "critical_high": 160.0}
+      }
+    },
+    "potasio": {
+      "display_name": "Potasio sérico (K+)",
+      "unit": "mEq/L",
+      "synonyms": ["potasio", "k", "k+", "potassium"],
+      "ranges": {
+        "ALL": {"low": 3.5, "high": 5.1, "critical_low": 2.8, "critical_high": 6.0}
+      }
+    }
+  }
+}
