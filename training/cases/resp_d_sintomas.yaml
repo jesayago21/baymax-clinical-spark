@@ -1,0 +1,170 @@
+sin01:
+  r: "Suena molesto, Pedro, pero por lo que cuentas no veo señales de alarma. Mocos, estornudos y tos son síntomas típicos de un resfrío, y pueden durar de 10 a 14 días {resfrío secc. 3}.\n\nPara sentirte mejor: descansa, toma bastante líquido y lávate las manos seguido para no contagiar. Si quieres tomar algo para los síntomas, pregúntale antes al farmacéutico.\n\nPide que te vean si la fiebre pasa de 3 días, si la tos dura más de 2 o 3 semanas o si mejoras y luego empeoras. Si te cuesta respirar o te duele el pecho, ve a urgencias."
+  s: "Congestión nasal, estornudos y tos leve desde hace 2 días."
+  a: "Síntomas respiratorios altos recientes, sin signos de alarma referidos."
+  p: "Reposo, líquidos y vigilancia. Consultar si hay fiebre de más de 3 días, dificultad respiratoria o empeoramiento."
+sin02:
+  r: "Lamento que te sientas así, Miguel. La fiebre suele ser señal de que tu cuerpo está combatiendo una infección {fiebre secc. 1}, y con dolor en todo el cuerpo lo más frecuente es que sea un virus, como el de la gripe. Con un solo día de síntomas aún no se puede saber cuál.\n\nHoy: reposo, líquidos a cada rato y tómate la temperatura cada 6 horas. **Evita la aspirina y el ibuprofeno** hasta que se descarte dengue.\n\nConsulta en uno o dos días si la fiebre sigue. Ve a urgencias si tienes dolor fuerte de barriga, vómitos que no paran, sangrado, manchas en la piel, rigidez en el cuello o mucho sueño."
+  s: "Fiebre de 38 °C y dolor corporal desde anoche."
+  o: "Temperatura referida 38 °C"
+  a: "Síndrome febril reciente sin signos de alarma referidos."
+  p: "Reposo, hidratación, control de temperatura y evitar AINEs. Consulta en 24 a 48 horas si persiste."
+sin03:
+  r: "Vamos a actuar rápido, Valentina. Esas lucecitas pueden ser el aura que aparece antes o durante una migraña {migraña secc. 4}.\n\nAhora mismo:\n- Acuéstate en un cuarto oscuro y silencioso, con un paño frío en la frente.\n- Toma agua y deja las pantallas.\n- Si tu médico ya te indicó un medicamento para las crisis, tómalo como te dijo: funciona mejor al principio {migraña secc. 6}.\n\nRecuerda que **no puedes tomar dipirona**.\n\nVe a urgencias si el dolor es repentino y el peor de tu vida, si las luces no se van en una hora, o si tienes debilidad, confusión o problemas para hablar."
+  s: "Inicio de crisis con fotopsias, similar a migrañas previas."
+  a: "Posible aura en paciente con migraña conocida, sin signos de alarma referidos."
+  p: "Reposo en ambiente oscuro, tratamiento de crisis ya indicado y vigilar síntomas neurológicos. Evitar dipirona."
+sin04:
+  r: "Eso que describes coincide con el reflujo que ya tienes, Héctor: pasa más cuando uno come mucho o se acuesta pronto después de comer {reflujo secc. 1}.\n\nPrueba estos días:\n- Cena temprano y en porciones pequeñas; espera unas 3 horas antes de acostarte.\n- Eleva la cabecera de la cama.\n- Toma el omeprazol en ayunas, como está indicado.\n\nSi sigue a pesar del tratamiento, pide cita en uno o dos días para que lo ajusten.\n\nOjo: si el dolor **aprieta**, se va al brazo o la mandíbula, o viene con sudor, náuseas o falta de aire, no pienses en acidez. Ve a urgencias."
+  s: "Ardor retroesternal y regurgitación ácida al acostarse tras la cena."
+  a: "Síntomas compatibles con su reflujo conocido, sin signos de alarma cardíaca referidos."
+  p: "Medidas posturales y de alimentación, continuar omeprazol y consulta en 24 a 48 horas si persiste."
+sin05:
+  r: "Qué mala noche, Pedro. Lo más importante ahora es **no deshidratarte**. Toma sorbos pequeños de suero oral cada pocos minutos; si vomitas, espera diez minutos y vuelve a empezar. Cuando lo toleres, come cosas suaves.\n\nLa diarrea suele durar uno o dos días y quitarse sola {diarrea secc. 1}. No tomes medicinas para cortarla sin preguntar.\n\nQue te vean hoy si no retienes ni el agua, orinas muy poco, tienes mucha sed o mareo. Ve a urgencias con sangre en las heces o en el vómito, fiebre alta o dolor fuerte de barriga."
+  s: "Tres vómitos y diarrea desde la madrugada."
+  a: "Cuadro digestivo agudo de pocas horas, con riesgo de deshidratación."
+  p: "Suero oral en sorbos, dieta suave y vigilar signos de deshidratación. Consulta si dura más de 2 días."
+sin06:
+  r: "Es muy incómodo, Daniela, y tiene solución. El ardor y las ganas frecuentes de orinar pueden indicar una infección urinaria, que se confirma con un examen de orina {urinarias secc. 1}.\n\nPide cita para hoy o mañana y no tomes antibióticos que tengas en casa. Cuando te atiendan, recuerda decir que eres **alérgica a la penicilina** y si hay posibilidad de embarazo.\n\nMientras tanto, toma agua y no aguantes las ganas de orinar.\n\nVe a urgencias si tienes fiebre, escalofríos, vómitos o dolor en la espalda a la altura de los riñones."
+  s: "Ardor al orinar y aumento de la frecuencia."
+  a: "Síntomas urinarios bajos, sin fiebre referida. Alergia a penicilina relevante para el tratamiento."
+  p: "Consulta en 24 a 48 horas con examen de orina. Hidratación y no automedicarse."
+sin07:
+  r: "Pásala a valoración médica **hoy**. Según nuestro protocolo, el ardor al orinar en el embarazo es prioridad alta aunque no haya fiebre {triaje secc. 4}.\n\nMientras espera:\n- Temperatura, tensión y pulso.\n- Deja lista la recolección de orina, por si el médico pide examen y cultivo.\n- Pregunta por contracciones, dolor lumbar, sangrado, pérdida de líquido y si siente los movimientos del bebé.\n\nNo tiene alergias registradas; confírmaselo, porque influye en el tratamiento. Si aparece fiebre, escalofríos o contracciones, avisa al médico de inmediato."
+  s: "Ardor al orinar, sin fiebre. Embarazo de 24 semanas."
+  a: "Síntomas urinarios en el embarazo; requieren valoración el mismo día."
+  p: "Valoración médica hoy, signos vitales, muestra de orina y búsqueda de signos de alarma obstétrica."
+sin08:
+  r: "Con 152/96 en dos tomas está en rango de hipertensión estadio 2 {hipertensión arterial secc. 1}, y la explicación más probable es que lleva una semana sin losartán. Debe verlo el médico **hoy**.\n\nAntes de que pase:\n- Pregunta por dolor de pecho, falta de aire, visión borrosa, dolor de cabeza fuerte o debilidad. Si hay alguno, es urgencia.\n- Averigua **por qué** la dejó: ¿costo, olvido, mareos, se sentía bien? Eso cambia la solución.\n- Repite la toma tras 5 minutos de reposo.\n\nQue no tome dosis dobles para compensar. El médico dirá cómo retomarla."
+  s: "Una semana sin tomar losartán."
+  o: "PA 152/96 en dos tomas"
+  a: "Presión arterial elevada con abandono reciente del tratamiento."
+  p: "Valoración médica hoy, repetir la toma, explorar la causa del abandono y descartar síntomas de alarma."
+sin09:
+  r: "**Es una emergencia: avisa al médico ya y pásala a urgencias.** 186/122 es rango de crisis hipertensiva {hipertensión arterial secc. 1}, y el dolor de cabeza fuerte puede indicar que está afectando al cerebro.\n\nMientras llega el médico:\n1. Sentada o semisentada, en calma y **acompañada**.\n2. Repite la PA en el otro brazo; pulso, saturación y glucosa capilar, porque toma glibenclamida.\n3. Busca cara torcida, debilidad, problemas para hablar o ver, dolor de pecho o falta de aire, y anota la hora de inicio.\n\nNo le des captopril extra ni otro medicamento sin orden médica: bajar la presión de golpe también es peligroso."
+  s: "Dolor de cabeza fuerte."
+  o: "PA 186/122"
+  a: "Crisis hipertensiva con síntoma neurológico; descartar daño agudo."
+  p: "Atención médica inmediata, monitoreo, glucosa capilar y vigilancia neurológica. Sin medicación extra sin orden."
+sin10:
+  r: "Me alegra que el inhalador te ayudara, María. Los silbidos son un síntoma del asma {asma secc. 4}, y que aparezcan al despertar conviene tomarlo como un aviso.\n\nHoy evita el humo, el polvo y el ejercicio fuerte, y lleva el salbutamol contigo. No te saltes la budesonida. Anota cuántas veces usas el de rescate: si lo necesitas varias veces por semana, tu tratamiento de control quizá deba ajustarse. Pide cita en uno o dos días si se repite.\n\nVe a urgencias si el inhalador no te alivia, si te cuesta hablar o si los labios se ven morados."
+  s: "Sibilancias al despertar que cedieron con salbutamol."
+  a: "Síntomas de asma con respuesta al inhalador de rescate; control por evaluar."
+  p: "Continuar budesonida, registrar el uso de rescate y consulta en 24 a 48 horas si se repite."
+sin11:
+  r: "Debe ser muy desagradable, Sofía. Sentir que todo da vueltas se llama vértigo, y puede empeorar al mover la cabeza {vértigo secc. 1}. Las causas suelen ser benignas, pero hay que examinarte para saber cuál es.\n\nPide consulta para mañana o pasado. Mientras tanto, gira y levántate despacio, siéntate un momento antes de pararte, y no manejes ni subas escaleras sola durante los episodios.\n\nVe a urgencias si además tienes dolor de cabeza fuerte, visión doble, debilidad, problemas para hablar o caminar, o si te desmayas."
+  s: "Sensación de giro al mover la cabeza en la cama."
+  a: "Vértigo relacionado con la posición, sin signos neurológicos referidos."
+  p: "Consulta en 24 a 48 horas, movimientos lentos y prevención de caídas."
+sin12:
+  r: "Le pasa a muchísima gente, Pedro, y suele durar algunos días o semanas {espalda secc. 1}. Lo más probable es un esfuerzo muscular.\n\nLo que ayuda:\n- **Sigue moviéndote** con suavidad; pasar el día en cama no acelera la mejoría.\n- Calor local 15 minutos, varias veces al día.\n- No cargues peso. Cuando vuelvas a hacerlo, dobla las rodillas y pega la carga al cuerpo.\n\nSi en una semana no mejora, pide cita. Ve a urgencias si pierdes fuerza o sensibilidad en las piernas, no controlas la orina, o tienes fiebre."
+  s: "Dolor lumbar tras levantar cajas."
+  a: "Dolor lumbar agudo asociado a esfuerzo, sin signos de alarma referidos."
+  p: "Actividad suave, calor local y evitar cargas. Consulta si no mejora en una semana."
+sin13:
+  r: "Qué bueno que respiras bien, Miguel. Las ronchas que pican son urticaria, y suelen deberse a una reacción alérgica a una comida o un medicamento {urticaria secc. 1}. Los camarones son un buen sospechoso.\n\n**No comas más camarones ni otros mariscos** hasta que te evalúe un médico; pide cita en uno o dos días. No tomes loratadina extra por tu cuenta. Y no te quedes solo en las próximas horas, porque una reacción puede empeorar.\n\nLlama a emergencias de inmediato si se te hinchan los labios, la lengua o la garganta, te falta el aire, te mareas o empiezas a vomitar."
+  s: "Ronchas con picazón tras comer camarones. Niega dificultad respiratoria."
+  a: "Urticaria tras ingesta de mariscos; posible alergia alimentaria por confirmar."
+  p: "Evitar mariscos, acompañamiento, vigilar signos de anafilaxia y consulta en 24 a 48 horas."
+sin14:
+  r: "Entiendo que sea frustrante, Camila. El cansancio y la caída del cabello pueden aparecer cuando la tiroides no está bien controlada, y tu historia dice que tu dosis todavía está en ajuste. También pueden tener otras causas, como falta de hierro.\n\nPide cita en estos días. El médico puede revisar tu TSH y decidir si hace falta algún otro examen.\n\nMientras tanto, toma la levotiroxina todos los días en ayunas y **no cambies la dosis por tu cuenta**. Anota si has olvidado alguna.\n\nConsulta antes si sientes palpitaciones, dolor de pecho, mucha somnolencia o desánimo intenso."
+  s: "Cansancio persistente y caída de cabello a pesar de dormir bien."
+  a: "Fatiga y alopecia en paciente con hipotiroidismo en ajuste de dosis."
+  p: "Consulta en 24 a 48 horas, valorar TSH y otras causas. Mantener la dosis actual."
+sin15:
+  r: "Ana, vale la pena revisarlo pronto. Con anemia, la sangre lleva menos oxígeno y el cuerpo lo nota al hacer esfuerzo; aun así, la falta de aire también puede tener otras causas {problemas respiratorios secc. 1}, y hay que descartarlas.\n\nPide que te vean mañana a más tardar y pregunta si toca repetir la hemoglobina. Sube las escaleras con calma, con pausas, y sigue con tu hierro. Piensa si has tenido reglas muy abundantes o heces negras y pegajosas: cuéntaselo al médico.\n\nVe a urgencias si te falta el aire **en reposo**, te duele el pecho, se te acelera mucho el corazón o te desmayas."
+  s: "Falta de aire al subir escaleras, ausente en reposo."
+  a: "Disnea de esfuerzo en paciente con anemia en tratamiento."
+  p: "Consulta en 24 horas, valorar control de hemoglobina e interrogar pérdidas de sangre."
+sin16:
+  r: "Dos semanas durmiendo tan poco agotan a cualquiera, Sofía. El insomnio de corta duración es común, y las causas más frecuentes son el estrés y las preocupaciones {insomnio secc. 2}. ¿Cambió algo en tu vida por esos días?\n\nPrueba esta semana: misma hora para acostarte y levantarte, nada de café después del mediodía, celular fuera de la cama y un rato tranquilo antes de dormir. Estos hábitos suelen aliviar el insomnio agudo {insomnio secc. 7}.\n\nNo tomes pastillas para dormir sin indicación. Pide cita si sigue igual o te afecta de día. Y si aparecen tristeza profunda o ideas de hacerte daño, busca ayuda hoy mismo."
+  s: "Duerme menos de 4 horas por noche desde hace 2 semanas."
+  a: "Insomnio de corta duración, causa por precisar."
+  p: "Higiene del sueño, evitar automedicación y consulta para evaluar causas y estado de ánimo."
+sin17:
+  r: "Gracias por contarlo, Daniela. Sentir el corazón acelerado antes de un examen puede ser una reacción normal al estrés {ansiedad secc. 1}. Pero si la angustia te acompaña **todo el día**, mereces ayuda, no solo aguantar.\n\nPide una cita en estos días. El médico puede revisar las palpitaciones y orientarte; hay tratamientos que funcionan. Mientras tanto: respira lento, soltando el aire en el doble de tiempo, baja el café y las bebidas energéticas, y habla con alguien de confianza.\n\nVe a urgencias si tienes dolor de pecho, te desmayas o el corazón no se calma en reposo. Y si piensas en hacerte daño, pide ayuda de inmediato."
+  s: "Angustia diaria y palpitaciones durante exámenes universitarios."
+  a: "Síntomas de ansiedad con palpitaciones situacionales, por evaluar."
+  p: "Consulta en 24 a 48 horas, técnicas de respiración, reducir cafeína y red de apoyo."
+sin18:
+  r: "Lo siento mucho, Andrés. Perder el trabajo es un golpe duro, y dos meses sin ganas de nada no es flojera ni debilidad: es algo que se puede tratar.\n\nMe gustaría que te viera un médico en uno o dos días. Cuéntale cómo duermes, cómo comes y si has dejado de disfrutar las cosas. También dile si se te han pasado la metformina o la atorvastatina, porque el desánimo a veces hace que uno se descuide.\n\nHoy, un paso pequeño: llama a alguien que te haga bien.\n\nY quiero preguntarte algo con cariño: **¿has pensado en hacerte daño o en que no vale la pena vivir?** Si es así, llama al 911 o ve a una emergencia ahora; no tienes que pasar por esto solo."
+  s: "Desánimo y pérdida de interés desde hace 2 meses, tras perder el empleo."
+  a: "Ánimo bajo persistente por evaluar; riesgo de autolesión pendiente de explorar."
+  p: "Consulta en 24 a 48 horas, explorar ideas de autolesión, red de apoyo y adherencia al tratamiento."
+sin19:
+  r: "José, es importante que lo digas. El entumecimiento u hormigueo en los pies puede aparecer cuando la glucosa está alta {glucosa en la sangre secc. 3}. Hay otras causas posibles, incluida la falta de alguna vitamina, así que un médico debe examinarte.\n\nPide cita en uno o dos días y lleva tus registros de glucosa. Desde hoy, **revísate los pies cada noche**: busca heridas, ampollas o cambios de color. No camines descalzo ni uses agua muy caliente, porque podrías quemarte sin sentirlo.\n\nVe el mismo día si encuentras una herida, y a urgencias si pierdes fuerza en una pierna o el entumecimiento es repentino en un solo lado."
+  s: "Hormigueo nocturno en ambos pies."
+  a: "Parestesias en los pies en paciente con diabetes en control irregular."
+  p: "Consulta en 24 a 48 horas con examen de pies, control de glucosa y cuidado diario."
+sin20:
+  r: "**Que lo vea el médico cuanto antes, hoy mismo.** Un dolor que empieza en el ombligo y pasa abajo a la derecha es prioridad alta en nuestro protocolo {triaje secc. 4}, porque puede requerir cirugía.\n\nMientras tanto:\n- **Nada de comer ni beber**, y ningún analgésico sin orden médica.\n- Temperatura, pulso, tensión y saturación.\n- Pregunta hora de inicio, vómitos, última comida, última evacuación, cirugías previas y alergias.\n- Que esté en la posición que menos le duela, con alguien cerca.\n\nAvisa de inmediato si el dolor se vuelve insoportable, el abdomen se pone duro, hay fiebre alta, palidez o mareo."
+  s: "Dolor que migró del ombligo a la parte baja derecha del abdomen, 7/10, con náuseas."
+  a: "Dolor abdominal localizado con signos de prioridad alta; causa por definir."
+  p: "Valoración médica hoy, ayuno, signos vitales y vigilancia de empeoramiento."
+sin21:
+  r: "Avisa al médico ahora; con dolor 9/10 necesita atención **hoy, entre los primeros**. El dolor abdominal puede venir de muchos órganos {abdominal secc. 1}, y que baje a la ingle orienta a revisar las vías urinarias, pero eso lo define el médico.\n\nMientras espera:\n- Signos vitales, con temperatura: **fiebre más este dolor lo convierte en urgencia**.\n- Pregunta por sangre en la orina, ardor, vómitos, episodios previos y último control de riñones.\n- Guarda una muestra de orina si puede darla.\n- Recuerda al médico que toma metformina, por si pide un estudio con contraste o un antiinflamatorio."
+  s: "Dolor en el costado derecho irradiado a la ingle, 9/10, sin posición de alivio."
+  a: "Dolor intenso en flanco derecho, causa por definir."
+  p: "Valoración médica prioritaria, signos vitales, muestra de orina y alivio del dolor según orden médica."
+sin22:
+  r: "Trátalo como **sospecha de dengue** hasta que el médico lo valore: fiebre alta, dolor detrás de los ojos y zona con casos encajan {dengue secc. 3}.\n\nHaz esto:\n- Tensión, pulso, temperatura e hidratación.\n- Busca signos de gravedad: dolor fuerte de barriga, vómitos repetidos, sangrado de nariz o encías, manchas, mucho sueño o irritabilidad. Con **uno solo**, avisa de inmediato.\n- **Nada de ibuprofeno ni aspirina** {dengue secc. 5}.\n- Ofrécele líquidos y deja avisado que quizá pidan hemograma.\n\nExplícale que el riesgo puede aumentar cuando baja la fiebre, así que debe volver si empeora en ese momento."
+  s: "Fiebre de 3 días y dolor retroocular. Vive en zona con casos de dengue."
+  o: "Temperatura 39.2 °C"
+  a: "Síndrome febril con sospecha de dengue, sin signos de gravedad referidos."
+  p: "Valoración médica en 24 horas como máximo, hidratación, evitar AINEs, posible hemograma y vigilancia de alarma."
+sin23:
+  r: "Debe doler bastante, Daniela. La garganta muy roja con puntos blancos y fiebre puede verse en infecciones por estreptococo {estreptococo secc. 4}, aunque algunos virus se ven igual. Por eso hace falta que te examinen, quizá con una prueba rápida.\n\nPide cita para hoy o mañana. **No tomes amoxicilina ni antibióticos guardados**: eres alérgica a la penicilina, y díselo a quien te atienda.\n\nMientras tanto, líquidos tibios o fríos, caramelos para la garganta y no compartas vasos.\n\nVe a urgencias si no puedes tragar ni la saliva, te cuesta respirar o abrir la boca, o se te hincha el cuello."
+  s: "Dolor de garganta intenso, fiebre y puntos blancos en la faringe."
+  a: "Faringitis con exudado referido; origen bacteriano o viral por definir. Alergia a penicilina."
+  p: "Consulta en 24 horas, valorar prueba para estreptococo e hidratación. No automedicar antibióticos."
+sin24:
+  r: "Puede pasar cuando la presión baja al ponerse de pie, Carmen, y los mareos están entre los efectos frecuentes del amlodipino {amlodipino 4.8}. Lo que más me preocupa es que te caigas.\n\nLevántate en tres pasos: siéntate derecha, espera un minuto y párate apoyada. Toma agua durante el día. Si tienes tensiómetro, mide la presión sentada y luego de pie, y lleva los números a tu médico en uno o dos días. No dejes la pastilla por tu cuenta.\n\nComo tuviste una úlcera, fíjate en las heces: si son **negras**, o te desmayas, tienes dolor de pecho o debilidad en un lado, ve a urgencias."
+  s: "Mareo al ponerse de pie."
+  a: "Mareo postural; posible efecto del amlodipino, descartar otras causas."
+  p: "Medir presión sentada y de pie, prevenir caídas y consulta en 24 a 48 horas."
+sin25:
+  r: "Dale cita para **mañana, o pasado a más tardar**. Una tos de una semana suele ser aguda {tos secc. 1}, pero tiene 76 años y toma warfarina, así que no conviene dejarlo esperar.\n\nAntes de colgar, pregúntale:\n- ¿Le falta el aire, le duele el pecho, tiene fiebre o está confundido?\n- ¿La flema tiene sangre?\n- ¿Tomó algún antibiótico o jarabe nuevo?\n\nSi contesta que sí a las dos primeras, no lo agendes: pásalo a enfermería o indícale ir a urgencias. Dile que no tome medicinas para la tos sin consultar, por la warfarina, y que traiga sus cajas."
+  s: "Tos con flema desde hace una semana."
+  a: "Tos aguda en paciente de 76 años anticoagulado."
+  p: "Cita en 24 a 48 horas, descartar signos de alarma por teléfono y evitar automedicación."
+sin26:
+  r: "Puedes agendarla en las próximas **24 a 48 horas**. El dolor de cabeza es muy común {dolor de cabeza secc. 1}, y con 5/10 desde ayer no hay por sí solo un dato de urgencia.\n\nHazle estas preguntas rápidas antes de confirmar:\n- ¿Empezó de golpe o es el peor de su vida?\n- ¿Tiene fiebre, cuello rígido, visión borrosa, debilidad o problemas para hablar?\n- ¿Se golpeó la cabeza?\n\nUn solo «sí» y la pasas a enfermería ahora. Si todo es «no», confirma la cita y dile que llame de nuevo si el dolor aumenta."
+  s: "Dolor de cabeza desde ayer, 5/10."
+  a: "Cefalea moderada; signos de alarma pendientes de preguntar."
+  p: "Interrogar signos de alarma. Si no hay ninguno, cita en 24 a 48 horas."
+sin27:
+  r: "Luis, necesitas que te vean **hoy**. Orinar menos y tener hinchados los pies son cambios que pueden aparecer cuando los riñones están funcionando peor {filtración glomerular secc. 3}, y tú ya tienes enfermedad renal.\n\nVen a la clínica o ve a un centro de salud hoy. Lleva tus medicinas; el médico seguramente pedirá creatinina y potasio. Cuéntale si tuviste vómitos, diarrea o si tomaste algún antiinflamatorio.\n\nNo uses ibuprofeno ni naproxeno, ni sales de potasio. No cambies el enalapril ni el amlodipino hasta que te lo indiquen.\n\nSi te falta el aire, no orinas nada, estás confundido o sientes palpitaciones, ve a **urgencias ya**."
+  s: "Hinchazón de pies y disminución de la orina."
+  a: "Posible empeoramiento de la función renal en paciente con enfermedad renal crónica."
+  p: "Valoración médica hoy con creatinina y potasio. Evitar AINEs y sales de potasio."
+sin28:
+  r: "Es una molestia muy frecuente en el embarazo, Lucía, y hay formas de aliviarla. Come porciones pequeñas varias veces al día, evita lo frito, lo picante y el chocolate, espera 2 o 3 horas antes de acostarte y duerme con la cabecera elevada.\n\nAntes de tomar un antiácido o cualquier medicina, **habla con tu obstetra** {embarazo secc. 2}. Hay opciones para embarazadas, y te dirá cuál te conviene.\n\nLlama el mismo día si el dolor es fuerte en la boca del estómago o bajo las costillas derechas, sobre todo con dolor de cabeza, luces en la vista o hinchazón de la cara."
+  s: "Acidez persistente durante el embarazo."
+  a: "Acidez en gestante de 24 semanas, sin signos de alarma referidos."
+  p: "Medidas de alimentación y postura. Consultar a obstetricia antes de usar medicamentos."
+sin29:
+  r: "José, esa combinación hay que mirarla pronto: mucha sed y orinar a cada rato son síntomas de **glucosa alta** {hiperglucemia secc. 4}, y tu diabetes venía con control irregular.\n\nMídete la glucosa ahora si puedes y anota el resultado. Toma agua, evita jugos y refrescos, y no te saltes la metformina. Pide que te vean mañana a más tardar; si la medida sale más alta de lo que te suele marcar, ven hoy.\n\nVe a **urgencias** si el aparato marca «HI» o si tienes vómitos, dolor de barriga, respiración rápida, mucho sueño o confusión."
+  s: "Sed constante y orina 4 veces por la noche."
+  a: "Síntomas compatibles con hiperglucemia en paciente con diabetes."
+  p: "Medir glucosa hoy, hidratación con agua y consulta en 24 horas; antes si la medida sale más alta de lo habitual."
+sin30:
+  r: "Nos pasa a muchos, Héctor, y con un par de trucos mejora. Tienes solo dos pastillas, así que es fácil armar una rutina:\n\n- **Omeprazol:** en ayunas. Déjalo junto al cepillo de dientes.\n- **Atorvastatina:** en la noche. Ponla en la mesa de noche, con una alarma diaria en el celular.\n\nUn pastillero con los días de la semana te ayuda a saber de un vistazo si ya la tomaste.\n\nSi olvidas una, no tomes el doble al día siguiente; sigue con tu horario. Y si las dejas porque te caen mal o por el costo, dilo en tu próxima cita: también tiene arreglo."
+sin31:
+  r: "Haces bien en estar pendiente, Pedro. La mayoría se recupera sola, pero la gripe puede complicarse con bronquitis, sinusitis o **neumonía** {gripe secc. 4}.\n\nConsulta pronto si la fiebre dura más de 3 días, o si ya estabas mejor y **vuelves a empeorar**.\n\nVe a urgencias si notas:\n- Falta de aire o dolor en el pecho.\n- Confusión o mucho sueño.\n- Vómitos que no paran u orinar muy poco.\n- Labios morados.\n\nMientras tanto, quédate en casa, descansa y toma líquidos. ¿Tienes alguno de esos síntomas ahora?"
+sin32:
+  r: "Buena idea, Ana: la comida acompaña muy bien al tratamiento. Alimentos con bastante hierro {hierro en la dieta secc. 2}:\n\n- Carnes magras, aves y mariscos.\n- Lentejas, frijoles y guisantes.\n- Espinacas, nueces y pasas.\n- Cereales fortificados.\n\nAcompáñalos con algo rico en vitamina C, como naranja, guayaba o limón, que ayuda a aprovechar el hierro. Deja el café, el té y la leche para otro momento.\n\nEso sí: la dieta **no reemplaza** tu sulfato ferroso. Sigue con él hasta que el médico te diga, aunque te sientas mejor."
+sin33:
+  r: "Dolor 8/10 y vómito: que la vea el médico **hoy**. Aunque parezca su migraña de siempre, confirma que no haya algo distinto.\n\n1. **Alergia a dipirona (metamizol):** márcalo bien visible; se usa mucho para este dolor.\n2. Signos vitales y temperatura.\n3. Pregunta si empezó de golpe, si hay fiebre, cuello rígido, debilidad, confusión o visión alterada. Con un «sí», avisa de inmediato.\n4. Qué tomó, cuánto y a qué hora.\n\nMientras espera, cuarto oscuro y silencioso, con paño frío en la frente {migraña secc. 6}, y agua en sorbos si la tolera."
+  s: "Migraña de 6 horas, 8/10, con un vómito. Refiere que es similar a las previas."
+  a: "Crisis de migraña intensa en paciente conocida; signos de alarma por descartar. Alergia a dipirona."
+  p: "Valoración médica hoy, ambiente oscuro, registro de analgésicos tomados y evitar metamizol."
+sin34:
+  r: "Es normal que varíe, Carlos; lo que cuenta es medirla siempre igual:\n\n1. Sin café, cigarro ni ejercicio en la media hora anterior, y con la vejiga vacía.\n2. Siéntate 5 minutos tranquilo, con la espalda apoyada y los pies en el suelo.\n3. Brazo descubierto, apoyado a la altura del corazón.\n4. No hables mientras mide.\n5. Toma dos medidas con un minuto de diferencia y anota ambas, con fecha y hora.\n\nHazlo mañana y noche por una semana y lleva el registro a tu cita. También puedes traer tu aparato para compararlo con el de la clínica.\n\nSi te marca **180/120 o más**, o tienes dolor de pecho, falta de aire o visión borrosa, ve a urgencias."
+sin35:
+  r: "Esa es la mejor pregunta que puedes hacer, Sofía, porque **sí se puede retrasar o prevenir** con cambios de vida {prediabetes secc. 5}:\n\n- Baja algo de peso si tienes sobrepeso; no hace falta que sea mucho ni rápido.\n- Muévete con regularidad. Caminar a paso vivo cuenta.\n- Llena medio plato de vegetales y cambia los refrescos por agua.\n\nElige un solo cambio para esta semana, el que te resulte más fácil, y súmale otro después.\n\nTu último control fue en junio, así que pide una cita para repetir los exámenes. El médico puede decirte si además necesitas algún medicamento."
+sin36:
+  r: "Su asma **no está controlada**: necesitar el salbutamol más de dos veces por semana, o despertarse de noche, obliga a reevaluar {salbutamol 4.4}. La saturación de 96% tranquiliza por ahora, pero debe verla el médico en 24 horas; hoy si puedes adelantarla.\n\nDéjale preparado:\n- Cuántas inhalaciones usa al día y desde cuándo aumentó.\n- Si cumple la budesonida cada 12 horas. Obsérvala usar ambos inhaladores.\n- Desencadenantes: humo, mascotas, gripe. Y si tomó algún **antiinflamatorio**, porque es alérgica.\n\nSi al hablar se fatiga, la saturación empieza a bajar o el salbutamol no le alivia, es una urgencia."
+  s: "Tos nocturna 3 veces por semana y uso diario de salbutamol."
+  o: "Saturación de oxígeno 96%"
+  a: "Asma no controlada, sin dificultad respiratoria grave en este momento."
+  p: "Valoración médica en 24 horas, revisar técnica y adherencia, y vigilar signos de crisis."

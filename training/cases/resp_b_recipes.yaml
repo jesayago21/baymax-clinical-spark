@@ -1,0 +1,181 @@
+rec01:
+  r: "**No se lo entregues todavía.** Carlos tiene registrada alergia a la penicilina y a la amoxicilina, y el récipe incluye justamente amoxicilina 500 mg. La ficha la contraindica en personas alérgicas a cualquier penicilina {amoxicilina 4.3}.\n\nQué hacer ahora:\n1. Retén la amoxicilina y **llama a la Dra. Inés Polanco** para que indique otra opción.\n2. Pregúntale a Carlos qué le pasó la vez que reaccionó y anótalo.\n3. El paracetamol del mismo récipe no tiene alertas en su perfil.\n\nA él puedes decirle: *«Vimos que eres alérgico a este antibiótico. Vamos a confirmar uno seguro para ti antes de que te vayas.»*"
+  s: "Presenta récipe con amoxicilina 500 mg y paracetamol 500 mg."
+  a: "Amoxicilina contraindicada por alergia registrada a penicilina."
+  p: "Retener la amoxicilina, contactar a la médica que prescribe y documentar la reacción previa."
+rec02:
+  r: "Hay una **alerta alta**: claritromicina con la warfarina que ya toma puede subir el INR y causar una hemorragia grave {claritromicina 4.4}.\n\nAntes de entregarlo:\n- **Llama al Dr. Luis Paredes** y dile que el paciente está anticoagulado con warfarina 5 mg. Él decide si cambia el antibiótico o si lo mantiene con controles de INR.\n- Pregunta a Roberto por moretones, sangrado de encías, orina roja o heces negras, y la fecha de su último INR.\n- Que no suspenda la warfarina por su cuenta.\n\nHay 18 unidades en farmacia, pero la disponibilidad no resuelve la alerta."
+  s: "Trae récipe de claritromicina 500 mg por bronquitis."
+  a: "Interacción de gravedad alta entre claritromicina y warfarina; riesgo de sangrado."
+  p: "No entregar hasta confirmar con el médico. Verificar último INR e interrogar sangrados."
+rec03:
+  r: "No lo compres todavía, María. El naproxeno pertenece al mismo grupo que el ibuprofeno y la aspirina, y tú tienes **alergia registrada a esos medicamentos**. Su ficha indica que no debe usarse si has tenido reacciones a otros antiinflamatorios {naproxeno 4.3}. Además tienes asma, lo que hace más importante evitarlo.\n\nLlama al Dr. Omar Silva, cuéntale de tu alergia y pídele otra opción para el tobillo. Mientras tanto, reposo y la pierna en alto.\n\nSi ya tomaste una y notas ronchas, hinchazón de labios o falta de aire, ve a urgencias de inmediato."
+  s: "Dolor de tobillo. Trae récipe de naproxeno 500 mg."
+  a: "Naproxeno contraindicado por alergia registrada a AINEs, en paciente con asma."
+  p: "No iniciar naproxeno. Contactar al médico que lo indicó para una alternativa."
+rec04:
+  r: "Te lo leo, Pedro. Según el récipe de la Dra. Inés Polanco:\n\n- **Ibuprofeno 400 mg:** una cada 8 horas, por 5 días. Es para el dolor y la inflamación. Si tienes el estómago sensible, tómalo con comida {ibuprofeno 4.2}.\n- **Omeprazol 20 mg:** una en ayunas, por 5 días. Reduce la acidez del estómago.\n\nHay existencia de ambas en la farmacia de la clínica. Confirma con el farmacéutico que esta lectura coincide con el papel original, porque la hice a partir de una foto.\n\nDeja el ibuprofeno y consulta si tienes dolor fuerte de estómago, heces negras o ronchas."
+  s: "Solicita ayuda para entender su récipe."
+  a: "Récipe de ibuprofeno y omeprazol sin alertas en su perfil."
+  p: "Confirmar la lectura con farmacia y seguir la indicación médica. Vigilar molestias digestivas."
+rec05:
+  r: "Sí, hay algo que ajustar: **el hierro reduce la absorción de la levotiroxina**, así que no deben tomarse juntos {levotiroxina 4.5}.\n\nNo es motivo para negar el tratamiento. Explícale esto:\n- La levotiroxina va primero, en ayunas y con agua.\n- El hierro va en otro momento del día. Nuestro protocolo pide separarlos {seguridad farmacológica secc. 3}; el intervalo exacto confírmalo con el Dr. Paredes o el farmacéutico.\n\nAnota en la historia que empieza hierro, porque puede influir en su próxima TSH."
+  s: "Trae récipe de sulfato ferroso 300 mg; ya toma levotiroxina."
+  a: "Interacción moderada: el hierro disminuye la absorción de la levotiroxina."
+  p: "Separar las tomas, confirmar el intervalo con el médico y vigilar la TSH en el control."
+rec06:
+  r: "Sí hay, Andrés: 18 unidades de claritromicina 500 mg, con récipe. Pero **no la retires todavía**.\n\nTú tomas atorvastatina, y la claritromicina aumenta su cantidad en la sangre, con riesgo de daño en los músculos {atorvastatina 4.4}. Llama hoy al Dr. Omar Silva y dile que tomas atorvastatina 20 mg y metformina; él decidirá si cambia el antibiótico o qué hacer con la otra pastilla.\n\nNo suspendas nada por tu cuenta. Si ya las tomaste juntas y tienes dolor muscular fuerte, debilidad u orina muy oscura, ve a urgencias."
+  s: "Pregunta por disponibilidad de claritromicina 500 mg."
+  a: "Interacción de gravedad alta entre claritromicina y atorvastatina."
+  p: "Contactar al médico antes de iniciar el antibiótico. Vigilar dolor muscular u orina oscura."
+rec07:
+  r: "Hiciste bien en preguntar, Daniela. La azitromicina **no es una penicilina**: pertenece a otro grupo, los macrólidos, que los médicos usan como alternativa en personas alérgicas como tú {seguridad farmacológica secc. 2}. En tu perfil no aparece ninguna alerta con ella.\n\nEl récipe dice 500 mg una vez al día por 3 días. Complétalo tal como está y avisa a la Dra. Polanco de tu alergia, por si no la tenía anotada. En la farmacia hay existencia.\n\nComo con cualquier medicina nueva, si te salen ronchas, se te hincha la cara o te cuesta respirar, ve a urgencias."
+  s: "Pregunta si puede tomar azitromicina siendo alérgica a la penicilina."
+  a: "Azitromicina sin alerta registrada; no pertenece al grupo de las penicilinas."
+  p: "Seguir la indicación médica y confirmar que la médica conoce la alergia."
+rec08:
+  r: "Avisa al Dr. Omar Silva **antes de entregarlo**. Puntos para la llamada:\n\n1. **Enfermedad renal crónica:** los antiinflamatorios como el naproxeno pueden empeorar la función renal.\n2. **Toma enalapril:** con naproxeno aumenta el riesgo de daño renal {naproxeno 4.5} y puede perder efecto sobre la tensión.\n3. Son 10 días de tratamiento, no una toma aislada.\n\nPídele una alternativa para la lumbalgia. A Luis pregúntale si ya está tomando algún antiinflamatorio por su cuenta y si ha orinado menos. De todos modos, el naproxeno está agotado en farmacia; **no lo cambies por ibuprofeno**, porque es del mismo grupo."
+  s: "Lumbalgia. Trae récipe de naproxeno 500 mg por 10 días."
+  a: "Naproxeno desaconsejado por enfermedad renal crónica y por interacción con enalapril."
+  p: "No entregar; contactar al médico para una alternativa e interrogar uso previo de AINEs."
+rec09:
+  r: "Sí, una **alerta alta**: la claritromicina junto con la glibenclamida que ya toma puede causar una bajada importante de azúcar {claritromicina 4.4}. También toma captopril, que puede sumar a ese efecto.\n\nNo se lo entregues hasta hablar con la Dra. Inés Polanco. Ella decide si cambia el antibiótico o si lo mantiene con controles de glucosa.\n\nMientras tanto:\n- Mídele la glucosa ahora.\n- Repásale los avisos: temblor, sudor frío, hambre, mareo o confusión. Si aparecen, debe tomar azúcar y pedir ayuda.\n- Recuérdale no saltarse comidas."
+  s: "Trae récipe de claritromicina 250 mg."
+  a: "Interacción de gravedad alta: claritromicina con glibenclamida, riesgo de hipoglucemia."
+  p: "Retener la entrega, contactar a la médica, medir glucosa y educar sobre síntomas de alarma."
+rec10:
+  r: "Valentina, **no la tomes**. El metamizol es la misma dipirona, y tú tienes alergia registrada a ese medicamento. Su ficha lo contraindica en ese caso {metamizol 4.3}.\n\nLlama a la emergencia donde te lo indicaron o consulta hoy con un médico para que te dé otra opción para la migraña. Diles claramente: «soy alérgica a la dipirona». Mientras tanto, descansa en un lugar oscuro y silencioso.\n\nSi ya tomaste una y notas ronchas, hinchazón, mareo o falta de aire, ve a urgencias ahora."
+  s: "Migraña. Trae récipe de metamizol 575 mg de una emergencia."
+  a: "Metamizol contraindicado por alergia registrada a dipirona."
+  p: "No iniciar. Solicitar alternativa médica hoy y dejar visible la alergia en su historia."
+rec11:
+  r: "Héctor, no encontré ninguna alerta entre la amoxicilina y las pastillas que tienes registradas, omeprazol y atorvastatina. Eso es tranquilizador, aunque mi lista no cubre todas las combinaciones: confírmalo con el farmacéutico al retirarla.\n\nEl récipe indica 500 mg cada 8 horas por 7 días. Trata de respetar el horario y no la dejes antes aunque te sientas mejor, salvo que el médico te lo diga.\n\n¿Alguna vez has reaccionado a la penicilina? No tienes alergias registradas; si te pasó, avisa antes de empezar. Con ronchas, hinchazón o falta de aire, ve a urgencias."
+  s: "Pregunta si puede combinar amoxicilina con su medicación habitual."
+  a: "Sin alertas registradas entre amoxicilina, omeprazol y atorvastatina."
+  p: "Seguir el récipe, confirmar con farmacia y descartar alergia previa a penicilinas."
+rec12:
+  r: "Sí, hay una **interacción moderada con la warfarina**. Con amoxicilina se han descrito aumentos del INR {amoxicilina-ácido clavulánico 4.5}, y además le van a sacar una muela, que es un procedimiento que sangra.\n\nHaz esto antes de entregarla:\n1. Confirma que **el odontólogo sabe que toma warfarina**.\n2. Avisa al cardiólogo o médico tratante para que indique cuándo controlar el INR.\n3. No le digas que suspenda la warfarina: esa decisión es solo del médico.\n\nEnséñale a consultar si sangra más de lo normal, tiene moretones nuevos o heces negras."
+  s: "Extracción dental programada. Récipe de amoxicilina 500 mg."
+  a: "Interacción moderada entre amoxicilina y warfarina en contexto de procedimiento dental."
+  p: "Coordinar odontólogo y médico tratante, y definir control de INR. No suspender warfarina sin indicación."
+rec13:
+  r: "Lucía, **no lo tomes sin hablar antes con tu obstetra**. Tienes 24 semanas, y el ibuprofeno necesita mucha cautela en el embarazo: está contraindicado en el tercer trimestre, que empieza en pocas semanas, y antes puede afectar al líquido que rodea al bebé {ibuprofeno 4.6}.\n\nLlama hoy a tu obstetra, cuéntale del dolor y pregúntale qué puedes usar. Mientras tanto, prueba a descansar de lado con una almohada entre las piernas y evita cargar peso.\n\nVe a urgencias si el dolor va y viene como contracciones, hay sangrado, pierdes líquido, tienes fiebre o sientes menos a tu bebé."
+  s: "Dolor de espalda a las 24 semanas. Récipe de ibuprofeno de una guardia."
+  a: "Ibuprofeno desaconsejado en el embarazo sin valoración de obstetricia."
+  p: "No iniciar; contactar a obstetricia hoy para una alternativa y vigilar signos de alarma."
+rec14:
+  r: "No las tomes juntas hasta aclararlo, Miguel. La cetirizina y la loratadina sirven para lo mismo: aliviar la alergia. Lo habitual es usar una sola, así que probablemente la doctora quiso cambiártela, pero el récipe no lo dice.\n\nLlama a la Dra. Inés Polanco o pregunta en la farmacia: «¿dejo la loratadina cuando empiece la cetirizina?». Mientras te responden, sigue solo con la que ya tomas, una vez al día como indica su ficha {loratadina 4.2}.\n\nTen cuidado al manejar los primeros días con la nueva, por si te da sueño."
+  s: "Récipe de cetirizina 10 mg; ya toma loratadina 10 mg."
+  a: "Posible duplicidad de antihistamínicos; falta aclarar si es sustitución."
+  p: "Confirmar con la médica si reemplaza a la loratadina. Usar solo una mientras tanto."
+rec15:
+  r: "Es una duda muy válida, Sofía. La metformina es conocida por la diabetes tipo 2, y su ficha la indica sobre todo para eso {metformina 4.1}. Tú tienes prediabetes, y la evidencia que tengo aquí no explica su uso en ese caso, así que no quiero adivinar la razón del Dr. Paredes.\n\nQue te la mande **no significa que ya tengas diabetes**. Antes de empezar, pregúntale: ¿qué busca con ella?, ¿por cuánto tiempo?, ¿cuándo repetimos el examen?\n\nCuéntale también si tienes problemas de riñón o hígado, o si bebes alcohol con frecuencia."
+  s: "Pregunta por qué le indicaron metformina sin tener diabetes."
+  a: "Prediabetes conocida; indicación de metformina por aclarar con el médico."
+  p: "Contactar al médico para conocer objetivo, duración y controles antes de iniciar."
+rec16:
+  r: "**No se lo des todavía.** Carmen tiene antecedente de úlcera gástrica, y el ibuprofeno puede provocar un sangrado digestivo {ibuprofeno 4.4}. La dosis del récipe, 600 mg cada 8 horas por una semana, hace más importante revisarlo. Además es hipertensa y tiene 65 años.\n\nLlama al Dr. Omar Silva, dile lo de la úlcera y pídele una alternativa.\n\nA ella pregúntale si ya tomó alguna pastilla y si tiene dolor de estómago, heces negras o vómito con sangre. Si contesta que sí a lo último, es una urgencia."
+  s: "Récipe de ibuprofeno 600 mg por 7 días."
+  a: "Ibuprofeno de alto riesgo por antecedente de úlcera gástrica."
+  p: "Retener la entrega, contactar al médico y descartar signos de sangrado digestivo."
+rec17:
+  r: "Carmen, **no tomes este antibiótico**: tienes alergia registrada justamente a la azitromicina, y su ficha la contraindica en ese caso {azitromicina 4.3}. Tampoco lo cambies por claritromicina, porque es de la misma familia.\n\nLlama hoy a la Dra. Inés Polanco y dile: «soy alérgica a la azitromicina, ¿qué otra opción hay?». Tal vez no tenía ese dato.\n\nSi ya tomaste una dosis y notas ronchas, hinchazón en la cara o la garganta, o falta de aire, ve a urgencias de inmediato. Y si la bronquitis te da fiebre alta o te cuesta respirar, tampoco esperes."
+  s: "Bronquitis. Récipe de azitromicina 500 mg."
+  a: "Azitromicina contraindicada por alergia registrada."
+  p: "No iniciar. Contactar a la médica hoy para una alternativa que no sea un macrólido."
+rec18:
+  r: "En farmacia sí hay glibenclamida 5 mg, 20 unidades, pero **no se la vendas todavía y avisa a enfermería**.\n\nEl señor José tiene alergia registrada a las sulfamidas, y la ficha de la glibenclamida la contraindica en personas con alergia a ese grupo {glibenclamida 4.3}. Enfermería debe llamar al Dr. Luis Paredes antes de que se la lleve.\n\nPuedes decirle: *«Señor José, tenemos la medicina, pero vimos una alergia suya que el doctor debe revisar primero. Le avisamos en un momento.»*"
+  s: "Solicita comprar glibenclamida 5 mg en recepción."
+  a: "Glibenclamida contraindicada por alergia registrada a sulfamidas."
+  p: "No dispensar. Pasar el caso a enfermería y contactar al médico que prescribe."
+rec19:
+  r: "Juntos sí, Ana; no encontré alertas entre el hierro y el ácido fólico. Pero **con el café no**: el té y el café reducen mucho la absorción del hierro, igual que la leche {sulfato ferroso 4.5}.\n\nTómalos con agua. El hierro se aprovecha mejor una hora antes de comer o tres horas después {sulfato ferroso 4.2}, así que una opción es al levantarte, y el café más tarde. Si te cae pesado en ayunas, dile a tu médico antes de cambiar el horario.\n\nEs normal que las heces se vean oscuras con el hierro. Si fueran negras, pegajosas y con mal olor, o te sientes mareada, consulta de inmediato."
+  s: "Pregunta si puede tomar hierro y ácido fólico con café."
+  a: "Sin interacción entre ambos; el café disminuye la absorción del hierro."
+  p: "Tomar con agua, lejos de café, té y lácteos. Seguimiento de la anemia según cita."
+rec20:
+  r: "Primero lo práctico: la amoxicilina con ácido clavulánico de 875/125 está **agotada** en la farmacia de la clínica, así que tendrá que comprarla fuera o pedir a la Dra. Polanco que valore otra opción. No la sustituyas por amoxicilina sola.\n\nPara explicarle:\n- Una tableta cada 12 horas, por 7 días, según el récipe. La ficha incluye la sinusitis bacteriana entre sus usos {clavulánico 4.1}.\n- Completar los días aunque mejore antes.\n- Avisar si hay diarrea fuerte o ronchas.\n\nAntes de que se vaya, **pregúntale si ha reaccionado a la penicilina**. No tiene alergias registradas, pero es su primera visita y conviene confirmarlo."
+  s: "Sinusitis. Récipe de amoxicilina con ácido clavulánico 875/125 mg."
+  a: "Sin alertas registradas; medicamento agotado en la farmacia interna."
+  p: "Confirmar ausencia de alergia a penicilinas, orientar sobre la toma y resolver la disponibilidad."
+rec21:
+  r: "Haces muy bien en preguntar, Elena: **no tomes las dos hasta hablar con tu médico**. Ya tomas captopril, y el enalapril es de la misma familia. Puede que el doctor quisiera cambiarte una por otra, no sumarlas.\n\nAdemás, con la glibenclamida, estas pastillas pueden hacer que te baje más el azúcar {glibenclamida 4.5}.\n\nLlama hoy a la clínica y pregunta: «¿dejo el captopril cuando empiece el enalapril?». Mientras tanto sigue con el tuyo de siempre; no lo suspendas. El enalapril está agotado aquí por ahora, así que tienes tiempo de aclararlo.\n\nSi te sientes muy mareada, con temblor o sudor frío, mídete el azúcar y pide ayuda."
+  s: "Récipe nuevo de enalapril 10 mg; ya toma captopril 25 mg."
+  a: "Posible duplicidad de dos medicamentos de la misma familia e interacción moderada con glibenclamida."
+  p: "Aclarar con el médico si es sustitución. Mantener el captopril mientras tanto."
+rec22:
+  r: "Explícale que **cada uno tiene su trabajo**:\n\n- **Salbutamol (rescate):** solo cuando hay silbidos, 2 inhalaciones. Abre los bronquios rápido. Si es nuevo, hay que agitarlo y soltar dos dosis al aire antes del primer uso {salbutamol 4.2}.\n- **Budesonida (control):** cada 12 horas **aunque se sienta bien**, porque actúa poco a poco. Después debe enjuagarse la boca con agua.\n\nPídele que te muestre la técnica; es la mejor forma de detectar errores. La budesonida está agotada en nuestra farmacia, así que ayúdale a resolver eso hoy.\n\nAlerta: si el salbutamol no le alivia o lo necesita cada vez más, debe buscar atención {salbutamol 4.4}."
+  s: "Primer uso de inhaladores, salbutamol y budesonida."
+  a: "Requiere educación en técnica inhalatoria; budesonida agotada en farmacia interna."
+  p: "Enseñar la técnica con demostración, resolver la disponibilidad y explicar señales de alarma."
+rec23:
+  r: "No, así no está bien: **ibuprofeno y naproxeno son del mismo grupo** y no deben tomarse a la vez, porque aumenta el riesgo de úlcera y sangrado digestivo {ibuprofeno 4.4}. Además, Andrés toma metformina, y estos medicamentos pueden afectar los riñones y favorecer una complicación llamada acidosis láctica {metformina 4.4}.\n\nNo entregues ninguno hasta hablar con el Dr. Omar Silva. Pregúntale cuál quería realmente, o si prefiere otra opción por la metformina.\n\nAverigua si el paciente ya empezó a tomarlos y si tiene dolor de estómago o heces negras."
+  s: "Dolor de rodilla. Récipe con ibuprofeno y naproxeno a la vez."
+  a: "Duplicidad de AINEs con riesgo digestivo alto; interacción moderada con metformina."
+  p: "Retener ambos y aclarar la indicación con el médico."
+rec24:
+  r: "Hay existencia de las dos: atorvastatina, 40 unidades de **20 mg**, y omeprazol 20 mg, 80 unidades.\n\nFíjate en un detalle: el récipe dice atorvastatina de **40 mg**, y en farmacia solo figura la de 20 mg. No le digas que tome dos por su cuenta; que el farmacéutico lo confirme con el Dr. Paredes.\n\nLa atorvastatina requiere récipe, así que verifica que el suyo tenga fecha, firma y sello."
+rec25:
+  r: "Puedes tener que vigilarlo, Roberto. El omeprazol puede potenciar el efecto de la warfarina, y eso aumenta la posibilidad de sangrar {warfarina 4.5}. Es una interacción moderada: no significa que esté prohibido, sino que **tu cardiólogo debe saberlo** y decidir si adelanta tu próximo INR.\n\nLlámalo antes de empezar y dile que la Dra. Polanco te indicó 20 mg en ayunas por 14 días. No cambies tu dosis de warfarina.\n\nConsulta el mismo día si aparecen moretones sin golpe o te sangran las encías, y ve a urgencias con heces negras o sangrado que no para."
+  s: "Pregunta si el omeprazol es compatible con la warfarina."
+  a: "Interacción moderada: posible aumento del efecto anticoagulante."
+  p: "Avisar al cardiólogo, valorar control de INR y vigilar sangrados."
+rec26:
+  r: "Espera un momento antes de entregarla. Daniela es **alérgica a la penicilina**, y la cefalexina debe darse con precaución en esos casos {cefalexina 4.4}. No está prohibida, pero el médico tiene que decidirlo sabiendo cómo fue su reacción.\n\n1. Pregúntale qué le pasó: ¿ronchas leves, o hinchazón y falta de aire? ¿Ha tomado cefalexina antes?\n2. Con esa respuesta, llama al Dr. Luis Paredes. Si la reacción fue grave, dilo primero.\n3. Si él la confirma, hay 12 unidades. Explícale que ante ronchas, hinchazón o dificultad para respirar debe ir a urgencias."
+  s: "Infección en un dedo. Récipe de cefalexina 500 mg."
+  a: "Cefalexina con precaución por alergia registrada a penicilina."
+  p: "Precisar la reacción previa y confirmar con el médico antes de entregar."
+rec27:
+  r: "Buena pregunta, Camila, porque las dos piden ayunas. La levotiroxina va primero, sola y con agua. El omeprazol puede reducir su absorción {levotiroxina 4.5}, así que no conviene tomarlas a la vez.\n\nPregúntale a la Dra. Polanco a qué hora prefiere que tomes el omeprazol; así las separas. Como son 28 días, pídele que anote el cambio: tal vez quiera adelantar tu próxima TSH.\n\nNo te saltes la levotiroxina por hacerle espacio a la otra. Avisa si notas más cansancio, frío o estreñimiento."
+  s: "Pregunta cómo combinar levotiroxina y omeprazol, ambos en ayunas."
+  a: "Interacción moderada: el omeprazol puede reducir la absorción de la levotiroxina."
+  p: "Definir horarios separados con la médica y valorar control de TSH."
+rec28:
+  r: "No del todo: hay una **alerta alta**. La azitromicina puede potenciar el efecto de la warfarina que toma Ramón, y por eso exige vigilar el INR {azitromicina 4.5}.\n\nNo se la entregues hasta hablar con el Dr. Luis Paredes. Cuéntale que el paciente tiene 76 años, toma warfarina 3 mg y su último INR estaba en rango. Él decide si la mantiene con un control cercano o la cambia.\n\nMientras tanto, pregúntale a Ramón por sangrados, moretones nuevos o caídas, y si la tos viene con fiebre o falta de aire."
+  s: "Tos. Récipe de azitromicina 500 mg por 3 días."
+  a: "Interacción de gravedad alta entre azitromicina y warfarina."
+  p: "Confirmar con el médico antes de entregar y programar control de INR si la mantiene."
+rec29:
+  r: "Es muy sensato que preguntes, Luis, por tu enfermedad renal. En tu perfil no aparece ninguna alerta con el paracetamol, y la dosis del récipe es de 500 mg cada 8 horas por 5 días. El riesgo importante viene con las sobredosis, que pueden dañar el hígado y también los riñones {paracetamol 4.9}.\n\nPor eso, no pases de lo indicado y revisa que tus antigripales no lleven también paracetamol. Cuéntale a la Dra. Polanco que tienes enfermedad renal, para que confirme la dosis.\n\nLo que sí debes evitar sin permiso médico es el ibuprofeno y el naproxeno."
+  s: "Pregunta si el paracetamol le hace daño a los riñones."
+  a: "Paracetamol sin alerta registrada a la dosis indicada, en paciente con enfermedad renal."
+  p: "Respetar la dosis, evitar duplicar paracetamol y confirmar con la médica."
+lbl01:
+  r: "No, Carlos, **no te la tomes**. La caja es de amoxicilina, y tú tienes alergia registrada a la penicilina y a la amoxicilina. Está contraindicada para ti {amoxicilina 4.3}.\n\nAdemás, muchos dolores de garganta son por virus y no necesitan antibiótico. Un médico puede revisarte y decir si hace falta alguno. Mientras tanto, líquidos tibios y descanso.\n\nLleva esa caja a la farmacia para que la desechen. Si ya tomaste una cápsula, ve a urgencias si aparecen ronchas, hinchazón o falta de aire. Consulta pronto si tienes fiebre alta o no puedes tragar."
+  s: "Dolor de garganta. Encontró amoxicilina en casa."
+  a: "Amoxicilina contraindicada por alergia registrada a penicilina."
+  p: "No tomarla, desechar la caja y consultar para valorar el dolor de garganta."
+lbl02:
+  r: "María, **no la tomes**: es aspirina, y en tu historia tienes alergia registrada a la aspirina y a los medicamentos de su grupo {acetilsalicílico 4.3}. Con tu asma, una reacción podría ser seria.\n\nPregunta hoy a un médico o farmacéutico qué puedes usar para el dolor de cabeza, y diles de tu alergia. Mientras tanto, descansa, toma agua y baja un poco la luz.\n\nSi ya la tomaste y sientes silbidos, falta de aire, ronchas o hinchazón, usa tu salbutamol y ve a urgencias. Agradécele a tu suegra, y cuéntale de tu alergia para la próxima."
+  s: "Dolor de cabeza. Un familiar le ofreció aspirina."
+  a: "Aspirina contraindicada por alergia registrada, en paciente con asma."
+  p: "No tomarla. Consultar una alternativa y tener el inhalador a mano."
+lbl03:
+  r: "No puedo decirte qué pastilla es, Pedro: la foto solo deja leer unas letras y la lectura es poco confiable. Adivinar sería peligroso.\n\n**No la tomes.** Si la quieres identificar, busca la caja o el blíster y mándame una foto con buena luz, o llévala a la farmacia. Si no aparece el empaque, lo más seguro es entregarla para que la desechen.\n\nSi alguien en casa pudo haber tomado una, sobre todo un niño, llama a emergencias y guarda la pastilla para mostrarla."
+lbl04:
+  r: "Sí, José. La caja dice metformina 850 mg, el mismo principio activo y la misma dosis que tienes registrada: **metformina 850 mg cada 12 horas**. Que cambie la marca es normal.\n\nAlgo importante: **no tomes las dos marcas a la vez**, porque sería doble dosis. Termina una y sigue con la otra.\n\nRevisa la fecha de vencimiento y que el blíster esté sellado. Si la pastilla se ve distinta y te quedan dudas, enséñasela al farmacéutico."
+lbl05:
+  r: "Anótalo como dato importante: toma **naproxeno todos los días por su cuenta** y tiene captopril para la tensión. El uso continuo de antiinflamatorios puede restarle efecto al captopril y afectar los riñones; con esa combinación hay que vigilar la función renal {captopril 4.5}.\n\nPregúntale:\n- ¿Desde cuándo y cuántas al día?\n- ¿Dolor de estómago, heces negras, hinchazón o menos orina?\n\nToma su tensión hoy y pásale la información al médico en esta consulta, para que valore pedir creatinina y darle otra opción para las rodillas. Explícale, sin regañarla, por qué preguntas."
+  s: "Toma naproxeno diario sin indicación por dolor de rodillas."
+  a: "Interacción moderada entre naproxeno y captopril; riesgo renal y peor control de la tensión."
+  p: "Informar al médico, medir tensión y valorar función renal y alternativa para el dolor."
+lbl06:
+  r: "Lucía, **no la tomes**: la atorvastatina está contraindicada durante el embarazo {atorvastatina 4.6}. Lo que le va bien a tu mamá puede no ser seguro para ti y tu bebé.\n\nEn tu historia no veo un examen de colesterol alto. Si te preocupa, háblalo con tu obstetra en el próximo control.\n\n¿Ya tomaste alguna? Si es así, no te asustes, pero llama hoy a tu obstetra y dile cuántas y cuándo. Y sigue con tu ácido fólico como te lo indicaron."
+  s: "Un familiar le sugiere tomar atorvastatina. Embarazo de 24 semanas."
+  a: "Atorvastatina contraindicada en el embarazo."
+  p: "No tomarla. Si hubo alguna toma, avisar a obstetricia hoy."
+lbl07:
+  r: "Miguel, sigue lo que diga la caja o lo que te indicó tu médico. La ficha que tengo para adultos habla de 250 a 650 mg cada 4 a 6 horas, **sin pasar de 3 gramos en 24 horas** {paracetamol 4.2}. Con pastillas de 500 mg, ese tope son 6 en un día, y más no te cura antes: puede dañar el hígado.\n\nCuenta también el paracetamol de los antigripales, y evita el alcohol.\n\nConsulta si la fiebre dura más de 3 días o empeora. Si la fiebre es muy alta, tienes la nuca rígida, manchas en la piel o dolor detrás de los ojos, busca atención ese mismo día."
+  s: "Fiebre. Pregunta la cantidad máxima diaria de paracetamol."
+  a: "Consulta de uso seguro; sin alertas en su perfil."
+  p: "No superar el máximo diario, evitar duplicar paracetamol y consultar si la fiebre pasa de 3 días."
+lbl08:
+  r: "**Que no la tome.** Novalgina es metamizol, es decir, dipirona, y Valentina tiene alergia registrada justo a ese medicamento. Está contraindicado en su caso {metamizol 4.3}.\n\nAhora mismo:\n- Retira la pastilla con amabilidad y explícale por qué.\n- Pregunta si ya tomó alguna hoy. Si es así, vigila ronchas, hinchazón, mareo y respiración, y avisa al médico.\n- Pide al médico una alternativa para su dolor de cabeza.\n\nPuedes decirle: *«Valentina, esta es la misma dipirona a la que eres alérgica, solo que con otro nombre. Vamos a buscarte algo seguro.»*"
+  s: "Dolor de cabeza. Trae Novalgina en la cartera y quiere tomarla."
+  a: "Metamizol contraindicado por alergia registrada a dipirona."
+  p: "Impedir la toma, confirmar si hubo dosis previas y solicitar alternativa médica."
+lbl09:
+  r: "Las heces oscuras sí son frecuentes con el hierro, Ana, y por sí solas no son peligrosas {sulfato ferroso 4.4}. El estreñimiento también es una molestia conocida; suele mejorar con más agua, fibra y caminar.\n\nNo dejes el hierro por tu cuenta. Cuéntale al médico cómo te sientes: puede ajustar la forma de tomarlo.\n\nHay una diferencia importante: si las heces son **negras, pegajosas y con muy mal olor**, o ves sangre, o te mareas o tienes dolor fuerte, no lo atribuyas al hierro y ve a urgencias."
+  s: "Heces oscuras y estreñimiento desde que toma sulfato ferroso."
+  a: "Molestias compatibles con el tratamiento con hierro, sin signos de alarma referidos."
+  p: "Continuar el hierro, más líquidos y fibra, y comentar al médico. Vigilar signos de sangrado."

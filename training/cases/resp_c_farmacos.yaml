@@ -1,0 +1,202 @@
+far01:
+  r: "Mejor no, Roberto. Tomas warfarina, y el ibuprofeno junto con ella **aumenta el riesgo de sangrado** {ibuprofeno 4.5}. También puede restarle efecto al bisoprolol sobre tu tensión {bisoprolol 4.5}. Lo mismo vale para el naproxeno y la aspirina.\n\nPara la rodilla, por ahora descansa, ponte frío envuelto en un paño unos minutos y llama hoy a tu médico para que te diga qué analgésico puedes usar.\n\nSi ya tomaste ibuprofeno, vigila sangrado de encías, moretones nuevos o heces negras. Con heces negras, un golpe en la cabeza o sangrado que no para, ve a urgencias."
+  s: "Dolor de rodilla. Pregunta si puede tomar ibuprofeno."
+  a: "Interacción de gravedad alta entre ibuprofeno y warfarina; moderada con bisoprolol."
+  p: "Evitar AINEs y contactar al médico hoy para un analgésico seguro."
+far02:
+  r: "Gracias por contármelo, Roberto, porque esto **hay que revisarlo hoy**. Tomas warfarina, que hace que la sangre coagule menos. Moretones sin golpe pueden significar que su efecto está demasiado alto, y la hemorragia es un efecto conocido del tratamiento {warfarina 4.8}.\n\nLlama ahora a tu cardiólogo o ven a la clínica para un control de INR. Piensa si en estos días tomaste algún antibiótico, analgésico o producto nuevo, o si repetiste una dosis.\n\nNo cambies la warfarina por tu cuenta. Ve directo a urgencias si tienes heces negras, orina roja, sangrado que no para, dolor de cabeza fuerte o un golpe en la cabeza."
+  s: "Moretones en los brazos sin traumatismo."
+  a: "Moretones espontáneos en paciente anticoagulado; posible exceso de efecto de la warfarina."
+  p: "Control de INR y valoración médica hoy. Revisar medicamentos nuevos. No modificar la dosis sin indicación."
+far03:
+  r: "Es una molestia muy común con la metformina, José, sobre todo al principio. Suele mejorar sola, y ayuda repartirla en varias tomas con las comidas {metformina 4.8}. ¿La estás tomando con el estómago vacío? Prueba a tomarla durante la comida, sin cambiar la cantidad.\n\n**No la suspendas por tu cuenta.** Si la diarrea sigue, pide consulta en uno o dos días: el médico puede ajustar la forma de tomarla.\n\nToma suficiente agua. Busca atención el mismo día si hay vómitos que no paran, fiebre, sangre en las heces, mucho sueño, respiración rápida o dolor muscular fuerte."
+  s: "Diarrea desde que empezó la metformina."
+  a: "Molestia digestiva compatible con efecto adverso frecuente de la metformina."
+  p: "Tomar con las comidas, mantener hidratación y consultar en 24 a 48 horas si persiste."
+far04:
+  r: "Puede ser, Luis. La hinchazón de los tobillos es uno de los efectos más frecuentes del amlodipino {amlodipino 4.8}, y tú tomas 5 mg al día. Pero también tienes enfermedad renal, y los riñones pueden causar hinchazón, así que conviene que un médico lo distinga.\n\nPide consulta en uno o dos días. Mientras tanto, sube las piernas al sentarte, pésate cada mañana y anótalo. No dejes el amlodipino: la tensión podría subir.\n\nVe el mismo día si orinas menos, la hinchazón sube por las piernas o la cara, o subes de peso muy rápido. Si te falta el aire, ve a urgencias."
+  s: "Hinchazón de tobillos por la tarde."
+  a: "Edema de tobillos; posible efecto del amlodipino, sin descartar causa renal."
+  p: "Consulta en 24 a 48 horas, control de peso y tensión. No suspender el amlodipino."
+far05:
+  r: "Es muy posible que tenga relación, Luis. El enalapril puede causar una tos seca y persistente, que desaparece cuando el médico lo cambia {enalapril 4.4}. Es molesta, pero conocida.\n\n**No lo dejes por tu cuenta**, porque tu tensión y tus riñones lo necesitan controlado. Pide consulta en estos días y cuéntale al médico cuándo empezó la tos y cuándo te cambiaron la pastilla; él puede darte otra opción.\n\nConsulta antes si hay fiebre, flema con sangre o falta de aire. Si se te hinchan los labios, la lengua o la cara, es una emergencia."
+  s: "Tos seca persistente desde el cambio de tratamiento para la tensión."
+  a: "Tos compatible con efecto adverso del enalapril; otras causas por descartar."
+  p: "Consulta en 24 a 48 horas para valorar el cambio. No suspender sin indicación."
+far06:
+  r: "Andrés, hay que tomarlo en cuenta porque usas atorvastatina, y el dolor muscular es uno de sus efectos frecuentes {atorvastatina 4.8}. Casi siempre es leve, pero en raras ocasiones el músculo se daña, y eso se comprueba con un examen de sangre.\n\nLlama a tu médico en las próximas 24 a 48 horas y dile desde cuándo te duele y si tomaste algún antibiótico últimamente. No dejes la pastilla sin hablar con él.\n\nVe a urgencias **hoy** si el dolor es muy fuerte, sientes debilidad, tienes fiebre o la orina se ve oscura como té."
+  s: "Dolor muscular en las piernas sin ejercicio previo."
+  a: "Mialgia en paciente con atorvastatina; posible efecto adverso por confirmar."
+  p: "Consulta en 24 a 48 horas y valorar examen de enzimas musculares. Urgencias si hay debilidad u orina oscura."
+far07:
+  r: "Tranquila, Camila, a todos nos pasa. Lo principal: **no tomes doble dosis** mañana para compensar.\n\nLa información que tengo no dice qué hacer exactamente con una dosis olvidada después del desayuno, así que pregúntale a tu farmacéutico o llama a tu médico hoy. Lo normal es que mañana sigas como siempre, en ayunas.\n\nUn solo olvido no suele causar problemas. Si te pasa seguido, pon una alarma o deja la caja junto al cepillo de dientes, y cuéntaselo al médico porque tu dosis está en ajuste."
+  s: "Olvidó la levotiroxina y ya desayunó."
+  a: "Olvido aislado de una dosis, sin síntomas."
+  p: "No duplicar la dosis, confirmar con farmacia o médico y retomar el horario habitual."
+far08:
+  r: "Carlos, la ficha del losartán que tengo aquí no detalla qué pasa con el alcohol, así que no puedo decirte una cantidad segura. Lo prudente es preguntarle a tu médico antes del fin de semana.\n\nSí te cuento algo práctico: las pastillas para la tensión a veces marean, y el alcohol también. Si decides beber, que sea poco, con comida y agua, y sin manejar.\n\nNo te saltes el losartán para poder beber. Si te desmayas o te sientes muy mareado, busca atención."
+  s: "Pregunta si puede consumir alcohol con losartán."
+  a: "Consulta de estilo de vida en paciente hipertenso, sin síntomas."
+  p: "Confirmar con su médico el consumo de alcohol. No omitir el losartán."
+far09:
+  r: "Sí, Andrés, y es importante. Beber mucho alcohol mientras tomas metformina aumenta el riesgo de **acidosis láctica**, una complicación rara pero grave, sobre todo si no comes {metformina 4.5}.\n\nAntes de las fiestas, pregúntale a tu médico cuánto puedes tomar sin riesgo. Evita las borracheras, nunca bebas con el estómago vacío y alterna con agua. Y no dejes la metformina para poder beber.\n\nVe a urgencias si después de beber tienes vómitos, dolor abdominal, calambres, respiración rápida o mucha debilidad."
+  s: "Planea consumir whisky en navidad. Toma metformina."
+  a: "Riesgo aumentado de acidosis láctica con consumo excesivo de alcohol."
+  p: "Evitar el consumo excesivo y en ayunas. Consultar límites con su médico."
+far10:
+  r: "María, me preocupa un poco: si necesitas el salbutamol tan seguido, **tu asma no está bien controlada**. Cada inhalador trae unas 200 inhalaciones {salbutamol 4.4}, así que acabarlo en diez días es mucho.\n\nPide que te vean en las próximas 24 horas. El médico puede revisar tu tratamiento y tu técnica. Sigue con la budesonida cada 12 horas aunque no notes efecto inmediato, y consigue un inhalador de repuesto hoy: no te quedes sin él.\n\nVe a urgencias si te falta el aire en reposo, no puedes terminar una frase o el inhalador no te alivia."
+  s: "Agotó el salbutamol en diez días por uso frecuente."
+  a: "Uso excesivo de inhalador de rescate; asma posiblemente mal controlada."
+  p: "Valoración médica en 24 horas, revisar técnica y tratamiento de control, y reponer el inhalador."
+far11:
+  r: "Elena, eso puede ser una **bajada de azúcar**. Actúa ahora:\n\n1. Toma medio vaso de jugo o refresco normal, o una cucharada de azúcar.\n2. Mídete la glucosa si tienes aparato, y otra vez a los 15 minutos.\n3. Pide a alguien que se quede contigo. No manejes.\n\nCuando mejores, come algo. Tomar glibenclamida sin comer puede bajar el azúcar, y la bajada puede durar o repetirse {glibenclamida 4.4}, así que llama hoy a tu médico aunque te sientas bien.\n\n**Emergencias** si te confundes, te cuesta hablar, te desmayas o no mejoras tras el azúcar."
+  s: "Debilidad y temblor tras tomar glibenclamida sin almorzar."
+  a: "Síntomas compatibles con hipoglucemia en paciente con glibenclamida."
+  p: "Azúcar por vía oral, medir glucosa, acompañante y contacto médico hoy."
+far12:
+  r: "No es una pregunta tonta, Héctor: los tratamientos largos con omeprazol se deben revisar de vez en cuando. No significa que te esté haciendo daño ni que debas dejarlo de golpe.\n\nSu ficha incluye precauciones para el uso prolongado {omeprazol 4.4}, y por eso vale la pena que tu médico confirme si todavía lo necesitas, a qué dosis y si conviene algún control. Pídelo en tu próxima cita; no es urgente.\n\nConsulta antes si te cuesta tragar, bajas de peso sin querer, vomitas sangre o tienes heces negras."
+  s: "Uso de omeprazol por años. Pregunta por su seguridad."
+  a: "Tratamiento prolongado con omeprazol, sin síntomas de alarma referidos."
+  p: "Revisar en consulta la necesidad, la dosis y los controles. No suspender bruscamente."
+far13:
+  r: "A algunas personas sí, Miguel. La somnolencia aparece entre los efectos descritos de la loratadina a la dosis habitual {loratadina 4.8}, aunque no le pasa a todo el mundo.\n\nSi es la primera vez que la tomas, espera a ver cómo reaccionas antes de manejar. Si ya la usas a diario y no te da sueño, es buena señal. El alcohol y otras medicinas que dan sueño pueden empeorarlo.\n\nSi notas que te duermes o te cuesta concentrarte, no manejes y coméntaselo a tu médico: hay otras opciones."
+  s: "Pregunta si la loratadina afecta la conducción."
+  a: "Posible somnolencia con loratadina; sin síntomas actuales."
+  p: "Probar su efecto antes de manejar y consultar si hay somnolencia."
+far14:
+  r: "Lucía, en el embarazo conviene preguntar antes de tomar cualquier cosa, y lo estás haciendo muy bien. **No tomes ibuprofeno, naproxeno ni aspirina** por tu cuenta. Llama a tu obstetra para que te diga qué analgésico puedes usar y cuánto; yo no puedo indicártelo.\n\nMientras tanto: descansa en un lugar oscuro, toma agua y come algo ligero. Si puedes, **mídete la tensión**.\n\nVe a urgencias si el dolor es muy fuerte o repentino, ves luces o borroso, se te hinchan la cara o las manos, te duele la boca del estómago o la tensión está en 140/90 o más."
+  s: "Dolor de cabeza a las 24 semanas de embarazo."
+  a: "Cefalea en el embarazo, sin signos de alarma referidos; tensión por verificar."
+  p: "Medir tensión, contactar a obstetricia y evitar AINEs."
+far15:
+  o: "INR 5.1 referido"
+  r: "**Avisa al médico de inmediato.** INR de 5.1 con sangrado de encía en un paciente con warfarina es un riesgo serio. La meta habitual en fibrilación auricular es de 2 a 3 {seguridad farmacológica secc. 3}.\n\nMientras llega el médico:\n- Que no tome la próxima dosis de warfarina ni del antibiótico hasta que el médico decida.\n- Averigua **qué antibiótico es** y cuándo empezó; algunos, como los macrólidos, suben el INR.\n- Busca otros sangrados: heces negras, orina roja, moretones, dolor de cabeza, caídas.\n- Toma signos vitales y no lo dejes solo.\n\nSi el sangrado aumenta, se marea o le duele la cabeza, es una urgencia."
+  s: "Sangrado de encía. Toma un antibiótico indicado fuera de la clínica."
+  a: "INR elevado con sangrado en paciente anticoagulado; probable interacción con el antibiótico."
+  p: "Atención médica inmediata, identificar el antibiótico y vigilar signos de sangrado."
+far16:
+  r: "No hay que prohibir alimentos, Ramón; lo importante es **ser constante**. Los ricos en vitamina K, como el brócoli, la col y otros vegetales de hoja, pueden restarle efecto a la warfarina {warfarina 4.5}. Si comes más o menos lo mismo cada semana, tu dosis se ajusta a eso. El problema es cambiar de golpe.\n\nTambién ten cuidado con el alcohol, los suplementos y los productos naturales: pregunta antes de empezar cualquiera.\n\nTu último INR estaba en rango, así que vas bien. Avisa si cambias mucho tu dieta, para que controlen el INR."
+  s: "Pregunta sobre alimentación durante el tratamiento con warfarina."
+  a: "Paciente anticoagulado con INR reciente en rango; consulta educativa."
+  p: "Mantener una dieta estable, evitar suplementos sin consultar y seguir los controles de INR."
+far17:
+  r: "Es una molestia frecuente, Ana, y hay margen para mejorarla. El hierro se absorbe mejor lejos de las comidas, pero si te da náuseas, tu médico puede permitirte tomarlo con un poco de comida. Pregúntale antes de cambiarlo, porque tu anemia está en tratamiento.\n\nMientras tanto, tómalo con agua y trágalo entero, sin masticarlo ni chuparlo {sulfato ferroso 4.4}. Evita acompañarlo con café, té o leche. Y no lo dejes: si paras, la anemia puede volver.\n\nLlama si vomitas cada vez que lo tomas o si tienes dolor de estómago fuerte."
+  s: "Náuseas al tomar sulfato ferroso."
+  a: "Intolerancia digestiva al hierro oral en paciente con anemia en tratamiento."
+  p: "Consultar al médico sobre tomarlo con comida. No suspenderlo."
+far18:
+  r: "Mejor no, Pedro. La gripe la causan virus {gripe secc. 1}, y los antibióticos no actúan contra ellos. Además, uno que sobró puede no ser el adecuado para ti, estar vencido o darte una reacción.\n\nLo que sí ayuda: descanso, muchos líquidos y tiempo. Para la fiebre o el malestar, pregunta en la farmacia qué puedes tomar.\n\nConsulta si llevas más de 3 días con fiebre, si mejoras y luego empeoras, o si te cuesta respirar, te duele el pecho o te sientes confundido. En esos últimos casos, ve a urgencias."
+  s: "Gripe desde ayer. Le ofrecieron un antibiótico sobrante."
+  a: "Cuadro gripal reciente sin signos de alarma referidos."
+  p: "No automedicar antibióticos, reposo e hidratación. Consultar si empeora o dura más de 3 días con fiebre."
+far19:
+  r: "Es bueno que lo menciones, Valentina. Tomar paracetamol casi a diario merece una consulta por dos razones: en exceso puede dañar el hígado, sobre todo con alcohol {paracetamol 4.4}, y usar analgésicos tan seguido a veces hace que los dolores de cabeza se vuelvan más frecuentes.\n\nPide cita en los próximos días. Lleva anotado cuántas pastillas tomas por semana y cuántos días te duele la cabeza. Hay tratamientos para **prevenir** las crisis, y tu neurólogo puede valorarlos.\n\nRecuerda que no puedes usar dipirona. Busca atención urgente ante un dolor repentino y muy fuerte, o con debilidad o problemas para hablar."
+  s: "Uso casi diario de paracetamol por dolor de cabeza."
+  a: "Cefalea frecuente con posible uso excesivo de analgésicos."
+  p: "Consulta en los próximos días con registro de dolor y de tomas; valorar tratamiento preventivo."
+far20:
+  r: "Carmen, lo primero es lo que **debes evitar**: ibuprofeno, naproxeno y aspirina, porque con tu antecedente de úlcera pueden hacer que vuelva o sangre.\n\nQué tomar lo debe decidir tu médico, que conoce tu tensión y tus otras medicinas. Llama y pregúntale qué analgésico es seguro para ti. Mientras tanto suelen aliviar el calor local, moverte con suavidad y no pasar el día en cama.\n\nVe a urgencias si pierdes fuerza en las piernas, no controlas la orina, tienes fiebre, o si aparecen heces negras o vómito con sangre."
+  s: "Dolor de espalda. Antecedente de úlcera gástrica."
+  a: "Dolor lumbar con contraindicación relativa para AINEs por úlcera previa."
+  p: "Evitar AINEs y consultar al médico por un analgésico seguro."
+far21:
+  r: "**Sí, avisa hoy mismo, José.** Los contrastes con yodo pueden afectar los riñones y hacer que la metformina se acumule, con riesgo de acidosis láctica {metformina 4.4}. Normalmente se interrumpe al hacer la prueba y se retoma solo después de revisar que los riñones estén bien {metformina 4.5}.\n\nLlama al médico que pidió la tomografía y al servicio de imágenes, y pregúntales: ¿cuándo dejo la metformina?, ¿cuándo la retomo?, ¿necesito una creatinina antes? No lo decidas solo.\n\nDiles también que eres **alérgico a las sulfamidas** y si alguna vez has reaccionado a un contraste."
+  s: "Tomografía con contraste programada para mañana. Toma metformina."
+  a: "Riesgo de acumulación de metformina con contraste yodado."
+  p: "Contactar hoy al médico y a imágenes para definir suspensión, reinicio y control de creatinina."
+far22:
+  r: "**Sí, y hay que avisarlo antes del estudio: Luis tiene alergia registrada al contraste yodado.** Además tiene enfermedad renal crónica estadio 2, que aumenta la preocupación por el contraste.\n\nLlama al médico que pidió la tomografía y al servicio de imágenes, y pásales ambos datos junto con su medicación, enalapril y amlodipino. Ellos decidirán si se hace sin contraste, con otro método o con preparación.\n\nAverigua qué reacción tuvo y cuándo, y consigue su última creatinina. Que el estudio no se haga hasta tener respuesta. La evidencia que tengo no incluye un protocolo de contraste, así que guíate por imágenes."
+  s: "Tomografía con contraste solicitada."
+  a: "Alergia registrada a contraste yodado y enfermedad renal crónica."
+  p: "Detener la programación hasta confirmar con el médico e imágenes. Documentar la reacción y la creatinina."
+far23:
+  r: "Porque son parientes, Daniela. La cefalexina y la penicilina se parecen en su estructura, y algunas personas alérgicas a una también reaccionan a la otra. Por eso la ficha pide **precaución** en pacientes sensibles a la penicilina {cefalexina 4.4}.\n\nNo significa que esté prohibida para ti. Depende mucho de cómo fue tu reacción: no es lo mismo una roncha leve que hincharse o no poder respirar. Cuéntale esos detalles a cada médico que te atienda.\n\nSi no recuerdas bien qué pasó, pregúntale si conviene una evaluación con un alergólogo."
+  s: "Pregunta por la relación entre alergia a penicilina y cefalexina."
+  a: "Consulta educativa; alergia a penicilina con precaución para cefalexina."
+  p: "Documentar la reacción original y valorar evaluación por alergología."
+far24:
+  r: "Puede estar relacionado, Carlos. El mareo al levantarse es un efecto posible del losartán {losartán 4.8}, sobre todo al principio o si tomas poca agua.\n\nPor ahora, levántate por etapas: siéntate un minuto en el borde de la cama antes de ponerte de pie. Toma suficiente líquido y, cuando te marees, **mídete la tensión** y anótala. Lleva esos números a tu médico en uno o dos días; no dejes la pastilla por tu cuenta.\n\nSi te desmayas, te caes, o el mareo viene con dolor de pecho, falta de aire o problemas para hablar, ve a urgencias."
+  s: "Mareo al levantarse desde que inició losartán."
+  a: "Mareo postural, posible efecto del losartán."
+  p: "Registrar tensión durante los mareos, cambios de posición lentos y consulta en 24 a 48 horas."
+far25:
+  r: "Elena, **no ajustes la dosis por tu cuenta**, aunque entiendo la lógica. Con la glibenclamida lo importante es no tomarla sin comer: va con el desayuno o con la primera comida fuerte del día {glibenclamida 4.2}. Si comes poco, el azúcar puede bajar demasiado.\n\nHabla con tu médico y pregúntale exactamente: «¿qué hago los días que no tengo apetito?». Que te lo deje por escrito.\n\nMientras tanto, trata de no saltarte comidas y ten siempre azúcar a mano. Si sientes temblor, sudor frío o confusión, toma azúcar y pide ayuda."
+  s: "Pregunta si puede tomar media glibenclamida cuando come poco."
+  a: "Riesgo de hipoglucemia con comidas irregulares en tratamiento con glibenclamida."
+  p: "Definir con el médico un plan para días de poco apetito. No modificar la dosis sin indicación."
+far26:
+  r: "Eso suena a hongos en la boca, María, una molestia conocida de los inhaladores como la budesonida {budesonida 4.4}. Suele tener solución sencilla, pero el médico debe verlo y decidir si necesitas tratamiento.\n\nPide consulta en uno o dos días. Desde ya, **enjuágate la boca con agua** y escúpela después de cada dosis {budesonida 4.2}. No suspendas el inhalador: es el que mantiene tu asma controlada.\n\nConsulta antes si te duele al tragar o tienes fiebre. Aprovecha la cita para que revisen tu técnica."
+  s: "Manchas blancas en la boca con uso de budesonida inhalada."
+  a: "Lesiones compatibles con candidiasis oral asociada al inhalador, por confirmar."
+  p: "Consulta en 24 a 48 horas, enjuague tras cada dosis y revisión de la técnica."
+far27:
+  r: "Sí hay: 40 unidades de atorvastatina de 20 mg, y requiere récipe. Es la misma dosis que tiene registrada.\n\nDile que traiga su récipe vigente. La existencia puede cambiar durante el día, así que confirma con farmacia antes de que venga desde lejos."
+far28:
+  r: "Sí tenemos: 15 unidades de salbutamol inhalador de 100 mcg, y **sí necesita récipe**.\n\nAntes de colgar, pregúntale si en este momento le falta el aire. Si responde que sí, no es un tema de farmacia: pásala a enfermería o indícale ir a urgencias. Si está bien pero lo está usando más de lo normal, ofrécele cita pronto, porque puede que su asma necesite un ajuste."
+far29:
+  r: "Hay que detenerlo con tacto y avisar al médico **hoy**. La aspirina junto con la warfarina aumenta el riesgo de sangrado {seguridad farmacológica secc. 1}, y Ramón tiene 76 años.\n\n1. Pregunta desde cuándo, qué dosis y si ha tenido heces negras, moretones, sangrado o caídas.\n2. Informa al médico para que decida si la suspende y si pide un INR.\n3. Confirma que ningún médico se la indicó antes.\n\nA la esposa puedes decirle: *«Se nota que lo cuida mucho. La aspirina ayuda a algunas personas, pero con la medicina que él ya toma puede hacerlo sangrar. Vamos a consultarlo con el doctor.»*"
+  s: "Recibe aspirina diaria por iniciativa de su esposa."
+  a: "Interacción de gravedad alta entre aspirina y warfarina."
+  p: "Informar al médico hoy, interrogar sangrados y valorar INR."
+far30:
+  r: "Es un temor muy común, Sofía, pero la evidencia es tranquilizadora: las estatinas pueden alterar los exámenes del hígado, aunque el daño real es muy raro {estatinas secc. 4}. No se recomiendan en personas con ciertas enfermedades del hígado, y por eso el médico pregunta antes.\n\nVeo que tienes colesterol alto registrado y no tomas tratamiento. Si tu médico te propone una, cuéntale tus dudas; puede hacerte un examen antes y otro después para que estés tranquila.\n\nAlimentación y ejercicio siguen siendo parte del plan, con pastilla o sin ella."
+  s: "Duda sobre daño hepático por estatinas."
+  a: "Consulta educativa en paciente con dislipidemia sin tratamiento farmacológico."
+  p: "Conversar beneficios y riesgos con su médico en la próxima cita."
+far31:
+  r: "No, Roberto, **no tomes otra por si acaso**. Si ya la habías tomado, sería doble dosis, y con la warfarina eso puede hacerte sangrar. La ficha indica no duplicar la dosis y consultar al médico {warfarina 4.2}.\n\nLlama hoy a tu cardiólogo y cuéntale la duda; él te dirá cómo seguir y si conviene un INR. Mañana toma la tuya a la hora de siempre, salvo que te diga otra cosa.\n\nPara que no te vuelva a pasar, usa un pastillero con los días de la semana. Y si notas sangrado o moretones, avisa el mismo día."
+  s: "No recuerda si tomó la warfarina de hoy."
+  a: "Duda de toma en paciente anticoagulado; riesgo de duplicar la dosis."
+  p: "No tomar una dosis extra, contactar al médico hoy y usar pastillero."
+far32:
+  r: "Consulta antes al médico. Hay una **interacción moderada**: el ibuprofeno puede restarle efecto al losartán y afectar los riñones {losartán 4.5}. Con una toma aislada el riesgo es menor, pero no es una decisión de enfermería.\n\nMientras tanto:\n- Toma su tensión.\n- Pregunta si ha vomitado, tiene diarrea o toma poca agua, porque la deshidratación empeora el problema.\n- Recuerda al médico que es **alérgico a penicilina y amoxicilina**, por si piensa en un antibiótico para la muela.\n\nRevisa también si hay fiebre o hinchazón en la cara: en ese caso debe verlo hoy."
+  s: "Dolor de muela. Se plantea administrar ibuprofeno."
+  a: "Interacción moderada entre ibuprofeno y losartán."
+  p: "Confirmar el analgésico con el médico, medir tensión y descartar infección dental."
+far33:
+  r: "No, Valentina, **no tomes cuatro**. Con el acetaminofén, más cantidad no quita mejor el dolor y sí puede dañar el hígado. Si ya tomaste dos, respeta el tiempo entre dosis que indica la caja.\n\nCuando los analgésicos comunes no bastan, existen medicinas específicas para la migraña, como los triptanos {migraña secc. 6}, que requieren valoración médica. Pide que te vean en estos días. Por ahora, cuarto oscuro, silencio y agua, y recuerda que **no puedes tomar dipirona**.\n\nVe a urgencias si el dolor fue repentino y explosivo, o si hay fiebre, debilidad, confusión o vómitos que no paran."
+  s: "Migraña que no cede con dos acetaminofén."
+  a: "Crisis de migraña sin respuesta al analgésico habitual; riesgo de sobredosis."
+  p: "No exceder la dosis y consultar en 24 a 48 horas para un tratamiento específico."
+far34:
+  r: "Sí, Miguel: las palpitaciones son un efecto conocido del salbutamol {salbutamol 4.8}. Suelen ser leves y pasar solas en poco rato. Siéntate, respira despacio y espera.\n\nLo que me llama la atención es que **no tienes salbutamol ni asma en tu historia**. ¿Te lo indicó un médico o es de otra persona? Si lo usaste por falta de aire o silbidos, pide consulta para saber qué los causa.\n\nVe a urgencias si las palpitaciones no se quitan, o si te duele el pecho, te mareas mucho o te cuesta respirar."
+  s: "Palpitaciones tras usar salbutamol, no registrado en su medicación."
+  a: "Palpitaciones compatibles con efecto del salbutamol; motivo de uso por aclarar."
+  p: "Reposo y observación, aclarar el origen del inhalador y consultar por los síntomas respiratorios."
+far35:
+  r: "No es obligado, José. La ficha indica que la atorvastatina puede tomarse a cualquier hora del día, con o sin comida {atorvastatina 4.2}. Lo que importa es que sea **siempre más o menos a la misma hora**.\n\nComo trabajas de madrugada, elige un momento fijo de tu rutina, por ejemplo al levantarte, y pon una alarma. Coméntale el cambio a tu médico en el próximo control para que lo tenga anotado.\n\nSi una noche la olvidas, no tomes doble al día siguiente."
+  s: "Trabaja de madrugada. Pregunta por el horario de la atorvastatina."
+  a: "Consulta sobre adherencia, sin síntomas."
+  p: "Fijar un horario constante y comunicarlo al médico."
+far36:
+  r: "Anota así:\n\n> Refiere tos seca persistente que inició después de comenzar captopril 25 mg cada 12 horas. Sin alergias registradas.\n\nEs útil porque la tos es un efecto descrito con este tipo de medicamento: no produce flema, persiste y se quita al interrumpirlo {captopril 4.4}. Esa decisión la toma el médico; que ella **no lo deje por su cuenta**.\n\nCompleta con: cuándo empezó, si empeora de noche, fiebre, flema, falta de aire y la tensión de hoy. Si menciona hinchazón de labios, lengua o cara, avisa de inmediato."
+  s: "Tos seca desde el inicio de captopril."
+  a: "Tos compatible con efecto adverso de captopril; otras causas por descartar."
+  p: "Informar al médico para valorar el cambio. No suspender sin indicación."
+far37:
+  r: "No, Ramón, **no lo tomes**. El naproxeno con la warfarina aumenta el riesgo de sangrado {naproxeno 4.4}, y quien te lo recomendó quizá no sabía que usas un anticoagulante. El ibuprofeno y la aspirina tienen el mismo problema.\n\nPara la espalda, prueba calor local y moverte con suavidad, y llama a tu médico para que te indique un analgésico que puedas usar.\n\nSi ya tomaste alguno, vigila moretones, sangrado de encías y el color de las heces. Con heces negras, orina roja o debilidad en las piernas, ve a urgencias."
+  s: "Dolor de espalda. Le recomendaron naproxeno."
+  a: "Interacción de gravedad alta entre naproxeno y warfarina."
+  p: "Evitar AINEs y consultar hoy por un analgésico seguro."
+far38:
+  r: "Sí hay: 80 unidades de omeprazol 20 mg, y no figura como medicamento que requiera récipe. Es la misma dosis que toma.\n\nPregúntale desde cuándo está sin tratamiento y si tiene dolor de estómago, heces negras o vómito con sangre. Tuvo una úlcera, así que si responde que sí a algo de eso, pásala a enfermería de inmediato. Si está bien, ayúdala a retirarlo hoy y dale cita de control."
+far39:
+  r: "No las combines sin hablar con tu médico, Héctor. La claritromicina aumenta la cantidad de atorvastatina en la sangre y eso puede **dañar los músculos** {atorvastatina 4.4}. Tu dosis, 40 mg, hace más importante revisarlo.\n\nLlama hoy a quien te recetó el antibiótico y dile que tomas atorvastatina. Puede cambiarlo o indicarte qué hacer con la pastilla del colesterol mientras dure. No lo decidas solo.\n\nSi ya tomaste las dos y tienes dolor muscular fuerte, debilidad u orina oscura, ve a urgencias."
+  s: "Pregunta si puede tomar claritromicina con atorvastatina."
+  a: "Interacción de gravedad alta con riesgo de daño muscular."
+  p: "No combinar hasta contactar al médico. Vigilar dolor muscular y orina oscura."
+far40:
+  r: "Camila, la levotiroxina primero: en ayunas, con agua, entre 30 y 60 minutos antes del desayuno {seguridad farmacológica secc. 3}. El hierro **no va al mismo tiempo**, porque reduce su absorción {levotiroxina 4.5}.\n\nUna forma práctica es dejar el hierro para la tarde o la noche, lejos del café, el té y la leche. Confirma el horario exacto con tu médico o farmacéutico, sobre todo porque tu dosis de tiroides está en ajuste.\n\nAvísale que empezaste hierro, por si quiere repetir la TSH."
+  s: "Pregunta cómo separar levotiroxina y hierro."
+  a: "Interacción moderada: el hierro disminuye la absorción de la levotiroxina."
+  p: "Separar las tomas, confirmar el intervalo y valorar control de TSH."
+far41:
+  r: "En tu caso, Luis, **no la uses sin permiso de tu médico**. La sal de potasio puede subir el potasio en la sangre, y tú tienes dos motivos para evitarla: tomas enalapril, que también lo eleva, y tienes enfermedad renal {enalapril 4.4}. Un potasio muy alto puede afectar el corazón.\n\nSi quieres bajar la sal normal, sazona con ajo, limón, cebolla o hierbas. Si ya usaste la de potasio varios días, avisa a tu médico para que valore un examen de sangre.\n\nVe a urgencias si sientes debilidad marcada, palpitaciones o hormigueo."
+  s: "Pregunta si puede sustituir la sal común por sal de potasio."
+  a: "Riesgo de potasio alto por enalapril y enfermedad renal crónica."
+  p: "Evitar sustitutos con potasio y valorar control de potasio si ya los usó."
+far42:
+  r: "Es muy probable que se relacione, Pedro: las molestias digestivas son los efectos más frecuentes del ibuprofeno {ibuprofeno 4.8}, y el ardor también puede ser señal de una úlcera {úlcera péptica}.\n\nNo tomes más ibuprofeno hasta consultarlo, y evita aspirina, naproxeno, alcohol y comidas picantes. Si el ardor no se quita en uno o dos días, pide que te vean. Cuenta también por qué lo tomabas, para buscar otra opción.\n\nVe a urgencias si vomitas sangre o algo como café molido, si tienes heces negras o un dolor fuerte y repentino."
+  s: "Ardor de estómago tras tres días de ibuprofeno."
+  a: "Molestia digestiva posiblemente asociada a ibuprofeno."
+  p: "Evitar AINEs y consultar en 24 a 48 horas si persiste."

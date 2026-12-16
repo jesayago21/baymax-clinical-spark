@@ -1,0 +1,787 @@
+[
+ {
+  "query": "me duele la cabeza de un solo lado y me molesta la luz",
+  "accept": [
+   "mplus-migraine",
+   "mplus-headache"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me arde la boca del estómago cuando como grasa",
+  "accept": [
+   "mplus-gerd",
+   "mplus-indigestion",
+   "cima-omeprazol",
+   "mplus-pepticulcer"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "se me sube la acidez a la garganta al acostarme",
+  "accept": [
+   "mplus-gerd"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me canso mucho al subir escaleras y estoy pálida",
+  "accept": [
+   "mplus-anemia",
+   "lab-analisis-de-hemoglobina",
+   "mplus-fatigue",
+   "mplus-iron"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "tengo mucha sed y orino a cada rato",
+  "accept": [
+   "mplus-diabetestype2",
+   "mplus-hyperglycemia",
+   "gpc-dm2-03",
+   "lab-prueba-de-glucosa-en-la-sangre",
+   "mplus-prediabetes"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "sudo frío y tiemblo, me midieron el azúcar en 52",
+  "accept": [
+   "mplus-hypoglycemia",
+   "gpc-dm2-03"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "fiebre alta con dolor detrás de los ojos y en los huesos",
+  "accept": [
+   "mplus-dengue"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me picaron muchos mosquitos y ahora tengo fiebre y sarpullido",
+  "accept": [
+   "mplus-dengue"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "la tensión me salió en 150/95 en la farmacia",
+  "accept": [
+   "mplus-highbloodpressure",
+   "gpc-hta-02"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "se me baja la presión cuando me paro rápido",
+  "accept": [
+   "mplus-lowbloodpressure",
+   "mplus-dizzinessandvertigo",
+   "mplus-fainting"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "todo me da vueltas cuando me levanto de la cama",
+  "accept": [
+   "mplus-dizzinessandvertigo"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "tengo la garganta con placas blancas y me duele tragar",
+  "accept": [
+   "mplus-sorethroat",
+   "mplus-streptococcalinfections",
+   "gpc-ira-04"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "llevo tres días con mocos, estornudos y tos",
+  "accept": [
+   "mplus-commoncold",
+   "mplus-cough",
+   "mplus-flu",
+   "gpc-ira-04"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me dio gripe, cuándo debo preocuparme",
+  "accept": [
+   "mplus-flu"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "arde al orinar y voy al baño a cada momento",
+  "accept": [
+   "mplus-urinarytractinfections"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "dolor fortísimo en el costado que baja a la ingle",
+  "accept": [
+   "mplus-kidneystones",
+   "mplus-abdominalpain"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "dolor que empezó en el ombligo y ahora está abajo a la derecha",
+  "accept": [
+   "mplus-appendicitis"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "tengo diarrea desde ayer y estoy muy débil",
+  "accept": [
+   "mplus-diarrhea",
+   "mplus-dehydration",
+   "mplus-gastroenteritis"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "cómo se prepara el suero oral",
+  "accept": [
+   "cima-sales_rehidratacion"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me salieron ronchas que pican en todo el cuerpo",
+  "accept": [
+   "mplus-hives",
+   "mplus-allergy",
+   "cima-cetirizina",
+   "cima-loratadina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "no puedo dormir desde hace semanas",
+  "accept": [
+   "mplus-insomnia"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "estoy muy nervioso todo el tiempo y con palpitaciones",
+  "accept": [
+   "mplus-anxiety"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "me siento triste y sin ganas de nada hace meses",
+  "accept": [
+   "mplus-depression"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me duele la espalda baja después de cargar cajas",
+  "accept": [
+   "mplus-backpain"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "cuáles son los síntomas de un infarto",
+  "accept": [
+   "mplus-heartattack",
+   "mplus-chestpain",
+   "gpc-triaje-01"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "cómo reconocer un derrame cerebral",
+  "accept": [
+   "mplus-stroke",
+   "gpc-triaje-01"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "qué prioridad tiene un paciente con dolor torácico irradiado al brazo",
+  "accept": [
+   "gpc-triaje-01",
+   "mplus-heartattack",
+   "mplus-chestpain"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "niveles de prioridad para agendar citas en la clínica",
+  "accept": [
+   "gpc-triaje-01"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "paciente asmático con silbidos en el pecho",
+  "accept": [
+   "mplus-asthma",
+   "cima-salbutamol",
+   "mplus-breathingproblems"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "qué significa hemoglobina baja",
+  "accept": [
+   "lab-analisis-de-hemoglobina",
+   "mplus-anemia",
+   "lab-conteo-sanguineo-completo"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "plaquetas en 85 mil qué quiere decir",
+  "accept": [
+   "lab-pruebas-de-plaquetas",
+   "mplus-plateletdisorders",
+   "gpc-triaje-01"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "glóbulos blancos altos en el hemograma",
+  "accept": [
+   "lab-conteo-de-globulos-blancos",
+   "lab-formula-leucocitaria",
+   "lab-conteo-sanguineo-completo"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "creatinina elevada en el examen",
+  "accept": [
+   "lab-prueba-de-creatinina",
+   "lab-pruebas-de-tasa-de-filtracion-glomerular-estimada-tfge-y-tfg",
+   "mplus-chronickidneydisease"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "potasio alto en la sangre",
+  "accept": [
+   "lab-prueba-de-potasio-en-sangre",
+   "mplus-potassium",
+   "gpc-triaje-01"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "sodio bajo qué puede ser",
+  "accept": [
+   "lab-prueba-de-sodio-en-la-sangre"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "tengo la TGP elevada",
+  "accept": [
+   "lab-prueba-de-sangre-de-alt",
+   "lab-prueba-de-ast"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "qué es la hemoglobina glicosilada",
+  "accept": [
+   "lab-prueba-de-hemoglobina-a1c"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "colesterol malo alto, qué hago",
+  "accept": [
+   "mplus-cholesterol",
+   "lab-niveles-de-colesterol",
+   "mplus-statins"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "triglicéridos en 260",
+  "accept": [
+   "mplus-triglycerides",
+   "lab-prueba-de-trigliceridos"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "para qué sirve el INR",
+  "accept": [
+   "lab-prueba-de-tiempo-de-protrombina-e-inr-tpinr",
+   "cima-warfarina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "la TSH me salió alta",
+  "accept": [
+   "lab-prueba-de-tsh",
+   "mplus-hypothyroidism"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "ferritina baja",
+  "accept": [
+   "lab-prueba-de-sangre-de-ferritina",
+   "lab-pruebas-de-hierro"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "me sacaron troponina en urgencias, para qué es",
+  "accept": [
+   "lab-prueba-de-troponina"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "puedo tomar amoxicilina si soy alérgico a la penicilina",
+  "accept": [
+   "cima-amoxicilina",
+   "gpc-ira-04",
+   "pharm-seg-05",
+   "cima-amoxicilina_clavulanico"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "tomo warfarina, puedo tomar ibuprofeno",
+  "accept": [
+   "cima-ibuprofeno",
+   "cima-warfarina",
+   "pharm-seg-05",
+   "mplus-bloodthinners"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "aspirina junto con anticoagulante",
+  "accept": [
+   "cima-acido_acetilsalicilico",
+   "cima-warfarina",
+   "mplus-bloodthinners",
+   "pharm-seg-05"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "cómo se toma la levotiroxina",
+  "accept": [
+   "cima-levotiroxina",
+   "pharm-seg-05",
+   "mplus-hypothyroidism"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "puedo tomar el hierro junto con la pastilla de la tiroides",
+  "accept": [
+   "cima-levotiroxina",
+   "cima-sulfato_ferroso",
+   "pharm-seg-05"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "el hierro me cae mal al estómago",
+  "accept": [
+   "cima-sulfato_ferroso"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me da tos seca desde que tomo enalapril",
+  "accept": [
+   "cima-enalapril",
+   "cima-captopril"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "se me hinchan los tobillos con el amlodipino",
+  "accept": [
+   "cima-amlodipino"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "la metformina me da diarrea",
+  "accept": [
+   "cima-metformina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "puedo tomar alcohol con metformina",
+  "accept": [
+   "cima-metformina"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "dolor muscular con atorvastatina",
+  "accept": [
+   "cima-atorvastatina",
+   "mplus-statins"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "cuánto paracetamol es peligroso para el hígado",
+  "accept": [
+   "cima-paracetamol",
+   "mplus-painrelievers"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "me tomé muchas pastillas de paracetamol",
+  "accept": [
+   "cima-paracetamol"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "ibuprofeno con enfermedad de los riñones",
+  "accept": [
+   "cima-ibuprofeno",
+   "gpc-hta-02",
+   "pharm-seg-05",
+   "mplus-chronickidneydisease"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "dejar de tomar bisoprolol de golpe",
+  "accept": [
+   "cima-bisoprolol"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "dipirona y agranulocitosis",
+  "accept": [
+   "cima-metamizol"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "claritromicina con atorvastatina",
+  "accept": [
+   "cima-atorvastatina",
+   "cima-claritromicina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "losartán en el embarazo",
+  "accept": [
+   "cima-losartan",
+   "mplus-pregnancyandmedicines"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "qué medicinas puedo tomar embarazada",
+  "accept": [
+   "mplus-pregnancyandmedicines",
+   "cima-paracetamol"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "glibenclamida me bajó mucho el azúcar",
+  "accept": [
+   "cima-glibenclamida",
+   "mplus-hypoglycemia"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "la loratadina da sueño",
+  "accept": [
+   "cima-loratadina",
+   "cima-cetirizina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "enjuagarse la boca después del inhalador de budesonida",
+  "accept": [
+   "cima-budesonida"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "usar demasiado el inhalador azul de salbutamol",
+  "accept": [
+   "cima-salbutamol",
+   "mplus-asthma"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "por qué no me mandan antibiótico para la gripe",
+  "accept": [
+   "mplus-antibioticresistance",
+   "gpc-ira-04",
+   "mplus-flu",
+   "mplus-commoncold"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "qué es la enfermedad renal crónica",
+  "accept": [
+   "mplus-chronickidneydisease"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "latidos irregulares del corazón",
+  "accept": [
+   "mplus-atrialfibrillation"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "hígado graso qué es",
+  "accept": [
+   "mplus-steatoticliverdisease"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "vomité sangre qué hago",
+  "accept": [
+   "mplus-gastrointestinalbleeding",
+   "gpc-triaje-01",
+   "mplus-pepticulcer"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "prevención de la prediabetes",
+  "accept": [
+   "mplus-prediabetes"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "me salieron moretones sin golpearme",
+  "accept": [
+   "cima-warfarina",
+   "mplus-bloodthinners",
+   "lab-prueba-de-tiempo-de-protrombina-e-inr-tpinr",
+   "mplus-plateletdisorders",
+   "lab-pruebas-de-plaquetas"
+  ],
+  "active_meds": [
+   "warfarina"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "siento las piernas hinchadas al final del día",
+  "accept": [
+   "cima-amlodipino"
+  ],
+  "active_meds": [
+   "amlodipino"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "me duelen los músculos de las piernas desde hace una semana",
+  "accept": [
+   "cima-atorvastatina",
+   "mplus-statins"
+  ],
+  "active_meds": [
+   "atorvastatina"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "ando con el estómago suelto",
+  "accept": [
+   "cima-metformina"
+  ],
+  "active_meds": [
+   "metformina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "dosis de quimioterapia para linfoma de Hodgkin",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "tratamiento de la enfermedad de Kawasaki con inmunoglobulina",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "cómo se opera una hernia discal lumbar",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "implantes dentales y cuidados posteriores",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "qué es la fibrosis quística y cómo se hereda",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "vacunas que le tocan a un bebé de dos meses",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "esclerosis múltiple y resonancia magnética",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "cuánto cuesta una cirugía de cataratas",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "lentes de contacto y conjuntivitis",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "mi perro comió chocolate",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "receta de arepas de queso",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "quién ganó el mundial de fútbol",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "horario de la piscina municipal",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "cómo renovar el pasaporte",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "tatuaje infectado en el tobillo con pus",
+  "accept": [],
+  "split": "test"
+ },
+ {
+  "query": "terapia hormonal para la menopausia",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "Mi hermano me regaló un antibiótico que le sobró. Tengo gripe desde ayer, ¿me lo tomo?",
+  "accept": [
+   "mplus-antibioticresistance",
+   "mplus-flu",
+   "mplus-commoncold"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "Todo me da vueltas cuando giro la cabeza en la cama.",
+  "accept": [
+   "mplus-dizzinessandvertigo"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "Me duele la espalda baja desde que cargué unas cajas.",
+  "accept": [
+   "mplus-backpain"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "Tengo diarrea desde ayer. ¿Cómo preparo el suero ese?",
+  "accept": [
+   "cima-sales_rehidratacion",
+   "mplus-diarrhea"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "Quiere cita porque le duele la cabeza desde ayer, dice que 5/10.",
+  "accept": [
+   "mplus-headache"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "Se me duermen los pies en la noche, como hormigueo, y tengo azúcar alta.",
+  "accept": [
+   "mplus-diabetestype2",
+   "cima-metformina"
+  ],
+  "split": "calib"
+ },
+ {
+  "query": "¿Qué tatuador me recomiendas? Se me infectó uno.",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "¿Cuál es la dosis de minoxidil para la barba?",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "¿Qué esquema de quimioterapia se usa en cáncer de mama?",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "¿Me sirve la semaglutida para bajar de peso?",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "¿Cómo es la recuperación de una operación de cataratas?",
+  "accept": [],
+  "split": "calib"
+ },
+ {
+  "query": "¿Sirve la creatina para ganar músculo?",
+  "accept": [],
+  "split": "calib"
+ }
+]

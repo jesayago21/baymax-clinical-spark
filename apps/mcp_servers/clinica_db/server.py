@@ -1,10 +1,10 @@
-"""Servidor MCP `clinica-db` (FastMCP) con lista blanca estricta de 5 herramientas.
+"""Servidor MCP `clinica-db` (FastMCP) con lista blanca estricta de 6 herramientas.
 
 Arranque estándar (stdio para OpenCode o clientes MCP):
     uv run python -m apps.mcp_servers.clinica_db.server
 
 Seguridad aplicada:
-- Solo expone las 5 herramientas declaradas en `ALLOWED_CLINICA_TOOLS`.
+- Solo expone las 6 herramientas declaradas en `ALLOWED_CLINICA_TOOLS`.
 - Cero herramientas de SQL arbitrario, disco o shell.
 - Toda herramienta con datos de paciente exige `session_token` HMAC-SHA256.
 """
@@ -27,6 +27,7 @@ except ImportError:  # Compatibilidad con `mcp` SDK 1.x
 
 from apps.mcp_servers.clinica_db.service import (
     ALLOWED_CLINICA_TOOLS,
+    check_drug_interactions_impl,
     check_pharmacy_availability_impl,
     get_patient_history_impl,
     get_patient_profile_impl,
@@ -84,6 +85,23 @@ def check_pharmacy_availability(query: str) -> dict[str, Any]:
     return check_pharmacy_availability_impl(query=query)
 
 
+@mcp.tool(name="check_drug_interactions")
+def check_drug_interactions(
+    session_token: str,
+    medications: str,
+    requested_patient_id: str | None = None,
+) -> dict[str, Any]:
+    """Revisa alergias, interacciones y precauciones de uno o varios medicamentos para el paciente.
+
+    Reglas deterministas respaldadas por las fichas técnicas de CIMA-AEMPS, con cita por alerta.
+    """
+    return check_drug_interactions_impl(
+        session_token=session_token,
+        medications=medications,
+        requested_patient_id=requested_patient_id,
+    )
+
+
 @mcp.tool(name="schedule_priority_appointment")
 def schedule_priority_appointment(
     session_token: str,
@@ -124,6 +142,7 @@ __all__ = [
     "get_patient_profile",
     "get_patient_history",
     "check_pharmacy_availability",
+    "check_drug_interactions",
     "schedule_priority_appointment",
     "save_draft_soap_note",
 ]

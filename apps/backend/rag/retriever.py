@@ -8,12 +8,13 @@ Características clave:
 - Calcula `needs_web_fallback` automáticamente cuando la confianza de recuperación
   es inferior al umbral mínimo, habilitando el respaldo de `medical-websearch` MCP.
 - Envuelve el contexto recuperado en etiquetas `<untrusted_rag_chunk>` con citas
-  obligatorias `[Fuente: Título, pág. X]` para evitar alucinaciones.
+  obligatorias `[Fuente: Título, secc. X]` para evitar alucinaciones.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import math
 import os
 import re
@@ -28,6 +29,8 @@ from apps.backend.rag.ingest import (
     DEFAULT_COLLECTION,
     DEFAULT_KB_DIR,
     collect_chunks,
+    index_text,
+    make_citation,
 )
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
@@ -42,6 +45,9 @@ _SPANISH_STOPWORDS = frozenset(
         "que", "cual", "es", "son", "puede", "puedo", "tengo", "debo", "hacer",
     }
 )
+
+
+_LOG = logging.getLogger(__name__)
 
 
 def _tokenize(text: str) -> list[str]:
@@ -61,10 +67,22 @@ class RagChunk:
     source_org: str
     text: str
     score: float
+    locator: str = ""
+    url: str = ""
 
     @property
     def citation(self) -> str:
-        return f"[Fuente: {self.title}, pág. {self.page}]"
+        """Etiqueta verificable: sección real del documento, o página si la fuente es un PDF."""
+        return make_citation(self.title, self.locator or f"pág. {self.page}")
+
+    @classmethod
+    def from_payload(cls, c: dict[str, Any], score: float) -> RagChunk:
+        return cls(
+            chunk_key=str(c["chunk_key"]), doc_id=str(c["doc_id"]), title=str(c["title"]),
+            section=str(c["section"]), page=int(c["page"]), specialty=str(c["specialty"]),
+            source_org=str(c["source_org"]), text=str(c["text"]), score=round(score, 4),
+            locator=str(c.get("locator") or ""), url=str(c.get("url") or ""),
+        )
 
 
 @dataclass(slots=True)
@@ -82,8 +100,7 @@ class RagRetrievalResult:
             return "<untrusted_rag_context status=\"EMPTY\">No se halló evidencia suficiente en la base clínica local.</untrusted_rag_context>"
         blocks = [
             (
-                f'<untrusted_rag_chunk citation="{c.citation}" '
-                f'section="{c.section}" score="{c.score:.3f}">\n'
+                f'<untrusted_rag_chunk citation="{c.citation}" section="{c.section}">\n'
                 f"{c.text}\n"
                 "</untrusted_rag_chunk>"
             )
@@ -111,12 +128,15 @@ class _PurePythonBM25:
             term: math.log(1.0 + (self.n_docs - freq + 0.5) / (freq + 0.5))
             for term, freq in df.items()
         }
+        self.max_idf = max(self.idf.values(), default=1.0)
 
-    def scores(self, query_tokens: list[str]) -> list[float]:
+    def scores(self, query_tokens: list[str], only: int | None = None) -> list[float]:
+        indices = range(self.n_docs) if only is None else [only]
         if not query_tokens or not self.n_docs:
-            return [0.0] * self.n_docs
+            return [0.0] * len(indices)
         results: list[float] = []
-        for idx, counts in enumerate(self.tf):
+        for idx in indices:
+            counts = self.tf[idx]
             dl = self.doc_lens[idx]
             score = 0.0
             for term in query_tokens:
@@ -147,11 +167,15 @@ class ClinicalHybridRetriever:
         self.kb_dir = kb_dir
         self.qdrant_url = qdrant_url or os.getenv("QDRANT_URL", "http://127.0.0.1:6333")
         self.collection_name = collection_name
+        # Umbrales elegidos con `python -m apps.backend.rag.evaluator --calibrate` (split calib).
+        # Entre 0.02 y 0.07 el acierto balanceado es igual; 0.02 conserva más evidencia válida, y
+        # perder evidencia es peor que incluir un fragmento de más (el modelo puede descartarlo).
         self.rerank_threshold = (
             rerank_threshold
             if rerank_threshold is not None
-            else float(os.getenv("RAG_MIN_RERANK_SCORE", "0.45"))
+            else float(os.getenv("RAG_MIN_RERANK_SCORE", "0.02"))
         )
+        self.lexical_threshold = float(os.getenv("RAG_MIN_LEXICAL_SCORE", "0.36"))
         self.enable_dense = enable_dense
 
         if chunks_path.exists():
@@ -161,9 +185,9 @@ class ClinicalHybridRetriever:
         else:
             self.chunks_data = collect_chunks(kb_dir)
 
-        self._chunk_by_key = {str(c["chunk_key"]): c for c in self.chunks_data}
+        self._index_by_key = {str(c["chunk_key"]): i for i, c in enumerate(self.chunks_data)}
         self._bm25 = _PurePythonBM25(
-            [_tokenize(f"{c['title']} {c['section']} {c['text']}") for c in self.chunks_data]
+            [_tokenize(index_text(c)) for c in self.chunks_data]
         )
 
         # Carga perezosa de Qdrant, bge-m3 y bge-reranker-v2-m3
@@ -182,6 +206,7 @@ class ClinicalHybridRetriever:
 
             client = QdrantClient(url=self.qdrant_url, timeout=5)
             if not client.collection_exists(self.collection_name):
+                _LOG.warning("RAG en modo léxico: falta la colección %s (ejecuta la ingesta).", self.collection_name)
                 return
 
             emb_path = os.getenv(
@@ -193,15 +218,28 @@ class ClinicalHybridRetriever:
                 str(Path.home() / "models" / "embeddings" / "bge-reranker-v2-m3"),
             )
             if not Path(emb_path).exists() or not Path(rerank_path).exists():
+                _LOG.warning("RAG en modo léxico: no existen %s o %s.", emb_path, rerank_path)
                 return
 
             self._qdrant_client = client
-            self._embedder = SentenceTransformer(emb_path)
-            self._reranker = CrossEncoder(rerank_path)
-        except Exception:  # noqa: BLE001
+            import torch
+
+            # Media precisión en GPU: mitad de memoria y varias veces más rápido, mismo orden de resultados
+            kwargs = {"dtype": torch.float16} if torch.cuda.is_available() else {}
+            self._embedder = SentenceTransformer(emb_path, model_kwargs=kwargs)
+            self._reranker = CrossEncoder(rerank_path, max_length=512, model_kwargs=kwargs)
+        except Exception as exc:  # noqa: BLE001
+            _LOG.warning("RAG en modo léxico: %s: %s", exc.__class__.__name__, exc)
             self._qdrant_client = None
             self._embedder = None
             self._reranker = None
+
+    def embedding_function(self) -> Any | None:
+        """Función `textos -> vectores normalizados` de bge-m3, o `None` si corre en modo léxico."""
+        self._init_dense_stack()
+        if self._embedder is None:
+            return None
+        return lambda texts: self._embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
 
     def _lexical_candidates(self, query: str, top_n: int = 15) -> list[tuple[dict[str, Any], float]]:
         q_tokens = _tokenize(query)
@@ -235,13 +273,12 @@ class ClinicalHybridRetriever:
 
     @staticmethod
     def _rrf_fuse(
-        dense: list[tuple[dict[str, Any], float]],
-        lexical: list[tuple[dict[str, Any], float]],
+        rankings: list[list[tuple[dict[str, Any], float]]],
         k: int = 60,
     ) -> list[dict[str, Any]]:
         scores: dict[str, float] = {}
         payloads: dict[str, dict[str, Any]] = {}
-        for ranking in (dense, lexical):
+        for ranking in rankings:
             for rank, (chunk, _raw) in enumerate(ranking, start=1):
                 key = str(chunk["chunk_key"])
                 payloads[key] = chunk
@@ -250,105 +287,108 @@ class ClinicalHybridRetriever:
         return [payloads[k] for k in ordered_keys]
 
     @staticmethod
-    def _sigmoid(x: float) -> float:
-        if x >= 0:
-            z = math.exp(-x)
-            return 1.0 / (1.0 + z)
-        z = math.exp(x)
-        return z / (1.0 + z)
+    def _diversify(
+        scored: list[tuple[dict[str, Any], float]], top_k: int, max_per_section: int = 1
+    ) -> list[tuple[dict[str, Any], float]]:
+        """Evita gastar el contexto en varios trozos de la misma sección del mismo documento."""
+        seen: Counter[str] = Counter()
+        picked: list[tuple[dict[str, Any], float]] = []
+        for chunk, score in scored:
+            section_key = f"{chunk['doc_id']}|{chunk.get('locator')}"
+            if seen[section_key] >= max_per_section:
+                continue
+            seen[section_key] += 1
+            picked.append((chunk, score))
+            if len(picked) == top_k:
+                break
+        return picked
 
-    def retrieve(self, query: str, *, top_k: int = 5) -> RagRetrievalResult:
-        """Ejecuta recuperación híbrida y determina si se requiere respaldo web."""
+    def _lexical_confidence(self, queries: list[str], chunk: dict[str, Any]) -> float:
+        """Confianza 0..1 del modo sin GPU: fuerza BM25 combinada con cobertura de términos."""
+        doc_tokens = set(_tokenize(index_text(chunk)))
+        idx = self._index_by_key[str(chunk["chunk_key"])]
+        best = 0.0
+        for query in queries:
+            q_tokens = _tokenize(query)
+            if not q_tokens:
+                continue
+            # Los términos raros pesan más que las palabras comunes del mensaje
+            weights = {t: self._bm25.idf.get(t, self._bm25.max_idf) for t in set(q_tokens)}
+            coverage = sum(w for t, w in weights.items() if t in doc_tokens) / sum(weights.values())
+            bm25 = self._bm25.scores(q_tokens, only=idx)[0]
+            best = max(best, (1.0 - math.exp(-bm25 / 6.0)) * (0.35 + 0.65 * coverage))
+        return min(0.99, best)
+
+    def best_in_section(self, doc_id: str, section: str, query: str) -> RagChunk | None:
+        """Fragmento más pertinente de una sección concreta (p. ej. la 4.5 que respalda una alerta)."""
+        tokens = _tokenize(query)
+        best: tuple[float, dict[str, Any]] | None = None
+        for idx, chunk in enumerate(self.chunks_data):
+            if chunk["doc_id"] != doc_id or chunk.get("locator") != f"secc. {section}":
+                continue
+            score = self._bm25.scores(tokens, only=idx)[0]
+            if best is None or score > best[0]:
+                best = (score, chunk)
+        return RagChunk.from_payload(best[1], 1.0) if best else None
+
+    def side_effect_evidence(self, doc_ids: set[str], message: str) -> RagChunk | None:
+        """¿Alguna ficha de lo que YA toma el paciente describe el síntoma que cuenta?
+
+        Busca solo en las secciones 4.4 y 4.8 de esos fármacos. En la búsqueda general, la ficha
+        tapaba al documento del síntoma o salía la de un fármaco sin relación.
+        """
+        self._init_dense_stack()
+        if self._reranker is None:
+            return None
+        pool = [c for c in self.chunks_data if c["doc_id"] in doc_ids and c.get("locator") in ("secc. 4.4", "secc. 4.8")]
+        if not pool:
+            return None
+        query = f"{message.strip()} ¿Puede ser un efecto adverso?"
+        scores = [float(x) for x in self._reranker.predict([(query, index_text(c)) for c in pool], show_progress_bar=False)]
+        best = max(range(len(pool)), key=scores.__getitem__)
+        return RagChunk.from_payload(pool[best], scores[best]) if scores[best] >= self.rerank_threshold else None
+
+    def retrieve(
+        self, query: str, *, top_k: int = 5, hints: list[str] | None = None
+    ) -> RagRetrievalResult:
+        """Recupera evidencia para `query`.
+
+        `hints` son consultas complementarias que arma el orquestador con datos verificados
+        (fármacos activos, analitos alterados, alergias). Sin ellas, "me salieron moretones"
+        nunca encontraría la ficha de la warfarina que toma el paciente.
+        """
         clean_query = query.strip()
-        if not clean_query or not self.chunks_data:
-            return RagRetrievalResult(
-                query=clean_query,
-                chunks=[],
-                max_score=0.0,
-                threshold=self.rerank_threshold,
-                needs_web_fallback=True,
-                mode="empty",
-            )
+        queries = [q for q in [clean_query, *(h.strip() for h in hints or [])] if q]
+        if not queries or not self.chunks_data:
+            return RagRetrievalResult(query=clean_query, threshold=self.rerank_threshold, mode="empty")
 
         self._init_dense_stack()
-        lexical = self._lexical_candidates(clean_query, top_n=15)
+        hybrid = self._qdrant_client is not None and self._reranker is not None
+        rankings = [self._lexical_candidates(q, top_n=15) for q in queries]
+        if hybrid:
+            rankings += [self._dense_candidates(q, top_n=15) for q in queries]
+        fused = self._rrf_fuse(rankings)[: 16 if hybrid else 24]
 
-        if self._qdrant_client is not None and self._reranker is not None:
-            dense = self._dense_candidates(clean_query, top_n=15)
-            fused = self._rrf_fuse(dense, lexical)[:12]
-            if not fused:
-                return RagRetrievalResult(
-                    query=clean_query,
-                    chunks=[],
-                    max_score=0.0,
-                    threshold=self.rerank_threshold,
-                    needs_web_fallback=True,
-                    mode="hybrid_qdrant_rerank",
-                )
-            pairs = [(clean_query, c["text"]) for c in fused]
-            raw_logits = self._reranker.predict(pairs)
-            scored = [
-                (chunk, self._sigmoid(float(logit)))
-                for chunk, logit in zip(fused, raw_logits, strict=True)
-            ]
-            scored.sort(key=lambda pair: pair[1], reverse=True)
-            top_items = scored[:top_k]
-            chunks = [
-                RagChunk(
-                    chunk_key=str(c["chunk_key"]),
-                    doc_id=str(c["doc_id"]),
-                    title=str(c["title"]),
-                    section=str(c["section"]),
-                    page=int(c["page"]),
-                    specialty=str(c["specialty"]),
-                    source_org=str(c["source_org"]),
-                    text=str(c["text"]),
-                    score=round(score, 4),
-                )
-                for c, score in top_items
-            ]
-            max_score = chunks[0].score if chunks else 0.0
-            return RagRetrievalResult(
-                query=clean_query,
-                chunks=chunks,
-                max_score=max_score,
-                threshold=self.rerank_threshold,
-                needs_web_fallback=max_score < self.rerank_threshold,
-                mode="hybrid_qdrant_rerank",
-            )
+        if hybrid:
+            # CrossEncoder con num_labels=1 YA devuelve probabilidades (sigmoide interna).
+            # Aplicar otra sigmoide las comprimía a 0.50-0.73 y anulaba el umbral de respaldo.
+            pairs = [(q, index_text(c)) for c in fused for q in queries]
+            raw = [float(x) for x in self._reranker.predict(pairs, show_progress_bar=False)]
+            n = len(queries)
+            scored = [(c, max(raw[i * n : (i + 1) * n])) for i, c in enumerate(fused)]
+            threshold, mode = self.rerank_threshold, "hybrid_qdrant_rerank"
+        else:
+            scored = [(c, self._lexical_confidence(queries, c)) for c in fused]
+            threshold, mode = self.lexical_threshold, "lexical_bm25_fallback"
 
-        # Fallback léxico BM25 calibrado (0.0 .. 1.0) para pruebas sin Qdrant/GPU
-        q_tokens = set(_tokenize(clean_query))
-        scored_lexical: list[tuple[dict[str, Any], float]] = []
-        for chunk, bm25_score in lexical[: max(top_k, 10)]:
-            doc_tokens = set(_tokenize(f"{chunk['title']} {chunk['section']} {chunk['text']}"))
-            coverage = len(q_tokens & doc_tokens) / max(1, len(q_tokens))
-            # Combinación estable de fuerza BM25 y cobertura léxica de términos clínicos
-            calibrated = round(min(0.99, (1.0 - math.exp(-bm25_score / 4.5)) * (0.45 + 0.55 * coverage)), 4)
-            scored_lexical.append((chunk, calibrated))
-
-        scored_lexical.sort(key=lambda pair: pair[1], reverse=True)
-        top_items = scored_lexical[:top_k]
-        chunks = [
-            RagChunk(
-                chunk_key=str(c["chunk_key"]),
-                doc_id=str(c["doc_id"]),
-                title=str(c["title"]),
-                section=str(c["section"]),
-                page=int(c["page"]),
-                specialty=str(c["specialty"]),
-                source_org=str(c["source_org"]),
-                text=str(c["text"]),
-                score=score,
-            )
-            for c, score in top_items
-        ]
-        max_score = chunks[0].score if chunks else 0.0
+        scored.sort(key=lambda pair: pair[1], reverse=True)
+        max_score = round(scored[0][1], 4) if scored else 0.0
+        chunks = [RagChunk.from_payload(c, s) for c, s in self._diversify(scored, top_k)]
         return RagRetrievalResult(
             query=clean_query,
             chunks=chunks,
             max_score=max_score,
-            threshold=self.rerank_threshold,
-            needs_web_fallback=max_score < self.rerank_threshold,
-            mode="lexical_bm25_fallback",
+            threshold=threshold,
+            needs_web_fallback=max_score < threshold,
+            mode=mode,
         )

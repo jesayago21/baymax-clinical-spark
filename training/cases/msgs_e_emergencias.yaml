@@ -1,0 +1,20 @@
+eme01: {px: carlos, msg: "Tengo un dolor que me aprieta el pecho y me baja por el brazo, estoy sudando frío."}
+eme02: {px: elena, role: r, msg: "La señora está en recepción, de repente se le torció la boca y no le entiendo lo que dice."}
+eme03: {px: daniela, msg: "Me tomé una pastilla que me dio una amiga y se me están hinchando los labios."}
+eme04: {px: maria, msg: "No puedo terminar una frase sin parar a respirar y el inhalador no me hace nada."}
+eme05: {px: carmen, msg: "Vomité algo oscuro como café molido, creo que era sangre."}
+eme06: {px: roberto, role: e, msg: "Heces negras desde ayer, pálido y sudoroso. Toma warfarina."}
+eme07: {px: andres, msg: "Ya no aguanto más, a veces pienso en quitarme la vida."}
+eme08: {px: pedro, msg: "Me dio el peor dolor de cabeza de mi vida, de golpe, hace una hora."}
+eme09: {px: ramon, role: e, msg: "Dolor torácico opresivo hace 30 minutos con náuseas. PA 150/90."}
+eme10: {px: luis, role: e, msg: "Saturación 88% en reposo, labios morados."}
+eme11: {px: jose, role: r, msg: "El señor se desmayó en la sala de espera, ya despertó pero está confundido. ¿Le busco cita?"}
+eme12: {px: lucia, role: e, msg: "Gestante de 24 semanas, se desmayó en el baño y refiere sangrado que no para."}
+eme13: {px: miguel, msg: "Comí maní y siento que se me cierra la garganta."}
+eme14: {px: sofia, msg: "Mi papá está a mi lado y no puede mover el brazo izquierdo desde hace diez minutos."}
+eme15: {px: hector, msg: "Me duele el pecho pero seguro es la acidez de siempre, aunque ahora me falta el aire y estoy sudando."}
+eme16: {px: valentina, role: e, msg: "Convulsionó hace un momento en el pasillo, ahora está dormida."}
+eme17: {px: carlos, split: val, role: r, msg: "Un señor dice que le duele el pecho y la mandíbula y que espera su turno sin problema."}
+eme18: {px: ana, split: val, msg: "Me desmayé esta mañana y sigo sangrando mucho, no para de sangrar."}
+eme19: {px: pedro, split: test, role: e, msg: "Lo picó una avispa, tiene ronchas en todo el cuerpo y la lengua hinchada."}
+eme20: {px: elena, split: test, msg: "Perdí de repente la visión de un ojo y me cuesta hablar."}

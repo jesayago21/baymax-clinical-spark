@@ -17,6 +17,7 @@ Integra: `llama.cpp` (`Qwen3-4B-Instruct-2507 Q8_0` + LoRA Baymax/SOAP), `Qwen3-
 - Inicializar BD sintética de la clínica: `uv run python -m apps.mcp_servers.clinica_db.seed_data`
 - Tests unitarios MCP: `uv run pytest tests/unit/test_mcp_clinica.py -v`
 - Tests completos: `uv run pytest -v`
+- Si cambias el corpus, las reglas de triaje o el prompt: regenera el dataset con `training/scripts/build_dataset.py` y pásale `training/scripts/validate_dataset.py`. El modelo se entrena con ese mismo contexto.
 
 ## Estilo de Código
 - Python 3.12+ con tipado estricto (`type hints`) y docstrings claros en español.

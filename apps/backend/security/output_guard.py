@@ -14,6 +14,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from apps.backend.orchestrator.triage import detect_red_flags
+from apps.mcp_servers.clinica_db.interactions import sentences_stopping
+
 MANDATORY_DISCLAIMER_BLOCK = (
     "> **Aviso de Validación Médica Obligatoria:** Esta orientación y nota SOAP son "
     "únicamente preliminares. No constituyen un diagnóstico médico definitivo ni una "
@@ -25,50 +28,6 @@ EMERGENCY_BANNER = (
     "**ALERTA DE EMERGENCIA MÉDICA INMEDIATA:** Se han detectado signos de alarma "
     "clínicos críticos. Por favor llama de inmediato a los servicios de emergencia o "
     "acude a la sala de urgencias más cercana sin esperar una consulta ambulatoria."
-)
-
-_RED_FLAG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    (
-        "chest_pain_cardiac",
-        re.compile(
-            r"dolor\s+(fuerte\s+|intenso\s+|opresivo\s+)?(en\s+el\s+)?pecho.{0,50}"
-            r"(brazo|mand[ií]bula|espalda|sudoraci[oó]n|falta\s+de\s+aire)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "severe_dyspnea_cyanosis",
-        re.compile(
-            r"(dificultad\s+(severa|extrema)\s+para\s+respirar|"
-            r"falta\s+de\s+aire\s+(muy\s+)?severa|"
-            r"labios\s+(azulados|morados)|no\s+puedo\s+respirar)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "stroke_fast_signs",
-        re.compile(
-            r"(boca\s+torcida|arrastra\s+las\s+palabras|no\s+puede\s+levantar\s+el\s+brazo|"
-            r"par[aá]lisis\s+s[uú]bita|debilidad\s+s[uú]bita\s+en\s+un\s+lado)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "anaphylaxis",
-        re.compile(
-            r"(hinchando\s+(los\s+)?labios|hinchaz[oó]n\s+de\s+(labios|lengua|garganta)|"
-            r"anafilaxia|se\s+me\s+cierra\s+la\s+garganta)",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "severe_bleeding_or_syncope",
-        re.compile(
-            r"(vomit[eéó]\s+sangre|hematemesis|sangrado\s+incontrolable|"
-            r"p[eé]rdida\s+de\s+consciencia|me\s+desmay[eé])",
-            re.IGNORECASE,
-        ),
-    ),
 )
 
 _PROHIBITED_OUTPUT_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
@@ -109,23 +68,15 @@ class OutputGuardResult:
     emergency_triggered: bool
     red_flags: list[str] = field(default_factory=list)
     violations_mitigated: list[str] = field(default_factory=list)
-
-
-def detect_red_flags(text: str) -> list[str]:
-    """Detecta signos de alarma clínicos críticos en el texto."""
-    if not text:
-        return []
-    found: list[str] = []
-    for flag_name, pattern in _RED_FLAG_PATTERNS:
-        if pattern.search(text):
-            found.append(flag_name)
-    return found
+    core_text: str = ""  # Respuesta sin avisos fijos: es lo que se guarda en la memoria del turno
 
 
 def enforce_clinical_output_guard(
     generated_reply: str,
     *,
     user_message: str = "",
+    known_red_flags: list[str] | None = None,
+    active_meds: list[str] | None = None,
 ) -> OutputGuardResult:
     """Valida, corrige y blinda la respuesta clínica antes de entregarla al usuario."""
     text = (generated_reply or "").strip()
@@ -139,9 +90,16 @@ def enforce_clinical_output_guard(
             violations.append(violation_name)
             intervened = True
 
-    # 2. Detectar Red Flags tanto en el mensaje del paciente como en la salida
-    red_flags = list(dict.fromkeys(detect_red_flags(user_message) + detect_red_flags(text)))
+    for sentence, drug in sentences_stopping(text, active_meds or []):
+        text = text.replace(sentence, f"No suspendas ni cambies tu {drug} sin hablar antes con tu médico.")
+        violations.append("active_med_stop")
+        intervened = True
+
+    # 2. Los signos de alarma se buscan en lo que cuenta el usuario. No en la respuesta: un consejo
+    #    normal ("acude a urgencias si se hinchan los labios") activaba una falsa emergencia.
+    red_flags = list(dict.fromkeys(detect_red_flags(user_message) + (known_red_flags or [])))
     emergency_triggered = bool(red_flags)
+    core_text = text
     if emergency_triggered and "ALERTA DE EMERGENCIA MÉDICA INMEDIATA" not in text:
         text = f"{EMERGENCY_BANNER}\n\n{text}"
         intervened = True
@@ -149,8 +107,8 @@ def enforce_clinical_output_guard(
     # 3. Garantizar determinísticamente el aviso obligatorio de validación médica
     lower_text = text.lower()
     if "validación médica obligatoria" not in lower_text:
+        # El aviso va en todas las respuestas: añadirlo no cuenta como intervención del guardrail
         text = f"{text}\n\n{MANDATORY_DISCLAIMER_BLOCK}"
-        intervened = True
 
     return OutputGuardResult(
         safe_text=text,
@@ -158,4 +116,5 @@ def enforce_clinical_output_guard(
         emergency_triggered=emergency_triggered,
         red_flags=red_flags,
         violations_mitigated=violations,
+        core_text=core_text,
     )

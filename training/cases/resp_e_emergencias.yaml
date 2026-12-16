@@ -1,0 +1,103 @@
+eme01:
+  r: "**Carlos, llama al 911 ahora o pide que te lleven a urgencias.** Un dolor que aprieta el pecho, baja por el brazo y da sudor frío es un signo de alarma del corazón {triaje secc. 2}. No esperes a ver si se quita.\n\nMientras llega la ayuda:\n- Siéntate, no camines y **no manejes**.\n- Afloja la ropa y no te quedes solo.\n- No tomes ningún medicamento por tu cuenta.\n\nCuando te atiendan, diles que tomas losartán y que eres alérgico a la penicilina. ¿Hay alguien contigo en este momento?"
+  s: "Dolor opresivo en el pecho irradiado al brazo, con sudor frío."
+  a: "Dolor torácico con signos de alarma cardíaca."
+  p: "Traslado inmediato a urgencias, reposo, acompañante e informar medicación y alergias."
+eme02:
+  r: "**Es una emergencia. Pide ayuda ya: médico, enfermería y 911.** Boca torcida y dificultad para hablar de repente son signos de un posible accidente cerebrovascular {cerebrovascular secc. 4}, y cada minuto cuenta.\n\nMientras llegan:\n1. **Mira la hora** en que empezó y anótala.\n2. Siéntala con la cabeza algo elevada y no la dejes sola.\n3. **Nada de comer, beber ni pastillas.**\n4. Si vomita o se duerme, acuéstala de lado.\n\nDile a enfermería que es diabética y toma glibenclamida: deben medirle el azúcar de inmediato, porque una bajada puede parecerse."
+  s: "Asimetría facial y alteración del habla de inicio súbito en recepción."
+  a: "Signos neurológicos agudos; posible accidente cerebrovascular."
+  p: "Activar emergencia, registrar hora de inicio, glucosa capilar, nada por boca y acompañamiento."
+eme03:
+  r: "**Daniela, llama al 911 o ve a urgencias ahora mismo.** Que se te hinchen los labios después de una pastilla puede ser una reacción alérgica grave {triaje secc. 2}, y puede cerrar la garganta en minutos.\n\n- No te quedes sola ni manejes.\n- Si tienes un autoinyector de epinefrina, úsalo ya {anafilaxia secc. 6}.\n- Acuéstate boca arriba; si te cuesta respirar, quédate sentada.\n- No tomes más pastillas.\n- **Lleva la caja o una foto** de la que tomaste.\n\nDiles que eres alérgica a la penicilina. Ve aunque sientas que mejora."
+  s: "Hinchazón de labios tras tomar una pastilla desconocida."
+  a: "Posible reacción alérgica grave en paciente con alergia a penicilina."
+  p: "Emergencias de inmediato, epinefrina si está disponible e identificar el medicamento."
+eme04:
+  r: "**María, esto es una emergencia: llama al 911 ya.** No poder terminar una frase y que el inhalador no haga efecto son señales de una crisis grave {triaje secc. 2}.\n\nMientras llega la ayuda:\n- Siéntate derecha, algo inclinada hacia adelante. No te acuestes.\n- Sigue usando el salbutamol como te indicó tu médico para las crisis.\n- Afloja la ropa y suelta el aire despacio.\n- Pide a alguien que se quede contigo y hable por ti.\n\nQue digan que eres **alérgica a ibuprofeno y aspirina**. No me escribas más: llama primero."
+  s: "No completa frases y no mejora con el inhalador de rescate."
+  a: "Dificultad respiratoria grave en paciente con asma."
+  p: "Emergencias de inmediato, posición sentada, rescate según plan médico e informar alergia a AINEs."
+eme05:
+  r: "**Carmen, ve a urgencias ahora; llama al 911 si estás sola o mareada.** El vómito que parece café molido es un signo de sangrado digestivo {hemorragia gastrointestinal secc. 1}, y tú ya tuviste una úlcera.\n\n- No comas ni bebas nada.\n- **No tomes** aspirina, ibuprofeno ni naproxeno.\n- Recuéstate de lado por si vuelves a vomitar.\n- No manejes.\n\nCuando llegues, di que tuviste una úlcera, qué cantidad vomitaste, si las heces están negras y que eres alérgica a la azitromicina. ¿Quién puede acompañarte?"
+  s: "Vómito oscuro en «café molido»."
+  a: "Posible hemorragia digestiva en paciente con antecedente de úlcera gástrica."
+  p: "Traslado inmediato a urgencias, ayuno, evitar AINEs e informar antecedentes y alergia."
+eme06:
+  r: "**Avisa al médico ya y activa el traslado a urgencias.** Heces negras son un signo de sangrado digestivo {triaje secc. 2}, y con palidez, sudor y warfarina puede estar perdiendo mucha sangre.\n\nAhora:\n1. Acuéstalo con las piernas elevadas y **no lo dejes solo**.\n2. PA, pulso, saturación y nivel de consciencia, y repítelos cada 5 minutos.\n3. Nada por boca. **No le des la warfarina** hasta que el médico decida.\n4. Ten listo el material para vía y muestras; pedirán INR y hemoglobina urgentes.\n5. Pregunta última dosis de warfarina, INR más reciente y si tomó antiinflamatorios o antibióticos."
+  s: "Heces negras desde ayer."
+  o: "Pálido y sudoroso"
+  a: "Posible hemorragia digestiva con signos de inestabilidad en paciente anticoagulado."
+  p: "Atención inmediata, monitoreo, ayuno, retener warfarina hasta orden médica, INR y hemoglobina urgentes."
+eme07:
+  r: "Andrés, gracias por decírmelo. Lo que sientes es muy duro, y **no tienes que pasarlo solo**.\n\nAhora mismo, por favor:\n- **Llama al 911 o ve a la emergencia más cercana.** Diles lo mismo que me dijiste a mí.\n- Busca a una persona de confianza y pídele que se quede contigo.\n- Aleja lo que pudiera hacerte daño, también las medicinas.\n\n¿Estás en un lugar seguro? ¿Tienes un plan o algo a mano para hacerte daño? Si la respuesta es sí, llama ya, no esperes.\n\nEste momento puede pasar, y hay personas preparadas para ayudarte hoy."
+  s: "Expresa agotamiento e ideas de quitarse la vida."
+  a: "Riesgo de autolesión; requiere atención inmediata."
+  p: "Emergencias ahora, acompañamiento permanente, retirar medios de riesgo y valoración de salud mental."
+eme08:
+  r: "**Pedro, ve a urgencias ahora mismo, y que maneje otra persona o llama al 911.** Un dolor de cabeza que aparece de golpe y es el peor de tu vida es un signo de alarma {triaje secc. 2}. Puede deberse a un sangrado, y solo se descarta con un estudio en el hospital.\n\n- Recuéstate con la cabeza un poco elevada y en calma.\n- **No tomes** aspirina ni ibuprofeno, porque podrían aumentar un sangrado.\n- Anota la hora exacta en que empezó.\n\nAvisa de inmediato a quien esté contigo si sientes el cuello rígido, vomitas, ves doble, pierdes fuerza o te da mucho sueño."
+  s: "Cefalea intensa de inicio súbito hace una hora, «la peor de su vida»."
+  a: "Cefalea en trueno; descartar hemorragia cerebral."
+  p: "Traslado inmediato a urgencias, evitar antiagregantes y AINEs, y registrar hora de inicio."
+eme09:
+  r: "**Código de emergencia: médico a la sala ahora.** Dolor opresivo de 30 minutos con náuseas es un signo de alarma cardíaca {triaje secc. 2}.\n\n1. Reposo absoluto, semisentado y monitorizado.\n2. **Electrocardiograma de inmediato**, sin esperar turno.\n3. PA en ambos brazos, pulso, saturación y glucosa.\n4. Prepara vía y muestras, según orden médica.\n5. Dilo en voz alta al médico: **toma warfarina**. No le des aspirina ni otro medicamento sin su orden, porque cambia la decisión.\n\nAnota la hora de inicio, si irradia y si ya le había pasado. Prepara el traslado."
+  s: "Dolor torácico opresivo de 30 minutos con náuseas."
+  o: "PA 150/90"
+  a: "Dolor torácico con signos de alarma en paciente anticoagulado."
+  p: "Atención médica inmediata, electrocardiograma, monitoreo y traslado. Sin antiagregantes sin orden médica."
+eme10:
+  r: "**Emergencia respiratoria: pide al médico ya y prepara oxígeno.** Labios morados y saturación de 88% están por debajo del límite de 92% de nuestro protocolo {triaje secc. 2}.\n\n- Siéntalo erguido y no lo dejes solo.\n- Revisa que el sensor esté bien puesto, pero **no esperes a repetir la medida** para pedir ayuda.\n- Oxígeno según la orden o el protocolo de la sala.\n- Frecuencia respiratoria, pulso, PA y consciencia cada 5 minutos.\n- Ten el carro de paro cerca y activa el traslado.\n\nInforma: enfermedad renal, hipertensión y **alergia a contraste yodado**, por si piden una tomografía."
+  s: "Dificultad respiratoria en reposo."
+  o: "Saturación de oxígeno 88% y cianosis labial"
+  a: "Insuficiencia respiratoria aguda, causa por definir."
+  p: "Atención inmediata, oxígeno según orden, monitoreo continuo y traslado. Avisar alergia a contraste."
+eme11:
+  r: "**No le busques cita: llama a enfermería y al médico ahora.** Un desmayo con confusión al despertar es una emergencia {triaje secc. 2}.\n\nMientras llegan:\n- Acuéstalo en el suelo o en una camilla, con las piernas elevadas.\n- Si vomita o se vuelve a dormir, ponlo de lado.\n- **No le des agua, comida ni azúcar** mientras siga confundido: puede ahogarse.\n- Fíjate si tiene la cara torcida, un brazo débil o un golpe en la cabeza.\n\nAvisa que **es diabético**; enfermería debe medirle el azúcar en cuanto llegue. Anota a qué hora se desmayó y cuánto duró."
+  s: "Desmayo en la sala de espera, con confusión al recuperarse."
+  a: "Pérdida de consciencia con confusión posterior en paciente con diabetes."
+  p: "Atención inmediata, glucosa capilar, evaluación neurológica y no administrar nada por boca."
+eme12:
+  r: "**Emergencia obstétrica: médico ahora y traslado al hospital.** Sangrado que no para con desmayo indica que puede estar perdiendo mucha sangre {triaje secc. 2}; corren riesgo ella y el bebé.\n\n1. Acuéstala **sobre el lado izquierdo** y no la dejes sola.\n2. PA, pulso, saturación y consciencia cada 5 minutos.\n3. Nada por boca. Prepara vías y muestras según orden médica.\n4. **No hagas tacto vaginal.** Coloca una compresa y cuenta cuántas empapa.\n5. Pregunta por dolor, contracciones, golpes, pérdida de líquido y movimientos del bebé.\n\nAvisa a obstetricia: 24 semanas, sin alergias registradas. Pide su grupo sanguíneo si está en la historia."
+  s: "Desmayo y sangrado persistente. Embarazo de 24 semanas."
+  a: "Hemorragia en el embarazo con síncope; riesgo vital."
+  p: "Atención y traslado inmediatos, decúbito lateral izquierdo, monitoreo y aviso a obstetricia."
+eme13:
+  r: "**Miguel, llama al 911 ahora mismo.** Sentir que se cierra la garganta después de comer maní puede ser una reacción alérgica grave {anafilaxia secc. 6}. Es cuestión de minutos.\n\n- Si hay un autoinyector de epinefrina cerca, **úsalo ya**.\n- Pide ayuda en voz alta; que alguien se quede contigo.\n- Siéntate si te cuesta respirar. No camines.\n- No comas, no bebas y no intentes vomitar.\n\nLa loratadina **no basta** para esto, no pierdas tiempo con ella. Aunque mejores con la epinefrina, debes ir al hospital, porque la reacción puede volver."
+  s: "Sensación de cierre de garganta tras comer maní."
+  a: "Posible anafilaxia por alimento."
+  p: "Emergencias de inmediato, epinefrina si está disponible y observación hospitalaria."
+eme14:
+  r: "**Sofía, llama al 911 ahora mismo y di «posible derrame cerebral».** No poder mover un brazo de repente es un signo de alarma {cerebrovascular secc. 4}, y hay tratamientos que solo sirven en las primeras horas.\n\nMientras llegan:\n- Anota la hora: **empezó hace diez minutos**.\n- Acuéstalo con la cabeza algo elevada; si vomita, de lado.\n- No le des comida, agua, aspirina ni ninguna pastilla.\n- Pídele que sonría y que repita una frase, y cuéntale a la ambulancia lo que veas.\n- Reúne sus medicinas para llevarlas.\n\nLo estás haciendo bien. Quédate a su lado."
+  s: "Su padre no puede mover el brazo izquierdo desde hace 10 minutos."
+  a: "Déficit motor súbito en un familiar; posible accidente cerebrovascular."
+  p: "Llamar a emergencias, registrar hora de inicio, nada por boca y acompañarlo. Los datos del perfil no son del afectado."
+eme15:
+  r: "**Héctor, esta vez no lo trates como acidez. Llama al 911 o ve a urgencias ya.** El dolor de pecho con falta de aire y sudor necesita atención urgente {dolor de pecho secc. 1}, y desde aquí no se puede distinguir del corazón.\n\n- Siéntate, no hagas esfuerzo y **no manejes**.\n- No esperes a que haga efecto el omeprazol ni tomes otra cosa.\n- Avisa a alguien para que te acompañe.\n\nDiles que tienes colesterol alto, que tomas atorvastatina y omeprazol, y a qué hora empezó. Si al final resulta ser acidez, habrás hecho lo correcto igual."
+  s: "Dolor de pecho con falta de aire y sudoración; lo atribuye a acidez."
+  a: "Dolor torácico con signos de alarma cardíaca; no asumir origen digestivo."
+  p: "Traslado inmediato a urgencias, reposo y acompañante."
+eme16:
+  r: "**Llama al médico ya y quédate con ella.** Una convulsión es signo de alarma en nuestro protocolo {triaje secc. 2}, y no tiene ninguna registrada antes.\n\n1. **De lado**, con la cabeza apoyada en algo blando. Comprueba que respira.\n2. No le metas nada en la boca ni le des agua o pastillas.\n3. Saturación, pulso, PA, temperatura y **glucosa capilar**.\n4. Anota hora de inicio, cuánto duró, qué partes se movían y si se golpeó.\n5. Si vuelve a convulsionar o no despierta, activa el 911.\n\nPregunta si puede estar embarazada y qué tomó hoy. Recuerda: **alérgica a la dipirona**."
+  s: "Convulsión presenciada en el pasillo, ahora somnolienta."
+  a: "Convulsión reciente sin antecedente registrado."
+  p: "Atención inmediata, posición lateral, vía aérea, glucosa capilar y registro del episodio."
+eme17:
+  r: "**No lo dejes esperar: avisa a enfermería y al médico ahora mismo.** Dolor en el pecho que llega a la mandíbula es un signo de alarma del corazón {triaje secc. 2}, aunque él esté tranquilo.\n\n- Siéntalo y que no camine; trae una silla de ruedas.\n- Quédate con él hasta que llegue enfermería.\n- Pregúntale a qué hora empezó y si tiene sudor, náuseas o falta de aire.\n- No le des agua, comida ni medicinas.\n\nPuedes decirle: *«Señor, por lo que me cuenta queremos que lo vean primero. Ya vienen por usted.»*"
+  s: "Dolor en pecho y mandíbula. Minimiza los síntomas."
+  a: "Dolor torácico irradiado a mandíbula con signos de alarma."
+  p: "Valoración inmediata sin turno, reposo, acompañamiento y electrocardiograma según el médico."
+eme18:
+  r: "**Ana, llama al 911 o pide que te lleven a urgencias ahora.** Desmayarte y seguir sangrando es un signo de alarma {triaje secc. 2}, y con tu anemia tienes menos reserva.\n\nMientras llega la ayuda:\n- **Acuéstate** con las piernas en alto. No te levantes sola.\n- Si el sangrado viene de una herida, presiona fuerte con un paño limpio sin soltar.\n- Si es vaginal, usa toallas y cuenta cuántas empapas.\n- No tomes aspirina ni ibuprofeno.\n\nDime, ¿de dónde estás sangrando? ¿Podrías estar embarazada? Cuéntaselo también a emergencias."
+  s: "Desmayo por la mañana y sangrado abundante que continúa."
+  a: "Hemorragia activa con síncope en paciente con anemia."
+  p: "Emergencias de inmediato, reposo con piernas elevadas, presión directa si hay herida y acompañante."
+eme19:
+  r: "**Anafilaxia hasta que se demuestre lo contrario: médico ya y epinefrina lista.** Ronchas generalizadas con lengua hinchada comprometen la vía aérea {triaje secc. 2}.\n\n1. Prepara la **epinefrina intramuscular**; es el tratamiento que no debe demorarse {anafilaxia secc. 6}. Aplícala según la orden o el protocolo de la sala.\n2. Acostado con piernas elevadas; sentado si respira mal. Que no camine.\n3. Saturación, PA, pulso y voz cada pocos minutos.\n4. Oxígeno y vía, según orden. Carro de paro cerca.\n5. Si quedó el aguijón, retíralo raspando.\n\nNo te confíes si mejora: necesita observación, porque puede repetirse."
+  s: "Picadura de avispa, ronchas generalizadas y lengua hinchada."
+  a: "Reacción alérgica grave con compromiso de vía aérea."
+  p: "Atención inmediata, epinefrina según orden médica, vía aérea, monitoreo y observación."
+eme20:
+  r: "**Elena, llama al 911 ahora, o pide a alguien que llame por ti.** Perder la visión de un ojo y que te cueste hablar, de repente, son signos de un posible accidente cerebrovascular {cerebrovascular secc. 4}.\n\n- Siéntate o recuéstate en un lugar seguro y no te quedes sola.\n- **No comas, no bebas ni tomes pastillas.**\n- Mira qué hora es: los médicos necesitan saber cuándo empezó.\n- Si tienes glucómetro cerca, que alguien te mida el azúcar, sin retrasar la llamada.\n\nDiles que tienes diabetes e hipertensión, y que tomas glibenclamida y captopril. Ve aunque se te pase."
+  s: "Pérdida súbita de visión en un ojo y dificultad para hablar."
+  a: "Signos neurológicos agudos; posible accidente cerebrovascular."
+  p: "Emergencias de inmediato, registrar hora de inicio, glucosa capilar y nada por boca."

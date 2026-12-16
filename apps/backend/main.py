@@ -6,6 +6,7 @@ Arranque en el DGX Spark:
 
 from __future__ import annotations
 
+import json
 import os
 import urllib.request
 from pathlib import Path
@@ -71,6 +72,16 @@ def _probe_url(url: str) -> bool:
         return False
 
 
+def _loaded_lora(llm_root: str) -> str | None:
+    """Nombre del adaptador activo en llama-server: confirma que se está usando el modelo nuevo."""
+    try:
+        with urllib.request.urlopen(f"{llm_root}/lora-adapters", timeout=2) as resp:  # noqa: S310
+            active = [a for a in json.loads(resp.read().decode("utf-8")) if a.get("scale", 0) > 0]
+    except Exception:  # noqa: BLE001
+        return None
+    return Path(active[0]["path"]).name if active else None
+
+
 @app.post("/auth/session")
 def create_session(req: SessionLoginRequest) -> dict[str, Any]:
     """Emite un token HMAC-SHA256 vinculado estrictamente al paciente seleccionado."""
@@ -121,6 +132,7 @@ async def vision_analyze(
     study_type: StudyType = Form(...),
     message: str = Form("Analiza esta imagen clínica y genera una orientación con nota SOAP."),
     save_soap_draft: bool = Form(False),
+    auto_schedule_specialty: str | None = Form(None),
     file: UploadFile = File(...),
     authorization: str | None = Header(default=None),
 ) -> dict[str, Any]:
@@ -134,6 +146,7 @@ async def vision_analyze(
         vision_bytes=image_bytes,
         study_type=study_type,
         save_soap_draft=save_soap_draft,
+        auto_schedule_specialty=auto_schedule_specialty or None,
     )
 
 
@@ -189,5 +202,8 @@ def health_check() -> dict[str, Any]:
             "qdrant_6333": _probe_url(f"{qdrant_root}/healthz"),
             "clinica_sqlite_ready": db_file.exists(),
         },
+        "lora": _loaded_lora(llm_root),
+        "rag_mode": "hibrido" if orchestrator.semantic_triage else "solo_lexico",
+        "websearch_enabled": os.getenv("WEBSEARCH_ENABLED", "false").strip().lower() == "true",
         "audit_chain": orchestrator.audit.verify_chain(),
     }

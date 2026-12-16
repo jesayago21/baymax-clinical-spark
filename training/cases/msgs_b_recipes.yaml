@@ -1,0 +1,38 @@
+rec01: {px: carlos, role: e, rx: {dr: Dra. Inés Polanco, m: ["Amoxicilina|500 mg|cada 8 horas|7 días", "Paracetamol|500 mg|cada 6 horas si fiebre|3 días"]}, msg: "¿Puedo entregarle esto al paciente?"}
+rec02: {px: roberto, role: e, rx: {dr: Dr. Luis Paredes, m: ["Claritromicina|500 mg|cada 12 horas|7 días"]}, msg: "Le mandaron este antibiótico por una bronquitis. Revísame el récipe."}
+rec03: {px: maria, rx: {dr: Dr. Omar Silva, m: ["Naproxeno|500 mg|cada 12 horas|5 días"]}, msg: "El traumatólogo me mandó esto para el tobillo. ¿Lo compro?"}
+rec04: {px: pedro, rx: {dr: Dra. Inés Polanco, m: ["Ibuprofeno|400 mg|cada 8 horas|5 días", "Omeprazol|20 mg|en ayunas|5 días"]}, msg: "No entiendo la letra del doctor, ¿qué me mandó y cómo se toma?"}
+rec05: {px: camila, role: e, rx: {dr: Dr. Luis Paredes, m: ["Sulfato ferroso|300 mg|una vez al día|30 días"]}, msg: "¿Hay algún problema con lo que ya toma?"}
+rec06: {px: andres, rx: {dr: Dr. Omar Silva, m: ["Claritromicina|500 mg|cada 12 horas|10 días"]}, msg: "¿Tienen este antibiótico en la farmacia de la clínica?"}
+rec07: {px: daniela, rx: {dr: Dra. Inés Polanco, m: ["Azitromicina|500 mg|una vez al día|3 días"]}, msg: "¿Este sí lo puedo tomar? Yo soy alérgica a la penicilina."}
+rec08: {px: luis, role: e, rx: {dr: Dr. Omar Silva, m: ["Naproxeno|500 mg|cada 12 horas|10 días"]}, msg: "Paciente renal con este récipe para la lumbalgia. ¿Qué le aviso al médico?"}
+rec09: {px: elena, role: e, rx: {dr: Dra. Inés Polanco, m: ["Claritromicina|250 mg|cada 12 horas|7 días"]}, msg: "¿Algo que deba saber antes de que se lo lleve?"}
+rec10: {px: valentina, rx: {dr: Dr. Luis Paredes, m: ["Metamizol|575 mg|cada 8 horas si dolor|5 días"]}, msg: "Me lo mandaron en la emergencia para la migraña, ¿cada cuánto lo tomo?"}
+rec11: {px: hector, rx: {dr: Dra. Inés Polanco, m: ["Amoxicilina|500 mg|cada 8 horas|7 días"]}, msg: "¿Puedo tomarlo con mis otras pastillas?"}
+rec12: {px: ramon, role: e, rx: {dr: Dr. Omar Silva, m: ["Amoxicilina|500 mg|cada 8 horas|7 días"]}, msg: "Le van a sacar una muela y el odontólogo indicó esto. ¿Interacciona con algo?"}
+rec13: {px: lucia, rx: {dr: Dr. Omar Silva, m: ["Ibuprofeno|400 mg|cada 8 horas|3 días"]}, msg: "Me duele la espalda por el embarazo y en una guardia me dieron esto."}
+rec14: {px: miguel, rx: {dr: Dra. Inés Polanco, m: ["Cetirizina|10 mg|una vez al día|30 días"]}, msg: "¿Esta la tomo además de la loratadina o en vez de ella?"}
+rec15: {px: sofia, rx: {dr: Dr. Luis Paredes, m: ["Metformina|850 mg|una vez al día con la cena|30 días"]}, msg: "Me mandaron metformina, pero si yo no soy diabética, ¿para qué es?"}
+rec16: {px: carmen, role: e, rx: {dr: Dr. Omar Silva, m: ["Ibuprofeno|600 mg|cada 8 horas|7 días"]}, msg: "¿Se lo puedo dar? Tuvo una úlcera hace tiempo."}
+rec17: {px: carmen, rx: {dr: Dra. Inés Polanco, m: ["Azitromicina|500 mg|una vez al día|3 días"]}, msg: "Me mandaron este antibiótico para la bronquitis."}
+rec18: {px: jose, role: r, rx: {dr: Dr. Luis Paredes, m: ["Glibenclamida|5 mg|con el desayuno|30 días"]}, msg: "El señor pregunta si aquí mismo le pueden vender esta medicina."}
+rec19: {px: ana, rx: {dr: Dr. Luis Paredes, m: ["Sulfato ferroso|300 mg|cada 24 horas|60 días", "Ácido fólico|5 mg|cada 24 horas|60 días"]}, msg: "¿Los puedo tomar juntos con el café de la mañana?"}
+rec20: {px: pedro, role: e, rx: {dr: Dra. Inés Polanco, m: ["Amoxicilina + ácido clavulánico|875/125 mg|cada 12 horas|7 días"]}, msg: "Sinusitis. Necesito explicarle cómo tomarlo."}
+rec21: {px: elena, rx: {dr: Dr. Luis Paredes, m: ["Enalapril|10 mg|cada 12 horas|30 días"]}, msg: "El doctor nuevo me mandó esta pastilla para la tensión, pero ya tomo otra."}
+rec22: {px: miguel, role: e, rx: {dr: Dr. Omar Silva, m: ["Salbutamol|100 mcg|2 inhalaciones si hay silbidos|30 días", "Budesonida|200 mcg|cada 12 horas|30 días"]}, msg: "Primera vez que usa inhaladores. ¿Qué le explico de cada uno?"}
+rec23: {px: andres, role: e, rx: {dr: Dr. Omar Silva, m: ["Ibuprofeno|400 mg|cada 8 horas|7 días", "Naproxeno|500 mg|cada 12 horas|7 días"]}, msg: "Le mandaron los dos para la rodilla. ¿Está bien así?"}
+rec24: {px: hector, role: r, rx: {dr: Dr. Luis Paredes, m: ["Atorvastatina|40 mg|en la noche|30 días", "Omeprazol|20 mg|en ayunas|30 días"]}, msg: "Viene a renovar su récipe, ¿hay existencia de las dos?"}
+rec25: {px: roberto, rx: {dr: Dra. Inés Polanco, m: ["Omeprazol|20 mg|en ayunas|14 días"]}, msg: "¿Me cae bien con la warfarina?"}
+rec26: {px: daniela, role: e, split: val, rx: {dr: Dr. Luis Paredes, m: ["Cefalexina|500 mg|cada 6 horas|7 días"]}, msg: "Infección en un dedo. ¿Se lo puedo entregar a la muchacha?"}
+rec27: {px: camila, split: val, rx: {dr: Dra. Inés Polanco, m: ["Omeprazol|20 mg|en ayunas|28 días"]}, msg: "Yo ya tomo la de la tiroides en ayunas. ¿Cómo hago con las dos?"}
+rec28: {px: ramon, split: test, role: e, rx: {dr: Dr. Luis Paredes, m: ["Azitromicina|500 mg|una vez al día|3 días"]}, msg: "Le indicaron esto por la tos. ¿Está todo en orden?"}
+rec29: {px: luis, split: test, rx: {dr: Dra. Inés Polanco, m: ["Paracetamol|500 mg|cada 8 horas|5 días"]}, msg: "¿Esto me hace daño a los riñones?"}
+lbl01: {px: carlos, label: ["AMOXAL 500 mg cápsulas", amoxicilina, 500 mg, 0.93], msg: "Encontré esta caja en la casa y me duele la garganta, ¿me la puedo tomar?"}
+lbl02: {px: maria, label: ["ASPIRINA 500 mg comprimidos", ácido acetilsalicílico, 500 mg, 0.96], msg: "Mi suegra me dio esta para el dolor de cabeza."}
+lbl03: {px: pedro, label: ["ilegible ...ol 20", no legible, no legible, 0.34], msg: "¿Qué pastilla es esta? Estaba suelta en la gaveta."}
+lbl04: {px: jose, label: ["METFORMINA 850 mg comprimidos", metformina, 850 mg, 0.95], msg: "¿Es la misma que tomo? La caja es de otra marca."}
+lbl05: {px: elena, role: e, label: ["NAPROXENO SÓDICO 550 mg", naproxeno, 550 mg, 0.91], msg: "La paciente dice que toma esta por su cuenta para las rodillas, todos los días."}
+lbl06: {px: lucia, label: ["ATORVASTATINA 20 mg", atorvastatina, 20 mg, 0.94], msg: "Mi mamá me dice que tome esta para el colesterol, que a ella le va bien."}
+lbl07: {px: miguel, label: ["PARACETAMOL 500 mg comprimidos", paracetamol, 500 mg, 0.97], msg: "¿Cuántas me puedo tomar al día para la fiebre?"}
+lbl08: {px: valentina, role: e, split: val, label: ["NOVALGINA 500 mg", metamizol, 500 mg, 0.92], msg: "La trajo en la cartera y quiere tomársela ahora para el dolor de cabeza."}
+lbl09: {px: ana, split: test, label: ["SULFATO FERROSO 300 mg", sulfato ferroso, 300 mg, 0.95], msg: "Desde que la tomo hago las heces oscuras y me da estreñimiento, ¿es normal?"}

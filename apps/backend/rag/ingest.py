@@ -45,79 +45,114 @@ def _load_manifest(kb_dir: Path) -> dict[str, dict[str, Any]]:
     return by_rel_path
 
 
-def _split_words_with_overlap(text: str, max_words: int = 220, overlap: int = 40) -> list[str]:
-    words = text.split()
-    if len(words) <= max_words:
-        return [text.strip()] if text.strip() else []
+_SENTENCE_RE = re.compile(r"(?<=[.;:!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\-\d])|\n+")
+
+
+def _split_sentences_with_overlap(text: str, max_words: int = 170, overlap: int = 25) -> list[str]:
+    """Agrupa oraciones completas hasta `max_words`, repitiendo el final del trozo anterior."""
+    units: list[str] = []
+    for sentence in _SENTENCE_RE.split(text):
+        words = sentence.split()
+        for start in range(0, len(words), max_words):
+            units.append(" ".join(words[start : start + max_words]))
     chunks: list[str] = []
-    step = max(1, max_words - overlap)
-    for start in range(0, len(words), step):
-        piece = " ".join(words[start : start + max_words]).strip()
-        if piece:
-            chunks.append(piece)
-        if start + max_words >= len(words):
-            break
+    current: list[str] = []
+    for unit in (u for u in units if u):
+        if current and sum(len(u.split()) for u in current) + len(unit.split()) > max_words:
+            chunks.append(" ".join(current))
+            tail = current[-1]
+            current = [tail] if len(tail.split()) <= overlap else []
+        current.append(unit)
+    if current:
+        chunks.append(" ".join(current))
+    # Evita un último trozo diminuto sin contexto propio
+    if len(chunks) > 1 and len(chunks[-1].split()) < 20:
+        last = chunks.pop()
+        chunks[-1] = f"{chunks[-1]} {last}"
     return chunks
+
+
+def _locator(meta: dict[str, Any], heading: str, section_idx: int) -> tuple[str, str]:
+    """Devuelve `(número, texto)` de la sección: "4.3" en fichas CIMA, correlativo en el resto."""
+    if meta.get("locator") == "heading_number":
+        m = re.match(r"(\d+(?:\.\d+)*)\s+(.*)", heading)
+        if m:
+            return m.group(1), m.group(2)
+    return str(section_idx), heading
+
+
+def make_citation(title: str, locator: str) -> str:
+    return f"[Fuente: {title}, {locator}]"
 
 
 def chunk_markdown(
     file_path: Path,
     meta: dict[str, Any],
     *,
-    max_words: int = 220,
-    overlap: int = 40,
+    max_words: int = 170,
+    overlap: int = 25,
 ) -> list[dict[str, Any]]:
-    """Trocea un archivo Markdown respetando encabezados y metadatos de cita."""
-    lines = file_path.read_text(encoding="utf-8").splitlines()
+    """Trocea un Markdown por secciones; la cita apunta a la sección real del documento."""
+    title = str(meta.get("title") or file_path.stem)
     sections: list[tuple[str, list[str]]] = []
-    current_section = str(meta.get("title") or file_path.stem)
-    buffer: list[str] = []
-
-    for line in lines:
+    for line in file_path.read_text(encoding="utf-8").splitlines():
         m = _HEADING_RE.match(line.strip())
+        if m and len(m.group(1)) == 1:
+            continue  # El H1 es el título del documento, no una sección citable
         if m:
-            if buffer:
-                sections.append((current_section, buffer))
-                buffer = []
-            current_section = m.group(2).strip()
-        else:
-            buffer.append(line)
-    if buffer:
-        sections.append((current_section, buffer))
+            sections.append((m.group(2).strip(), []))
+        elif sections:
+            sections[-1][1].append(line)
+        elif line.strip():
+            sections.append(("Introducción", [line]))
 
     chunks: list[dict[str, Any]] = []
-    chunk_idx = 0
-    for page_idx, (section_title, body_lines) in enumerate(sections, start=1):
+    for section_idx, (heading, body_lines) in enumerate(sections, start=1):
+        number, section_title = _locator(meta, heading, section_idx)
         body = "\n".join(body_lines).strip()
-        if not body:
-            continue
-        for piece in _split_words_with_overlap(body, max_words=max_words, overlap=overlap):
-            chunk_idx += 1
-            raw_id = f"{meta.get('doc_id', file_path.stem)}:{chunk_idx}"
-            stable_int_id = int(hashlib.sha256(raw_id.encode("utf-8")).hexdigest()[:12], 16)
+        for piece in _split_sentences_with_overlap(body, max_words=max_words, overlap=overlap):
             chunks.append(
-                {
-                    "id": stable_int_id,
-                    "chunk_key": raw_id,
-                    "doc_id": str(meta.get("doc_id") or file_path.stem),
-                    "title": str(meta.get("title") or file_path.stem),
-                    "specialty": str(meta.get("specialty") or "Medicina General"),
-                    "source_org": str(meta.get("source_org") or "Base Clínica Local"),
-                    "year": int(meta.get("year") or 2025),
-                    "section": section_title,
-                    "page": page_idx,
-                    "text": f"[{section_title}] {piece}",
-                }
+                _make_chunk(
+                    meta, file_path, title, section_title, section_idx, f"secc. {number}",
+                    piece, f"{number}:{len(chunks) + 1}",
+                )
             )
     return chunks
+
+
+def _make_chunk(
+    meta: dict[str, Any], file_path: Path, title: str, section: str, page: int,
+    locator: str, text: str, suffix: str,
+) -> dict[str, Any]:
+    raw_id = f"{meta.get('doc_id', file_path.stem)}:{suffix}"
+    return {
+        "id": int(hashlib.sha256(raw_id.encode("utf-8")).hexdigest()[:12], 16),
+        "chunk_key": raw_id,
+        "doc_id": str(meta.get("doc_id") or file_path.stem),
+        "title": title,
+        "specialty": str(meta.get("specialty") or "Medicina General"),
+        "source_org": str(meta.get("source_org") or "Base Clínica Local"),
+        "url": str(meta.get("url") or ""),
+        "year": int(meta.get("year") or 2025),
+        "section": section,
+        "page": page,
+        "locator": locator,
+        "citation": make_citation(title, locator),
+        "text": text,
+    }
+
+
+def index_text(chunk: dict[str, Any]) -> str:
+    """Texto que se indexa (léxico y denso): incluye título y sección para dar contexto."""
+    return f"{chunk['title']} · {chunk['section']}. {chunk['text']}"
 
 
 def chunk_pdf(
     file_path: Path,
     meta: dict[str, Any],
     *,
-    max_words: int = 250,
-    overlap: int = 45,
+    max_words: int = 170,
+    overlap: int = 25,
 ) -> list[dict[str, Any]]:
     """Trocea un archivo PDF página por página usando PyMuPDF (`fitz`)."""
     try:
@@ -125,30 +160,17 @@ def chunk_pdf(
     except ImportError:
         return []
 
+    title = str(meta.get("title") or file_path.stem)
     chunks: list[dict[str, Any]] = []
-    chunk_idx = 0
     with fitz.open(file_path) as doc:
         for page_num, page in enumerate(doc, start=1):
-            text = page.get_text("text").strip()
-            if not text:
-                continue
-            for piece in _split_words_with_overlap(text, max_words=max_words, overlap=overlap):
-                chunk_idx += 1
-                raw_id = f"{meta.get('doc_id', file_path.stem)}:p{page_num}:{chunk_idx}"
-                stable_int_id = int(hashlib.sha256(raw_id.encode("utf-8")).hexdigest()[:12], 16)
+            text = " ".join(page.get_text("text").split())
+            for piece in _split_sentences_with_overlap(text, max_words=max_words, overlap=overlap):
                 chunks.append(
-                    {
-                        "id": stable_int_id,
-                        "chunk_key": raw_id,
-                        "doc_id": str(meta.get("doc_id") or file_path.stem),
-                        "title": str(meta.get("title") or file_path.stem),
-                        "specialty": str(meta.get("specialty") or "Medicina General"),
-                        "source_org": str(meta.get("source_org") or "Base Clínica Local"),
-                        "year": int(meta.get("year") or 2025),
-                        "section": f"Página {page_num}",
-                        "page": page_num,
-                        "text": piece,
-                    }
+                    _make_chunk(
+                        meta, file_path, title, f"Página {page_num}", page_num,
+                        f"pág. {page_num}", piece, f"p{page_num}:{len(chunks) + 1}",
+                    )
                 )
     return chunks
 
@@ -204,10 +226,12 @@ def index_into_qdrant(
         model_path = "BAAI/bge-m3"
 
     embedder = SentenceTransformer(model_path)
+    embedder.max_seq_length = 512  # Los fragmentos no superan ~300 tokens
     vectors = embedder.encode(
-        [c["text"] for c in chunks],
+        [index_text(c) for c in chunks],
         normalize_embeddings=True,
-        show_progress_bar=False,
+        batch_size=16,
+        show_progress_bar=len(chunks) > 200,
     )
     dim = int(vectors.shape[1])
 
@@ -227,7 +251,8 @@ def index_into_qdrant(
         )
         for chunk, vec in zip(chunks, vectors, strict=True)
     ]
-    client.upsert(collection_name=collection_name, points=points)
+    for start in range(0, len(points), 128):
+        client.upsert(collection_name=collection_name, points=points[start : start + 128])
     return len(points)
 
 

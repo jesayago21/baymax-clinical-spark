@@ -22,6 +22,7 @@ from apps.backend.security.session_auth import (
     pseudonymize_patient_id,
     verify_session_token,
 )
+from apps.mcp_servers.clinica_db.interactions import NOT_EXHAUSTIVE_NOTICE, check_drug_safety, find_drugs
 from apps.mcp_servers.clinica_db.seed_data import resolve_db_path
 
 PriorityLevel = Literal["CRITICA", "ALTA", "MEDIA", "BAJA"]
@@ -38,6 +39,7 @@ ALLOWED_CLINICA_TOOLS: tuple[str, ...] = (
     "get_patient_profile",
     "get_patient_history",
     "check_pharmacy_availability",
+    "check_drug_interactions",
     "schedule_priority_appointment",
     "save_draft_soap_note",
 )
@@ -92,6 +94,20 @@ def _connect(db_path: str | Path | None = None) -> Iterator[sqlite3.Connection]:
         yield conn
     finally:
         conn.close()
+
+
+def _move_free_slots_to_future(conn: sqlite3.Connection) -> None:
+    """Los horarios sintéticos tienen fecha fija: si ya pasaron, se adelantan todos los libres por igual."""
+    earliest = conn.execute("SELECT MIN(slot_datetime) FROM appointment_slots WHERE is_booked = 0").fetchone()[0]
+    if earliest is None:
+        return
+    behind = datetime.now() - datetime.fromisoformat(earliest)
+    if behind.total_seconds() < 0:
+        return
+    conn.execute(
+        "UPDATE appointment_slots SET slot_datetime = strftime('%Y-%m-%dT%H:%M:%S', slot_datetime, ?) WHERE is_booked = 0",
+        (f"+{behind.days + 1} days",),
+    )
 
 
 def _auth_error_response(exc: SessionAuthError) -> dict[str, Any]:
@@ -355,6 +371,43 @@ def check_pharmacy_availability_impl(
     }
 
 
+def check_drug_interactions_impl(
+    session_token: str,
+    medications: str,
+    *,
+    requested_patient_id: str | None = None,
+    db_path: str | Path | None = None,
+    secret: str | None = None,
+) -> dict[str, Any]:
+    """Cruza uno o varios medicamentos con alergias, medicación activa y condiciones del paciente."""
+    if not isinstance(medications, str) or not medications.strip():
+        return {"ok": False, "error_code": "ERROR_INVALID_QUERY", "message": "Indica al menos un medicamento."}
+    prof = get_patient_profile_impl(
+        session_token, requested_patient_id=requested_patient_id, db_path=db_path, secret=secret
+    )
+    if not prof.get("ok"):
+        return prof
+    profile = prof["profile"]
+    recognized = find_drugs(medications[:500])
+    alerts = check_drug_safety(
+        recognized,
+        active_meds=profile["active_meds"],
+        allergies=profile["allergies"],
+        conditions=profile["chronic_conditions"],
+    )
+    return {
+        "ok": True,
+        "recognized_medications": recognized,
+        "active_meds_checked": profile["active_meds"],
+        "total_alerts": len(alerts),
+        "alerts": [a.to_dict() for a in alerts],
+        "notice": NOT_EXHAUSTIVE_NOTICE
+        if recognized
+        else "No se reconoció ningún medicamento de la base local. " + NOT_EXHAUSTIVE_NOTICE,
+        "medical_validation_notice": MANDATORY_MEDICAL_DISCLAIMER,
+    }
+
+
 def schedule_priority_appointment_impl(
     session_token: str,
     specialty: str,
@@ -415,6 +468,8 @@ def schedule_priority_appointment_impl(
                     "error_code": "ERROR_PATIENT_NOT_FOUND",
                     "message": "No existe registro del paciente autenticado.",
                 }
+
+            _move_free_slots_to_future(conn)
 
             # 1. Buscar horario en la especialidad solicitada (comparación tolerante a tildes)
             open_slots = conn.execute(

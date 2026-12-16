@@ -10,6 +10,7 @@ Ejecución alternativa sin plugins externos:
 from __future__ import annotations
 
 import sqlite3
+from datetime import datetime
 import tempfile
 import unittest
 from contextlib import closing
@@ -109,13 +110,14 @@ class TestClinicaDBMCP(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmpdir.cleanup()
 
-    def test_whitelist_has_exactly_five_clinical_tools(self) -> None:
+    def test_whitelist_has_exactly_six_clinical_tools(self) -> None:
         self.assertEqual(
             set(ALLOWED_CLINICA_TOOLS),
             {
                 "get_patient_profile",
                 "get_patient_history",
                 "check_pharmacy_availability",
+                "check_drug_interactions",
                 "schedule_priority_appointment",
                 "save_draft_soap_note",
             },
@@ -221,6 +223,7 @@ class TestClinicaDBMCP(unittest.TestCase):
         )
         self.assertTrue(apt1["ok"])
         self.assertEqual(apt1["appointment"]["slot_id"], "SLOT-001")
+        self.assertGreater(datetime.fromisoformat(apt1["appointment"]["scheduled_slot"]), datetime.now())
         self.assertTrue(apt1["appointment"]["confirmation_code"].startswith("BMX-CRIT-"))
 
         # Una segunda cita en Urgencias (ALTA) NO puede duplicar SLOT-001; recibe SLOT-002

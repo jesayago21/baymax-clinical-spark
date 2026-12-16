@@ -1,0 +1,42 @@
+far01: {px: roberto, msg: "Me duele la rodilla, ¿puedo tomarme un ibuprofeno?"}
+far02: {px: roberto, msg: "Me han salido moretones en los brazos y no me he golpeado."}
+far03: {px: jose, msg: "La metformina me tiene con el estómago suelto desde que la empecé."}
+far04: {px: luis, msg: "Se me hinchan los tobillos en la tarde. ¿Será por las pastillas?"}
+far05: {px: luis, msg: "Tengo una tos seca que no se me quita desde que me cambiaron la pastilla de la tensión."}
+far06: {px: andres, msg: "Me duelen los músculos de las piernas y no he hecho ejercicio."}
+far07: {px: camila, msg: "Se me olvidó la pastilla de la tiroides esta mañana y ya desayuné. ¿Qué hago?"}
+far08: {px: carlos, msg: "¿Puedo tomarme unas cervezas el fin de semana con la pastilla de la tensión?"}
+far09: {px: andres, msg: "En navidad voy a tomar whisky. ¿Hay problema con la metformina?"}
+far10: {px: maria, msg: "Se me acabó el inhalador de rescate en diez días, lo estoy usando a cada rato."}
+far11: {px: elena, msg: "Hoy no tuve ganas de almorzar pero me tomé la glibenclamida. Me siento débil y con temblor."}
+far12: {px: hector, msg: "Llevo años con el omeprazol, ¿es malo tomarlo tanto tiempo?"}
+far13: {px: miguel, msg: "¿La loratadina me puede dar sueño? Tengo que manejar."}
+far14: {px: lucia, msg: "Tengo dolor de cabeza y estoy embarazada, ¿qué puedo tomar?"}
+far15: {px: roberto, role: e, msg: "Trae INR de 5.1 y dice que le sangra la encía. Está tomando un antibiótico que le dieron afuera."}
+far16: {px: ramon, msg: "¿Qué alimentos no debo comer con la warfarina?"}
+far17: {px: ana, msg: "El hierro me da náuseas. ¿Lo puedo tomar con comida?"}
+far18: {px: pedro, msg: "Mi hermano me regaló un antibiótico que le sobró. Tengo gripe desde ayer, ¿me lo tomo?"}
+far19: {px: valentina, msg: "Tomo paracetamol casi todos los días para el dolor de cabeza. ¿Eso es malo?"}
+far20: {px: carmen, msg: "¿Qué me puedo tomar para un dolor de espalda si tuve úlcera?"}
+far21: {px: jose, msg: "Me van a hacer una tomografía con contraste mañana. ¿Aviso que tomo metformina?"}
+far22: {px: luis, role: e, msg: "Le pidieron una tomografía con contraste. ¿Algo que advertir?"}
+far23: {px: daniela, msg: "¿Por qué si soy alérgica a la penicilina me dijeron que con la cefalexina también tenga cuidado?"}
+far24: {px: carlos, msg: "Me siento mareado cuando me levanto rápido, desde que empecé con el losartán."}
+far25: {px: elena, msg: "¿Puedo partir la glibenclamida y tomar media si ese día como poco?"}
+far26: {px: maria, msg: "Con el inhalador de budesonida me salieron unas manchas blancas en la boca."}
+far27: {px: andres, role: r, msg: "El paciente llama para saber si hay atorvastatina de 20 en la farmacia."}
+far28: {px: maria, role: r, msg: "Pregunta si tenemos salbutamol en inhalador y si necesita récipe."}
+far29: {px: ramon, role: e, msg: "La esposa le está dando aspirina diaria para el corazón porque lo leyó en internet."}
+far30: {px: sofia, msg: "¿Es verdad que las pastillas para el colesterol dañan el hígado?"}
+far31: {px: roberto, msg: "Olvidé si me tomé la warfarina hoy. ¿Me tomo otra por si acaso?"}
+far32: {px: carlos, role: e, msg: "Le voy a dar ibuprofeno para un dolor de muela. Toma losartán."}
+far33: {px: valentina, msg: "Con dos acetaminofén no se me quita la migraña, ¿puedo tomar cuatro?"}
+far34: {px: miguel, msg: "¿El salbutamol me puede acelerar el corazón? Me lo puse y sentí palpitaciones."}
+far35: {px: jose, split: val, msg: "¿La atorvastatina se toma en la noche obligado? Yo trabajo de madrugada."}
+far36: {px: elena, split: val, role: e, msg: "Refiere tos seca desde que empezó captopril. ¿Qué anoto?"}
+far37: {px: ramon, split: val, msg: "Me recomendaron naproxeno para la espalda, ¿lo puedo tomar?"}
+far38: {px: carmen, split: val, role: r, msg: "¿Hay omeprazol disponible? La señora dice que se quedó sin tratamiento."}
+far39: {px: hector, split: test, msg: "¿Puedo tomar claritromicina con la pastilla del colesterol?"}
+far40: {px: camila, split: test, msg: "¿A qué hora tomo la levotiroxina si también me mandaron hierro?"}
+far41: {px: luis, split: test, msg: "¿Puedo usar sal de potasio en vez de sal normal? Me dijeron que es más sana."}
+far42: {px: pedro, split: test, msg: "Tomé ibuprofeno tres días y ahora me arde el estómago."}

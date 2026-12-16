@@ -1,5 +1,7 @@
 # Plan Maestro de Desarrollo: Baymax Clinical Assistant en NVIDIA DGX Spark
 
+> **Documento histórico.** Es el plan inicial: los comandos, umbrales y archivos de datos de entrenamiento que menciona ya no son los actuales. Lo vigente está en `README.md` y `GUIA_SPARK.md`.
+
 **Proyecto Final — IA Aplicada (Universidad + Soutec)**  
 **Plataforma objetivo:** NVIDIA DGX Spark (GB10 Grace Blackwell, CPU ARM64 20 núcleos, GPU Blackwell `sm_121a`, 128 GB de memoria unificada LPDDR5X, DGX OS / Ubuntu `aarch64`, CUDA 13.x).
 

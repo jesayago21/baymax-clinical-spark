@@ -37,3 +37,7 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generados por la ingesta y los scripts
+data/rag_chunks.json
+data/.ingest_stamp

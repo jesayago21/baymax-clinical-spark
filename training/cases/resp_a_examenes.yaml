@@ -1,0 +1,196 @@
+lab01:
+  r: "Ana, tu hemoglobina está en 10.4 g/dL y tu hematocrito en 32 %: ambos por debajo del rango, pero fuera de la zona crítica. Las plaquetas están normales.\n\nUn valor bajo puede verse cuando falta hierro {análisis de hemoglobina}, y eso encaja con la anemia por la que ya estás en tratamiento. Lo importante ahora es comparar este resultado con el anterior para saber si vas subiendo. Sigue con el hierro como te lo indicaron y lleva ambos exámenes a tu consulta, idealmente hoy mismo.\n\nVe a urgencias si te falta el aire en reposo, te desmayas o notas sangrado."
+  s: "Consulta por hemoglobina marcada como baja tras un mes de tratamiento con hierro."
+  a: "Hemoglobina y hematocrito bajos, sin valor crítico, en paciente con anemia ferropénica conocida."
+  p: "Comparar con el hemograma previo, revisar cómo toma el hierro y definir controles con el médico."
+lab02:
+  r: "Resumen para la consulta de las 3:\n\n- **Glucosa 212 mg/dL y HbA1c 8.9 %**, ambas altas. La HbA1c refleja el promedio de glucosa de los últimos tres meses, así que no es un pico aislado {hemoglobina a1c secc. 1}.\n- **Creatinina 1.1 mg/dL**, en rango.\n- Toma metformina y atorvastatina. **Alergia a sulfamidas**: tenerla presente si se piensa en otro antidiabético.\n\nSugiero preguntarle por dosis olvidadas, alimentación y síntomas como sed u orina frecuente antes de que entre."
+  s: "Acude a control con química sanguínea. Síntomas por interrogar."
+  a: "Glucosa y HbA1c por encima del rango en paciente con diabetes tipo 2 ya conocida; función renal en rango."
+  p: "Valoración médica hoy: revisar adherencia, alimentación y tratamiento. Recordar la alergia a sulfamidas."
+lab03:
+  r: "Para destacar al doctor:\n\n1. **Creatinina 1.8 mg/dL y urea 62 mg/dL, altas**, en un paciente con enfermedad renal cuya última consulta la describía como estable. La creatinina alta puede indicar lesión renal, aunque también sube por deshidratación {creatinina}.\n2. **Potasio 5.4 mEq/L, alto.** Puede significar que los riñones no están funcionando bien {potasio}.\n3. Toma **enalapril**, dato que el médico querrá cruzar con ese potasio.\n\nMientras espera, pregúntale por vómitos, diarrea, menos orina y uso de antiinflamatorios. No le indiques suspender nada: eso lo decide el médico."
+  s: "Trae perfil renal de control. Síntomas por interrogar."
+  a: "Creatinina, urea y potasio elevados; posible descenso de la función renal que el médico debe confirmar."
+  p: "Valoración médica hoy. Comparar con exámenes previos y revisar medicación con el médico."
+lab04:
+  r: "Luis, no esperes a la cita del mes que viene: **ve a urgencias ahora**, aunque te sientas bien.\n\nTu potasio está en 6.2 mEq/L, un valor crítico. Un potasio tan alto puede significar que los riñones no están eliminándolo bien {potasio}, y tu creatinina también está elevada. Es algo que un médico debe revisar hoy en persona.\n\nLleva este examen y la lista de tus medicinas, enalapril y amlodipino. No tomes ni suspendas nada por tu cuenta antes de que te vean, y pide que alguien te acompañe."
+  s: "Refiere sentirse bien y pregunta si puede esperar a su cita del próximo mes."
+  a: "Potasio en rango crítico con creatinina alta en paciente con enfermedad renal y enalapril."
+  p: "Traslado inmediato a urgencias con sus resultados y lista de medicinas. Avisar al médico de guardia."
+lab05:
+  r: "Sí, Pedro, buenas noticias: los cuatro valores están dentro de su rango de referencia. Tu hemoglobina, tus glóbulos blancos, tus plaquetas y tu glucosa en ayunas salieron normales.\n\nUn chequeo normal es una foto de hoy: no descarta cualquier enfermedad, pero es un buen punto de partida. Entrega el resultado al médico del trabajo para que lo valide y cuéntale si tienes alguna molestia."
+  s: "Chequeo laboral, sin molestias referidas."
+  a: "Hemograma y glucosa dentro de rango."
+  p: "Entregar resultados para validación médica. Control rutinario según indique el médico."
+lab06:
+  r: "Es una buena pregunta, Héctor. Tu LDL, el colesterol que se acumula en las arterias {colesterol secc. 2}, está en 168 mg/dL, y los triglicéridos en 240. El HDL, que ayuda a eliminarlo, está bajo: 36.\n\nLa pastilla es solo una parte. También influyen la alimentación, el peso, la actividad física y que no se salten dosis. Puede que el médico quiera revisar el tratamiento, pero eso lo decide al ver tu historia completa.\n\nNo subas la dosis por tu cuenta. Anota qué comes en una semana normal y si olvidas tomas: le servirá mucho."
+  s: "Pregunta por qué el colesterol sigue alto pese a tomar atorvastatina cada noche."
+  a: "Colesterol total, LDL y triglicéridos altos con HDL bajo en paciente tratado con atorvastatina."
+  p: "Consulta médica para revisar adherencia, hábitos y tratamiento. No modificar la dosis por cuenta propia."
+lab07:
+  r: "No, Sofía: con estos números no. Tu HbA1c es 6.0 % y tu glucosa en ayunas 112 mg/dL. El rango que hace pensar en diabetes empieza en 6.5 % de HbA1c, y aun así los médicos usan más de una prueba para confirmarla {hemoglobina a1c secc. 7}. Tus valores están en la zona de prediabetes, que ya conocías.\n\nEs un aviso útil, porque todavía hay margen para actuar con alimentación, movimiento y peso. Lleva estos resultados a tu médico para que los compare con los de junio y decidan juntos los siguientes pasos."
+  s: "Pregunta si sus resultados significan que tiene diabetes."
+  a: "Glucosa y HbA1c por encima de lo normal, en zona de prediabetes ya conocida."
+  p: "Valoración médica para comparar con resultados previos, reforzar hábitos y definir el control."
+lab08:
+  r: "Para la historia:\n\n> ALT 98 U/L y AST 74 U/L, ambas altas y por debajo de 3 veces el límite superior. Toma atorvastatina 20 mg y metformina 1000 mg.\n\nLa ficha de la atorvastatina describe elevaciones de transaminasas, en general leves y transitorias {atorvastatina 4.8}. Aun así, un valor alto también puede venir de otros problemas del hígado {ast}, así que la causa la define el médico.\n\nPregúntale por alcohol, otros medicamentos, color amarillo en la piel y dolor muscular. No se suspende la atorvastatina sin orden médica."
+  s: "Control de laboratorio. Síntomas por interrogar."
+  a: "Transaminasas elevadas en paciente con estatina; causa por determinar."
+  p: "Revisión médica hoy. Interrogar alcohol, otros fármacos, ictericia y dolor muscular."
+lab09:
+  o: "Temperatura referida 39 °C"
+  r: "Pásalo al médico **hoy mismo**. Trae fiebre de cuatro días con dolor detrás de los ojos y en los huesos, plaquetas en 92 y leucocitos en 3.1, ambos bajos. Esa combinación exige descartar dengue, aunque el examen por sí solo no lo confirma.\n\nMientras lo ven:\n- **Nada de ibuprofeno, aspirina ni naproxeno** hasta que el médico lo valore, por el riesgo de sangrado con plaquetas bajas.\n- Ofrécele líquidos.\n- Pregunta por dolor abdominal fuerte, vómitos que no paran, sangrado de nariz o encías y mucho sueño. Si hay alguno, avisa de inmediato.\n\nUn conteo bajo de plaquetas puede tener varias causas {plaquetas}."
+  s: "Fiebre de 39 °C desde hace cuatro días, dolor retroocular y óseo."
+  a: "Síndrome febril con plaquetas y leucocitos bajos; posible dengue u otra infección viral por confirmar."
+  p: "Valoración médica el mismo día, hidratación oral, evitar AINEs y vigilar signos de alarma."
+lab10:
+  r: "Quiere decir que tus defensas están activas, Daniela. Los glóbulos blancos están en 15.6 y los neutrófilos en 84 %, altos. Los neutrófilos responden sobre todo a infecciones por bacterias {blancos secc. 8}, pero el examen solo no dice cuál es la causa.\n\nCon fiebre y la garganta inflamada conviene que un médico te examine hoy. Avísale que eres **alérgica a la penicilina** antes de que te indique cualquier antibiótico, y no tomes uno que tengas en casa.\n\nVe a urgencias si no puedes tragar saliva, te cuesta respirar o se te hincha el cuello."
+  s: "Fiebre y garganta inflamada."
+  a: "Leucocitos y neutrófilos altos; posible infección por confirmar con examen físico."
+  p: "Valoración médica hoy. Recordar alergia a penicilina. No automedicar antibióticos."
+lab11:
+  r: "Elena, tienes el azúcar **muy baja: 48**. Actúa ya:\n\n1. Si estás despierta y puedes tragar, toma ahora algo con azúcar: medio vaso de jugo o refresco normal, o una cucharada de azúcar.\n2. Pide a alguien que se quede contigo y que llame a emergencias.\n3. Mídete otra vez en 15 minutos.\n\nNo te quedes sola ni manejes. La glibenclamida que tomas puede bajar el azúcar, y la bajada puede repetirse, así que **necesitas que te vean hoy en urgencias** aunque mejores. No tomes la próxima dosis hasta hablar con el médico.\n\nSi te desmayas, no deben darte nada por la boca."
+  s: "Temblor y sudoración en ayunas."
+  a: "Glucosa en rango crítico bajo con síntomas, en tratamiento con glibenclamida."
+  p: "Azúcar por vía oral si está consciente, acompañante, nueva medición en 15 minutos y traslado a urgencias."
+lab12:
+  r: "Avisa al médico **ahora** y no la dejes sola en la sala. Tiene hemoglobina de 8.1 g/dL y hematocrito de 25 %, ambos bajos, con palidez y cansancio al mínimo esfuerzo. Con su antecedente de úlcera hay que descartar un sangrado digestivo.\n\nPregúntale ya:\n- ¿Heces negras o con sangre? ¿Vómito con sangre o como café molido? Son signos de alarma: si responde que sí, va a urgencias.\n- ¿Mareo, desmayo, dolor de pecho o falta de aire?\n- ¿Ha tomado ibuprofeno, aspirina o naproxeno?\n\nMantenla sentada o acostada y toma tensión, pulso y saturación."
+  s: "Palidez y cansancio con esfuerzos mínimos. Antecedente de úlcera gástrica."
+  a: "Hemoglobina y hematocrito bajos con síntomas; descartar sangrado digestivo."
+  p: "Valoración médica hoy, entre los primeros; signos vitales e interrogatorio de sangrado y uso de AINEs."
+lab13:
+  r: "Sus valores de hemoglobina, plaquetas y creatinina están dentro de rango, así que por los exámenes no hay urgencia: puedes darle **cita programada** de control.\n\nAntes de agendar, hazle una pregunta: ¿ha tenido sangrados, heces negras o moretones nuevos? Toma warfarina. Si responde que sí, pásalo a enfermería hoy.\n\nAnota también la fecha de su último INR, porque el cardiólogo lo va a pedir."
+  s: "Entrega exámenes en recepción y solicita cita."
+  a: "Hemoglobina, plaquetas y creatinina en rango en paciente anticoagulado."
+  p: "Cita de control. Si refiere sangrado o moretones, pasar a enfermería el mismo día."
+lab14:
+  r: "Entiendo tu preocupación, Lucía. Tu hemoglobina está en 10.8 g/dL, un poco baja; las plaquetas y la glucosa están bien. En el embarazo es frecuente que estos valores bajen {hematocrito}, y además se puede tratar.\n\nNo puedo decirte si afecta a tu bebé: eso lo valora tu obstetra con tu control completo. Lleva este resultado en las próximas 24 a 48 horas y no empieces hierro por tu cuenta, porque la dosis la decide el médico. Sigue con tu ácido fólico.\n\nVe a urgencias si hay sangrado, desmayo, falta de aire o si dejas de sentir a tu bebé."
+  s: "Gestante preocupada por hemoglobina baja."
+  a: "Hemoglobina baja en el embarazo, sin valor crítico."
+  p: "Valoración por obstetricia en 24 a 48 horas para definir estudio y tratamiento."
+lab15:
+  r: "José, **contacta hoy mismo a un médico: avisa de inmediato.** Tus triglicéridos están en **520 mg/dL**, un nivel que se considera muy alto. Una comida reciente puede influir en el resultado, pero no conviene darlo por hecho: los niveles muy altos aumentan el riesgo de una inflamación repentina del páncreas {triglicéridos secc. 7}.\n\nEl médico decidirá si hay que repetirlo o empezar tratamiento. Cuéntale si estabas en ayunas y si tomaste alcohol. Mientras tanto, evita alcohol, frituras y dulces.\n\nSi tienes dolor fuerte en la parte alta del abdomen, náuseas o vómitos, ve a urgencias de inmediato."
+  s: "Pregunta si el resultado se debe a una comida del fin de semana."
+  a: "Triglicéridos en rango crítico en paciente con diabetes; riesgo de pancreatitis."
+  p: "Contacto médico hoy, confirmar ayuno y repetir si lo indica. Urgencias si hay dolor abdominal fuerte."
+lab16:
+  r: "Puede haber relación, Camila, y vale la pena preguntarlo. La evidencia que tengo aquí explica el colesterol, pero no detalla su vínculo con la tiroides, así que prefiero no afirmártelo.\n\nLo que sí veo: tu colesterol total es 241 y tu LDL 152, ambos altos. El LDL elevado aumenta el riesgo de enfermedad del corazón {niveles de colesterol secc. 1}.\n\nComo tu tratamiento está en ajuste, pídele a tu médico que mire estos valores junto con tu última TSH. No cambies la dosis de levotiroxina por tu cuenta."
+  s: "Pregunta si el colesterol alto se relaciona con el hipotiroidismo."
+  a: "Colesterol total y LDL altos en paciente con hipotiroidismo en ajuste."
+  p: "Consulta médica para valorar el perfil de lípidos junto con la TSH."
+lab17:
+  r: "Pásalo al médico **hoy, sin esperar turno**. El sodio está en 129 mEq/L, bajo, y la confusión reciente en una persona de 76 años es una señal importante. El potasio y la creatinina están en rango.\n\nEl médico interpretará el sodio junto con otros exámenes {sodio secc. 7}. Para ayudarle, averigua con el hijo:\n- Desde cuándo está confundido y si ha empeorado.\n- **Si se ha caído o golpeado la cabeza**: toma warfarina, y en ese caso es emergencia.\n- Vómitos, diarrea, menos comida o medicinas nuevas.\n\nSi convulsiona, se duerme o no responde, activa la emergencia."
+  s: "El hijo refiere confusión en los últimos días."
+  a: "Sodio bajo con confusión reciente en adulto mayor anticoagulado."
+  p: "Valoración médica hoy, descartar caída o golpe en la cabeza y vigilar el estado de consciencia."
+lab18:
+  r: "Sí, Carlos: la creatinina, el potasio y la glucosa están dentro de rango. Es un resultado tranquilizador, porque con medicinas para la tensión como el losartán los médicos suelen vigilar los riñones y el potasio.\n\nSigue tomándolo como te lo indicaron y lleva el examen a tu próximo control para que tu médico lo valide. Si anotas tus tensiones de casa, mejor todavía."
+  s: "Control de laboratorio por tratamiento con losartán, sin molestias."
+  a: "Creatinina, potasio y glucosa dentro de rango."
+  p: "Continuar el tratamiento indicado y validar resultados en el próximo control."
+lab19:
+  r: "Puedes decírselo así:\n\n*«Sofía, tu azúcar subió un poco desde el año pasado. Estos números están en el rango en que los médicos piensan en diabetes, pero hace falta repetir la prueba para confirmarlo. Lo bueno es que lo vimos a tiempo y hay mucho por hacer.»*\n\nLos datos: HbA1c 6.7 %, glucosa 134 mg/dL y triglicéridos 198 mg/dL. Desde 6.5 % de HbA1c se sospecha diabetes y se usa más de una prueba para confirmarla {hemoglobina a1c secc. 7}.\n\nEvita decirle «ya eres diabética»: el diagnóstico le toca al médico. Déjale espacio para preguntar."
+  s: "Control anual. Antecedente de prediabetes."
+  a: "Glucosa y HbA1c en rango sugestivo de diabetes, pendiente de confirmación; triglicéridos altos."
+  p: "Valoración médica, prueba confirmatoria y educación en hábitos."
+lab20:
+  r: "Pedro, tu ALT está en 72 U/L, por encima del rango, y la AST está normal. La ALT es una enzima del hígado; cuando sube puede indicar que algo lo está irritando, por ejemplo una infección o ciertos medicamentos, como analgésicos o los del colesterol {alt secc. 7}. Por sí sola no dice cuál es la causa.\n\nPide consulta en los próximos días y llévale al médico esta lista: medicinas, suplementos o productos naturales que tomas, y cuánto alcohol bebes, aunque sea poco. Con eso decidirá si basta con repetirlo.\n\nConsulta antes si notas la piel o los ojos amarillos, orina muy oscura o dolor en el lado derecho del abdomen."
+  s: "ALT alta en examen. Refiere consumo ocasional de alcohol."
+  a: "Elevación aislada de ALT; causa por determinar."
+  p: "Consulta en 24 a 48 horas, revisar fármacos, suplementos y ejercicio, y valorar repetir la prueba."
+lab21:
+  r: "¡Qué buen avance, Andrés! Bajar de 7.2 a 6.4 % significa que tu glucosa promedio de los últimos tres meses mejoró {hemoglobina a1c secc. 1}. Tu glucosa en ayunas, 118 mg/dL, sigue algo por encima del rango.\n\nEso no significa que la diabetes desapareció ni que puedas dejar la metformina: es señal de que lo que haces funciona. Cuéntale a tu médico qué cambiaste, y él te dirá cuál es tu meta personal y cuándo repetir el examen."
+  s: "Pregunta si su evolución es buena; HbA1c previa de 7.2 %."
+  a: "Mejoría de la HbA1c en paciente con diabetes tipo 2; glucosa en ayunas aún sobre el rango."
+  p: "Mantener tratamiento y hábitos; revisar metas y próximo control con el médico."
+lab22:
+  r: "Pásala **hoy mismo**, no la dejes para la semana. Motivos:\n\n1. **Potasio 5.7 mEq/L y creatinina 1.5 mg/dL, altos**, y toma captopril. La creatinina elevada puede indicar que los riñones no están trabajando bien {creatinina}.\n2. La glucosa está en 141 mg/dL, también alta. Toma glibenclamida, así que pregunta si ha tenido bajadas de azúcar.\n\nPregúntale por debilidad, palpitaciones, menos orina, vómitos o diarrea, y si usa sal de potasio o antiinflamatorios. Si hay palpitaciones o debilidad marcada, avisa al médico de inmediato."
+  s: "Trae exámenes de control. Síntomas por interrogar."
+  a: "Potasio y creatinina altos en paciente tratada con captopril; glucosa sobre el rango."
+  p: "Valoración médica hoy para revisar función renal, potasio y medicación."
+lab23:
+  r: "No del todo, Valentina, y entiendo que lo preguntes. Tu hemograma está completamente en rango, lo cual es bueno, pero este examen mira la sangre: no sirve para descartar las causas de un dolor de cabeza.\n\nEso lo valora el médico con lo que le cuentes y un examen neurológico. Ayuda mucho llevar un registro de cuándo te duele, cuánto dura y qué lo provoca.\n\nBusca atención urgente si aparece un dolor brusco, el peor de tu vida, o si se acompaña de fiebre, debilidad, problemas para hablar o ver, o convulsiones."
+  s: "Pregunta si un hemograma normal descarta una causa grave de sus dolores de cabeza."
+  a: "Hemograma en rango; no permite descartar causas de cefalea."
+  p: "Control con el médico, diario de dolor y vigilancia de signos de alarma."
+lab24:
+  r: "**Avisa al médico ya y pásala a urgencias.** Tiene hemoglobina de 6.6 g/dL y hematocrito de 20 %, ambos en rango crítico.\n\nMientras llega el médico:\n- Acuéstala y no la dejes sola ni que camine.\n- Toma tensión, pulso y saturación.\n- Pregunta si **está sangrando ahora**, cuántas toallas usa por hora, si se ha desmayado y si puede estar embarazada.\n- Informa que es **alérgica a la penicilina**.\n\nHáblale con calma: *«Tu hemoglobina está muy baja y por eso te vamos a atender de inmediato. Estoy contigo.»*"
+  s: "Refiere menstruaciones muy abundantes."
+  a: "Hemoglobina y hematocrito críticos; posible pérdida de sangre por confirmar."
+  p: "Atención de urgencia inmediata, signos vitales y vigilancia continua."
+lab25:
+  r: "Todavía no, María. Tus valores salieron en rango, y eso es buena señal, pero un hemograma normal no confirma ni descarta por sí solo una infección. El médico necesita escucharte el pecho y conocer tus síntomas {bronquitis}.\n\nComo tienes asma, fíjate si la tos empeora de noche, si hay silbidos o si necesitas más el salbutamol: eso cambiaría las cosas. Sigue con tu budesonida como siempre y pide consulta si la tos no mejora.\n\nVe a urgencias si te falta el aire en reposo o el inhalador no te alivia."
+  s: "Tos de varios días. Antecedente de asma."
+  a: "Hemograma en rango; la causa de la tos requiere valoración clínica."
+  p: "Consulta médica si persiste. Vigilar silbidos y uso de salbutamol."
+lab26:
+  r: "Ramón, conviene que lo revise un médico **hoy**. Tus plaquetas están en 128, un poco bajas, y tu hemoglobina en 13.2, apenas bajo el rango. Las plaquetas ayudan a detener los sangrados y la warfarina hace que la sangre coagule menos, así que las dos cosas juntas merecen atención.\n\nUn conteo bajo puede tener muchas causas {plaquetas}, y una sola cifra no dice cuál es. No dejes la warfarina por tu cuenta.\n\nVe a urgencias si tienes heces negras, sangrado que no para, un golpe en la cabeza o dolor de cabeza fuerte."
+  s: "Preocupado por plaquetas bajas mientras toma warfarina."
+  a: "Plaquetas y hemoglobina ligeramente bajas en paciente anticoagulado."
+  p: "Valoración médica hoy con INR reciente. Vigilar sangrado. No suspender warfarina sin indicación."
+lab27:
+  r: "Sí, todavía necesita su consulta. La hemoglobina y el hematocrito ya están en rango, y es una gran noticia, pero que el número sea normal no significa que el tratamiento terminó: el médico decide cuánto tiempo más debe tomar el hierro y por qué bajó.\n\nPuedes decirle: *«¡Qué bueno, señora Ana! Sus valores ya están normales. No deje el hierro todavía; el doctor le dirá cuándo.»*\n\nNo es urgente, así que una cita programada está bien."
+  s: "Pregunta en recepción si aún requiere consulta tras resultado normal."
+  a: "Hemoglobina y hematocrito en rango durante tratamiento con hierro."
+  p: "Cita programada para definir duración del tratamiento. No suspender el hierro sin indicación."
+lab28:
+  r: "Es bastante lógico con lo que me cuentas, Miguel. Los linfocitos son un tipo de glóbulo blanco que responde sobre todo a infecciones por virus {blancos secc. 8}, y acabas de pasar una gripe. Los tuyos están en 52 %, un poco altos, y el total de glóbulos blancos es normal.\n\nQue sea por la gripe es lo probable, pero quien lo confirma es tu médico. Muéstrale el resultado en los próximos días; puede que solo quiera repetirlo más adelante.\n\nConsulta antes si tienes fiebre que no cede, bultos en el cuello, sudores por la noche o pierdes peso."
+  s: "Gripe la semana anterior. Pregunta por linfocitos altos."
+  a: "Linfocitos algo elevados con leucocitos normales, compatible con infección viral reciente."
+  p: "Mostrar al médico en 24 a 48 horas y valorar repetir el hemograma."
+lab29:
+  r: "Luis, 63 años, hipertenso con enfermedad renal estadio 2: glucosa 101 mg/dL, apenas alta; creatinina 1.3, sodio 139 y potasio 4.8, en rango.\nToma enalapril y amlodipino, alérgico al contraste yodado. Pendiente: que el médico valide y compare con controles previos."
+  s: "Control de laboratorio, sin síntomas reportados."
+  a: "Glucosa en ayunas ligeramente alta; función renal y electrolitos en rango."
+  p: "Validación médica y comparación con exámenes previos."
+lab30:
+  r: "Glucosa de **326 mg/dL: valor crítico. Avisa al médico de inmediato.** Con sed intensa y orina frecuente hay que atenderlo ya, no darle cita.\n\nMientras llega el médico:\n- Toma tensión, pulso, respiración, temperatura y saturación.\n- Pregunta por vómitos, dolor abdominal, somnolencia, respiración rápida o aliento con olor a fruta, y avisa si hay alguno.\n- Repite la medición con el dedo limpio y seco.\n- Anota qué comió y si toma corticoides u otra medicina nueva.\n\nUna glucosa alta puede tener varias causas, y la diabetes es una de las más comunes {glucosa en la sangre}; confirmarla le toca al médico."
+  s: "Sed intensa y orina frecuente. Sin diagnóstico previo de diabetes."
+  a: "Hiperglucemia en rango crítico con síntomas; diabetes u otra causa por confirmar."
+  p: "Atención médica inmediata, signos vitales, repetir glicemia y buscar signos de descompensación."
+lab31:
+  r: "Puede ser, Carmen. Tu urea está en 58 mg/dL, alta, y tu creatinina en 1.1, apenas por encima. La deshidratación es una de las causas de que suba la creatinina {creatinina}, aunque también hay que revisar cómo están los riñones.\n\nPide que te vean hoy. Cuéntale al médico cuánta agua tomas, si has tenido vómitos o diarrea y si usas antiinflamatorios como ibuprofeno, que además no te convienen por tu antecedente de úlcera.\n\nVe a urgencias si orinas muy poco, tienes heces negras o vomitas sangre: con una úlcera previa, eso no espera."
+  s: "Pregunta si la urea alta se debe a tomar poca agua."
+  a: "Urea y creatinina elevadas; posible deshidratación u otra causa renal o digestiva por valorar."
+  p: "Valoración médica hoy. Revisar hidratación, uso de AINEs y signos de sangrado."
+lab32:
+  r: "Para obstetricia:\n\n> Gestante de 24 semanas. **Glucosa en ayunas 108 mg/dL, alta**, y **hemoglobina 11.6 g/dL, baja**, ninguna en rango crítico. Toma ácido fólico 5 mg. Sin alergias registradas.\n\nMárcalo para que la vean **hoy**: una glucosa alta en el embarazo necesita que el obstetra decida qué prueba sigue. La glucosa elevada puede tener distintas causas {glucosa en la sangre}, así que evita hablarle todavía de diabetes gestacional.\n\nAnota también si estaba realmente en ayunas, su tensión de hoy y si percibe movimientos del bebé."
+  s: "Control de 24 semanas de gestación."
+  a: "Glucosa en ayunas alta y hemoglobina ligeramente baja en el embarazo."
+  p: "Valoración por obstetricia el mismo día. Confirmar ayuno y registrar tensión y movimientos fetales."
+lab33:
+  r: "Pásalo **hoy** y avisa al médico del potasio: está en **2.9 mEq/L, bajo** y cerca del rango crítico. Puede bajar por la pérdida de líquidos de la diarrea {potasio}, y eso explicaría los calambres.\n\nMientras espera:\n- Toma tensión y pulso, y avisa enseguida si hay palpitaciones, debilidad fuerte o pulso irregular.\n- Busca deshidratación: boca seca, mareo, poca orina.\n- Pregunta por sangre en las heces, fiebre, laxantes o diuréticos.\n- Ofrécele suero oral en sorbos si tolera.\n\nUna diarrea de más de unos días puede indicar un problema más serio {diarrea secc. 1}."
+  s: "Diarrea de cinco días y calambres en las piernas."
+  a: "Potasio bajo con diarrea prolongada; riesgo de deshidratación."
+  p: "Valoración médica hoy, signos vitales, hidratación oral y vigilar palpitaciones o debilidad."
+lab34:
+  r: "El «bueno» es el **HDL**, Sofía, porque ayuda a eliminar el colesterol malo. El tuyo está en 41 mg/dL, por debajo del rango. El LDL, el «malo», está en 128, y los triglicéridos en 176, ambos altos.\n\nLo que suele ayudar es comer saludable para el corazón y limitar el azúcar añadido y las grasas saturadas {triglicéridos secc. 7}, además de moverte más y cuidar el peso. Antes de hacer cambios grandes en tu dieta o ejercicio, háblalo con tu médico.\n\nComo también tienes prediabetes, pide consulta pronto para revisar todo junto."
+  s: "Pregunta cuál es el colesterol bueno y cómo subirlo."
+  a: "HDL bajo con LDL y triglicéridos altos en paciente con prediabetes."
+  p: "Consulta médica para valorar riesgo cardiovascular y plan de hábitos."
+lab35:
+  r: "Márcale al médico, para verlo **hoy**:\n\n1. **Creatinina 1.6 mg/dL, alta, y toma metformina.** Es lo principal: puede ser signo de un problema en los riñones {creatinina}, y de la función renal depende que el médico mantenga o ajuste ese tratamiento.\n2. **Glucosa 187 mg/dL, alta**, con control irregular en su última consulta.\n3. **Alergia a sulfamidas.**\n\nPregúntale por vómitos, diarrea, poca agua, antiinflamatorios o un estudio reciente con contraste. Que no suspenda ni tome dosis extra hasta que lo vean."
+  s: "Trae exámenes. Síntomas por interrogar."
+  a: "Creatinina elevada en paciente tratado con metformina; glucosa alta."
+  p: "Valoración médica hoy de la función renal y del tratamiento antidiabético."
+lab36:
+  r: "Pedro, **ve a urgencias ahora mismo**. Tus plaquetas están en 44, un valor crítico, y los puntitos rojos en las piernas junto con el sangrado de encías indican que tu cuerpo puede estar sangrando con facilidad. Las plaquetas bajas pueden tener muchas causas {plaquetas} y hay que encontrar la tuya hoy.\n\nMientras llegas:\n- No tomes aspirina, ibuprofeno ni naproxeno.\n- Evita golpes, esfuerzos y cepillarte los dientes con fuerza.\n- No manejes; pide que te acompañen y lleva este examen.\n\nSi tienes dolor de cabeza fuerte, vómito con sangre o heces negras, llama a emergencias."
+  s: "Puntos rojos en las piernas y sangrado de encías."
+  a: "Plaquetas en rango crítico con signos de sangrado; leucocitos bajos. Causa por determinar."
+  p: "Traslado inmediato a urgencias. Evitar AINEs y traumatismos."
+lab37:
+  r: "Resumen para la consulta:\n\n> Camila, 41 años, hipotiroidismo en ajuste con levotiroxina 75 mcg. Refiere cansancio y caída de cabello. **Hemoglobina 11.1 g/dL y hematocrito 34 %, ambos bajos**, sin valor crítico.\n\nEl médico tendrá dos pistas que pueden sumarse: la anemia y un ajuste de tiroides pendiente. La hemoglobina baja puede deberse a falta de hierro u otros nutrientes {análisis de hemoglobina}.\n\nCompleta antes de que entre: fecha y valor de su última TSH, cómo toma la levotiroxina, si sus menstruaciones son abundantes y si ha tenido sangrados."
+  s: "Cansancio y caída de cabello."
+  a: "Hemoglobina y hematocrito bajos en paciente con hipotiroidismo en ajuste."
+  p: "Valoración médica hoy; aportar última TSH e interrogar sangrados y forma de tomar la levotiroxina."
+lab38:
+  r: "No necesariamente, Andrés, y no te recomiendo comer más sal por tu cuenta. Tu sodio está en 133 mEq/L, apenas por debajo del rango, y el potasio está normal. Los niveles bajos pueden ser signo de distintas afecciones, y el médico los interpreta junto con otros exámenes {sodio secc. 7}.\n\nPide consulta en uno o dos días. Lleva la lista de lo que tomas y cuéntale si has tenido vómitos, diarrea o si bebes mucha agua.\n\nVe a urgencias si aparece confusión, mucho sueño, dolor de cabeza fuerte o convulsiones."
+  s: "Pregunta si el sodio bajo se debe a comer sin sal."
+  a: "Sodio ligeramente bajo; causa por determinar."
+  p: "Consulta en 24 a 48 horas con lista de medicinas. No aumentar la sal por cuenta propia."
+lab39:
+  r: "Sí, puedes darle **cita normal de control**. La glucosa, la HbA1c y la creatinina están dentro de rango.\n\nSolo confirma antes que se siente bien. Si comenta mareos, temblor o sudor frío, pásala a enfermería: toma glibenclamida, que puede bajar el azúcar.\n\nRecuérdale traer este examen y todas sus medicinas a la consulta."
+  s: "Entrega exámenes en recepción para control."
+  a: "Glucosa, HbA1c y creatinina dentro de rango en paciente con diabetes tratada."
+  p: "Cita programada. Pasar a enfermería si refiere mareo, temblor o sudoración."

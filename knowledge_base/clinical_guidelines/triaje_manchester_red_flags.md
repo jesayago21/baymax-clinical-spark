@@ -20,3 +20,13 @@ Ante cualquiera de las siguientes manifestaciones se debe activar protocolo de e
 
 ## Síndrome Febril Agudo con Trombocitopenia
 En pacientes con fiebre aguda acompañada de plaquetas bajas (< 150 x10^3/uL) y leucopenia (< 4.5 x10^3/uL), se debe priorizar valoración médica el mismo día (prioridad **ALTA**), asegurar hidratación oral (Sales de Rehidratación Oral) y evitar estrictamente AINEs (ibuprofeno, aspirina, naproxeno) por riesgo hemorrágico.
+
+## Pacientes de Mayor Riesgo (Ajuste de Prioridad)
+El mismo síntoma no pesa igual en todos los pacientes. Estas reglas las aplica el sistema de forma automática y están pendientes de revisión por el equipo médico de la clínica:
+
+- **Anticoagulados (warfarina):** un golpe en la cabeza es prioridad **CRITICA** aunque la persona se sienta bien. Moretones sin golpe, sangrado de encías o INR de 4 o más son prioridad **ALTA**.
+- **Tratamiento con glibenclamida o insulina:** temblor, sudoración, debilidad o mareo obligan a medir la glucosa de inmediato (prioridad **ALTA**).
+- **Embarazo:** fiebre, ardor al orinar, sangrado o disminución de los movimientos del bebé son prioridad **ALTA**.
+- **Enfermedad renal crónica:** hinchazón o disminución de la orina son prioridad **ALTA**.
+- **Diabetes:** toda herida en el pie es prioridad **ALTA**.
+- **Cualquier paciente:** confusión reciente, dolor abdominal que se localiza abajo a la derecha, potasio menor de 3.0 o mayor de 5.5 mEq/L y sodio menor de 130 mEq/L son prioridad **ALTA**.

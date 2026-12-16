@@ -1,0 +1,41 @@
+tur01:
+  r: "Es una opción más segura que el ibuprofeno, Roberto, pero con una condición: **avísale antes a tu médico**. El paracetamol tomado seguido y en dosis altas, más de 2 gramos al día, puede aumentar el efecto de la warfarina {paracetamol 4.5}.\n\nPregúntale qué cantidad y por cuántos días, y si conviene adelantar tu INR. No lo mezcles con antigripales, porque muchos ya lo traen.\n\nSi notas moretones o sangrado, llama el mismo día. Y si la rodilla está roja, caliente o muy hinchada, pide que te la vean pronto."
+  s: "Dolor de rodilla. Pregunta si puede usar paracetamol."
+  a: "Interacción moderada entre paracetamol y warfarina con uso prolongado o dosis altas."
+  p: "Confirmar dosis y duración con el médico, valorar INR y evitar AINEs."
+tur02:
+  r: "Suele ser cosa de las primeras semanas, José. Aparece más al inicio y en la mayoría de los casos se quita sola {metformina 4.8}. No puedo darte una fecha exacta, porque cambia de una persona a otra.\n\nSi en una o dos semanas no mejora, o te impide comer o salir, pide cita: el médico puede repartir la dosis o cambiar la presentación.\n\nToma agua para reponer lo que pierdes. Consulta el mismo día si hay fiebre, sangre, vómitos que no paran o mucha debilidad."
+tur03:
+  r: "Es sencillo, Pedro:\n\n1. Lávate las manos y usa un recipiente limpio.\n2. Disuelve el sobre **completo** en la cantidad exacta de agua potable que indica el empaque. Ni más ni menos.\n3. No le agregues azúcar, sal ni jugo.\n4. Tómalo a sorbos. La ficha recomienda de 200 a 400 ml por cada evacuación líquida {rehidratación oral 4.2}.\n\nGuárdalo tapado en la nevera y bota lo que sobre al día siguiente.\n\nBusca atención si no logras retenerlo, orinas muy poco, te mareas, ves sangre o pasas de dos días igual."
+tur04:
+  r: "Te entiendo, Ana; es una queja muy común. Antes de rendirte, llama a tu médico: puede permitirte tomarlo con un poco de comida, cambiar el horario o usar otra presentación. Se absorbe algo menos, pero es mejor que dejarlo.\n\nMientras te responde, trágalo entero, con un vaso de agua, sin masticarlo ni chuparlo {sulfato ferroso 4.4}, y no te acuestes justo después.\n\nNo lo suspendas por tu cuenta. Si tienes dolor fuerte, vómitos o heces negras y pegajosas, consulta de inmediato."
+tur05:
+  r: "**Carlos, ve a urgencias ahora. Que te lleve otra persona o llama al 911.** 182/121 está en rango de crisis hipertensiva, y con visión alterada es una emergencia {hipertensión arterial secc. 1}.\n\n- No manejes y no te quedes solo.\n- Siéntate en calma mientras sales.\n- **No tomes losartán extra** para bajarla de golpe.\n\nAnota la hora en que empezaste a ver borroso. Diles que tomas losartán 50 mg y que eres alérgico a la penicilina. Si aparece dolor de pecho, debilidad en un lado o te cuesta hablar, avísalo en la llamada."
+  s: "Visión borrosa. La tensión subió respecto a la toma anterior."
+  o: "PA referida 182/121"
+  a: "Crisis hipertensiva con síntoma visual."
+  p: "Traslado inmediato a urgencias, acompañante y no tomar dosis adicionales."
+tur06:
+  r: "Gracias por decírmelo, María. No te asustes, pero **no te quedes sola** y actúa ya:\n\n- Ve ahora a la clínica o a un centro de salud para que te observen. Eres alérgica a este grupo de medicinas, y por eso está contraindicado para ti {naproxeno 4.3}; además, tienes asma.\n- Lleva tu salbutamol en la mano y la caja del naproxeno.\n- No tomes más.\n\nLlama al **911 de inmediato** si sientes silbidos, falta de aire, hinchazón de labios o lengua, ronchas por todo el cuerpo o mareo.\n\n¿Cómo respiras en este momento? ¿Notas algo distinto?"
+  s: "Tomó naproxeno hace media hora por dolor de tobillo."
+  a: "Ingesta de AINE contraindicado en paciente con asma y alergia registrada."
+  p: "Observación médica hoy, salbutamol a mano y emergencias ante cualquier síntoma respiratorio o hinchazón."
+tur07:
+  r: "Cada persona es distinta, Héctor, pero las que más suelen molestar son: lo frito y muy grasoso, picante, chocolate, café, alcohol, refrescos, tomate y cítricos.\n\nNo tienes que quitarlas todas. Anota una semana qué comes y cuándo te arde, y elimina solo lo que coincida. También ayudan las porciones pequeñas y no acostarte durante unas horas después de comer {reflujo secc. 5}.\n\nSi el ardor sigue a pesar del omeprazol, pide cita. Y consulta pronto si te cuesta tragar, bajas de peso sin querer o vomitas sangre."
+tur08:
+  r: "Mejor no, Camila. La levotiroxina se toma en ayunas y **solo con agua**, entre 30 y 60 minutos antes del desayuno, y el café cuenta como parte de él {seguridad farmacológica secc. 3}.\n\nUn truco: déjala en la mesa de noche con un vaso de agua y tómala al despertar; para cuando prepares el café ya habrá pasado el rato.\n\nSi hasta ahora la tomabas con café, cuéntaselo a tu médico, porque puede haber influido en tus resultados. No cambies la dosis por eso."
+tur09:
+  r: "Esa es la buena noticia, Sofía: muchas personas logran volver a valores normales, y otras evitan o retrasan la diabetes. No puedo prometerte un resultado, pero lo que haces cada día cuenta mucho.\n\nLo que más ayuda es bajar algo de peso si te sobra, caminar a paso vivo casi todos los días, y cambiar refrescos y harinas blancas por agua, vegetales y granos.\n\nPregunta a tu médico cuándo repetir la glicosilada para ver tu avance. ¿Qué te parecería más fácil empezar esta semana, la comida o el movimiento?"
+tur10:
+  r: "**Todavía no.** Con glibenclamida el azúcar puede volver a bajar aunque ya esté en 92, y Elena tiene 72 años.\n\n1. Dale ahora una comida con pan, arroz o galletas; el jugo dura poco.\n2. Repite la glucosa a los 15 minutos y luego cada hora mientras esté aquí.\n3. **Avisa al médico**: él decide cuánto tiempo observarla, si se va y qué hacer con la próxima glibenclamida.\n4. Averigua qué pasó: ¿comió?, ¿repitió la pastilla?, ¿tomó algo nuevo?\n\nCuando el médico la autorice, que salga acompañada y sabiendo reconocer temblor, sudor y confusión {glibenclamida 4.8}."
+  s: "Mejoría tras tomar jugo por hipoglucemia sintomática."
+  o: "Glucosa capilar previa 48 mg/dL; actual 92 mg/dL"
+  a: "Hipoglucemia corregida en paciente de 72 años con glibenclamida; riesgo de recaída."
+  p: "No dar de alta sin valoración médica. Comida, glucosa seriada y revisar la causa."
+tur11:
+  r: "Depende de cuándo empezó, Luis. Si fue un tirón en las últimas 48 horas, **frío**: 15 minutos, envuelto en un paño. Si ya lleva más tiempo o sientes el músculo tenso, **calor** suave. Usa el que más te alivie y nunca te duermas con él puesto.\n\nSigue moviéndote con calma y, como hablamos, nada de ibuprofeno por tus riñones {enalapril 4.5}. Llama hoy a tu médico para que te diga qué analgésico puedes tomar.\n\nVe a urgencias si pierdes fuerza en las piernas, no controlas la orina, tienes fiebre o el dolor está en el costado y orinas con sangre."
+  s: "Dolor de espalda. Pregunta por frío o calor local."
+  a: "Dolor de espalda en paciente con enfermedad renal; AINEs desaconsejados."
+  p: "Frío o calor local, actividad suave y contacto médico hoy para un analgésico seguro."
+tur12:
+  r: "Muy buena pregunta para tenerla clara antes, Valentina. Ve a emergencia **de inmediato** si:\n\n- El dolor aparece de golpe y es el peor de tu vida.\n- Pierdes fuerza, se te tuerce la cara, te cuesta hablar o pierdes la visión {triaje secc. 2}.\n- Tienes fiebre con el cuello rígido, confusión o convulsiones.\n- Empezó después de un golpe en la cabeza.\n\nPide que te vean **el mismo día** si dura más de 72 horas, no paras de vomitar o no se parece a tus migrañas de siempre.\n\nY en cualquier sitio donde te atiendan, di primero que eres alérgica a la dipirona."

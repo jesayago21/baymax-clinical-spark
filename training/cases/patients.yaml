@@ -1,0 +1,20 @@
+# Perfiles sintéticos para el dataset. Ninguno corresponde a una persona real.
+# n: nombre, s: sexo, e: edad, i: [imc, categoría], al: alergias, c: condiciones, m: medicación activa, h: [fecha, especialidad, resumen]
+carlos: {n: Carlos Mendoza, s: M, e: 45, i: [28.7, Sobrepeso], al: [penicilina, amoxicilina], c: [hipertension arterial], m: [losartan 50 mg VO c/24h], h: [2026-10-04, Medicina Interna, Hipertensión controlada]}
+maria: {n: María Rodríguez, s: F, e: 29, i: [23.1, Normal], al: [ibuprofeno, aines, aspirina], c: [asma bronquial], m: [salbutamol inhalador PRN, budesonida inhalador c/12h], h: [2026-08-20, Neumología, Asma parcialmente controlada]}
+jose: {n: José Pérez, s: M, e: 58, i: [31.2, Obesidad I], al: [sulfamidas], c: [diabetes mellitus tipo 2], m: [metformina 850 mg VO c/12h, atorvastatina 20 mg VO noche], h: [2026-09-15, Endocrinología, Diabetes tipo 2 en control irregular]}
+ana: {n: Ana Torres, s: F, e: 34, i: [21.9, Normal], al: [], c: [anemia ferropenica], m: [sulfato ferroso 300 mg VO c/24h], h: [2026-11-02, Medicina Interna, Anemia en tratamiento con hierro]}
+luis: {n: Luis Herrera, s: M, e: 63, i: [27.4, Sobrepeso], al: [contraste yodado], c: [hipertension arterial, enfermedad renal cronica estadio 2], m: [enalapril 10 mg VO c/12h, amlodipino 5 mg VO c/24h], h: [2026-10-22, Nefrología, Función renal estable]}
+valentina: {n: Valentina Rivas, s: F, e: 26, i: [22.4, Normal], al: [dipirona, metamizol], c: [migrana], m: [], h: [2026-07-11, Neurología, Migraña episódica]}
+roberto: {n: Roberto Castillo, s: M, e: 68, i: [26.7, Sobrepeso], al: [mariscos], c: [fibrilacion auricular cronica, hipertension arterial], m: [warfarina 5 mg VO c/24h, bisoprolol 5 mg VO c/24h], h: [2026-11-18, Cardiología, Fibrilación auricular anticoagulada]}
+camila: {n: Camila Suárez, s: F, e: 41, i: [25.8, Sobrepeso], al: [], c: [hipotiroidismo primario], m: [levotiroxina 75 mcg VO ayunas], h: [2026-09-30, Endocrinología, Hipotiroidismo en ajuste]}
+elena: {n: Elena Marcano, s: F, e: 72, i: [29.3, Sobrepeso], al: [], c: [diabetes mellitus tipo 2, hipertension arterial], m: [glibenclamida 5 mg VO c/24h, captopril 25 mg VO c/12h], h: [2026-10-12, Medicina Interna, Diabetes e hipertensión en control]}
+pedro: {n: Pedro Salazar, s: M, e: 37, i: [24.6, Normal], al: [], c: [], m: [], h: null}
+lucia: {n: Lucía Fermín, s: F, e: 31, i: [24.9, Normal], al: [], c: [embarazo de 24 semanas], m: [acido folico 5 mg VO c/24h], h: [2026-11-25, Obstetricia, Control prenatal normal]}
+hector: {n: Héctor Blanco, s: M, e: 54, i: [33.5, Obesidad I], al: [], c: [reflujo gastroesofagico, dislipidemia], m: [omeprazol 20 mg VO ayunas, atorvastatina 40 mg VO noche], h: [2026-08-03, Gastroenterología, Reflujo controlado]}
+daniela: {n: Daniela Quintero, s: F, e: 22, i: [19.4, Normal], al: [penicilina], c: [], m: [], h: [2026-03-14, Medicina General, Faringitis resuelta]}
+ramon: {n: Ramón Guzmán, s: M, e: 76, i: [25.1, Sobrepeso], al: [], c: [fibrilacion auricular, hipotiroidismo], m: [warfarina 3 mg VO c/24h, levotiroxina 50 mcg VO ayunas], h: [2026-12-01, Cardiología, INR en rango]}
+sofia: {n: Sofía Landaeta, s: F, e: 47, i: [30.6, Obesidad I], al: [], c: [prediabetes, dislipidemia], m: [], h: [2026-06-19, Medicina Interna, Prediabetes con cambios de estilo de vida]}
+miguel: {n: Miguel Aponte, s: M, e: 19, i: [21.2, Normal], al: [], c: [rinitis alergica], m: [loratadina 10 mg VO c/24h], h: [2026-05-27, Medicina General, Rinitis alérgica estacional]}
+carmen: {n: Carmen Duarte, s: F, e: 65, i: [26.2, Sobrepeso], al: [azitromicina], c: [antecedente de ulcera gastrica, hipertension arterial], m: [amlodipino 10 mg VO c/24h, omeprazol 20 mg VO ayunas], h: [2026-09-08, Gastroenterología, Úlcera cicatrizada]}
+andres: {n: Andrés Rojas, s: M, e: 50, i: [27.9, Sobrepeso], al: [], c: [diabetes mellitus tipo 2, dislipidemia], m: [metformina 1000 mg VO c/12h, atorvastatina 20 mg VO noche], h: [2026-11-10, Endocrinología, Diabetes tipo 2 estable]}

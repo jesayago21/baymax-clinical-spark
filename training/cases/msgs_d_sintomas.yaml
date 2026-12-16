@@ -1,0 +1,36 @@
+sin01: {px: pedro, msg: "Tengo mocos, estornudos y un poco de tos desde hace dos días."}
+sin02: {px: miguel, msg: "Tengo fiebre de 38 y dolor en todo el cuerpo desde anoche."}
+sin03: {px: valentina, msg: "Me está empezando la migraña, ya veo lucecitas."}
+sin04: {px: hector, msg: "Me arde el pecho cuando me acuesto después de cenar, como ácido que sube."}
+sin05: {px: pedro, msg: "Vomité tres veces y tengo diarrea desde la madrugada."}
+sin06: {px: daniela, msg: "Me arde al orinar y voy al baño a cada rato."}
+sin07: {px: lucia, role: e, msg: "Gestante de 24 semanas con ardor al orinar, sin fiebre."}
+sin08: {px: carlos, role: e, msg: "PA 152/96 en dos tomas. Dice que no tomó la pastilla esta semana."}
+sin09: {px: elena, role: e, msg: "PA 186/122, refiere dolor de cabeza fuerte."}
+sin10: {px: maria, msg: "Amanecí con silbidos en el pecho, pero con el inhalador se me pasó."}
+sin11: {px: sofia, msg: "Todo me da vueltas cuando giro la cabeza en la cama."}
+sin12: {px: pedro, msg: "Me duele la espalda baja desde que cargué unas cajas."}
+sin13: {px: miguel, msg: "Me salieron ronchas que pican después de comer camarones, pero respiro bien."}
+sin14: {px: camila, msg: "Duermo bien y aun así ando agotada, y se me cae el cabello."}
+sin15: {px: ana, msg: "Me falta el aire cuando subo escaleras, sentada estoy bien."}
+sin16: {px: sofia, msg: "Hace dos semanas que no logro dormir más de cuatro horas."}
+sin17: {px: daniela, msg: "Siento angustia todo el día y me late rápido el corazón en los exámenes de la universidad."}
+sin18: {px: andres, msg: "Me siento sin ganas de nada desde que perdí el trabajo, ya va para dos meses."}
+sin19: {px: jose, msg: "Se me duermen los pies en la noche, como hormigueo."}
+sin20: {px: pedro, role: e, msg: "Dolor que empezó en el ombligo y ahora está abajo a la derecha, 7/10, con náuseas."}
+sin21: {px: andres, role: e, msg: "Dolor en el costado derecho que baja a la ingle, 9/10, no consigue posición."}
+sin22: {px: miguel, role: e, msg: "Fiebre de 39.2 desde hace tres días, dolor detrás de los ojos. Vive en zona con casos de dengue."}
+sin23: {px: daniela, msg: "Me duele mucho la garganta, tengo fiebre y vi unos puntos blancos atrás."}
+sin24: {px: carmen, msg: "Me mareo cuando me paro de la silla."}
+sin25: {px: ramon, role: r, msg: "El señor llama porque tiene tos con flema desde hace una semana. ¿Para cuándo lo agendo?"}
+sin26: {px: sofia, role: r, msg: "Quiere cita porque le duele la cabeza desde ayer, dice que 5/10."}
+sin27: {px: luis, msg: "Tengo los pies hinchados y orino menos que antes."}
+sin28: {px: lucia, msg: "Tengo acidez todo el tiempo desde que estoy embarazada."}
+sin29: {px: jose, msg: "Tengo sed a toda hora y me levanto cuatro veces a orinar."}
+sin30: {px: hector, msg: "Se me olvida tomar las pastillas, ¿cómo me organizo?"}
+sin31: {px: pedro, split: val, msg: "¿Cómo sé si mi gripe se está complicando?"}
+sin32: {px: ana, split: val, msg: "¿Qué puedo comer para subir el hierro?"}
+sin33: {px: valentina, split: val, role: e, msg: "Migraña de siempre, dolor 8/10 desde hace seis horas, ha vomitado una vez."}
+sin34: {px: carlos, split: test, msg: "Me mido la tensión en la casa y cada vez sale distinta, ¿cómo lo hago bien?"}
+sin35: {px: sofia, split: test, msg: "¿Cómo evito que la prediabetes se convierta en diabetes?"}
+sin36: {px: maria, split: test, role: e, msg: "Tos nocturna tres veces por semana y usa el salbutamol a diario. Saturación 96%."}

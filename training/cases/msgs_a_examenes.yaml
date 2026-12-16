@@ -1,0 +1,40 @@
+# role: p=paciente (por defecto), e=enfermería, r=recepción
+lab01: {px: ana, lab: {hemoglobina: 10.4, hematocrito: 32, plaquetas: 265}, msg: "Me llegó el hemograma y sale la hemoglobina en rojo. ¿Es grave? Ya llevo un mes con el hierro."}
+lab02: {px: jose, role: e, lab: {glucosa: 212, hba1c: 8.9, creatinina: 1.1}, msg: "Paciente trae química de control. Necesito el resumen para la consulta de las 3."}
+lab03: {px: luis, role: e, lab: {creatinina: 1.8, urea: 62, potasio: 5.4}, msg: "Llegó el perfil renal de este señor, ¿qué le destaco al doctor?"}
+lab04: {px: luis, lab: {potasio: 6.2, creatinina: 1.9}, msg: "Me dieron estos resultados y me siento bien, ¿puedo esperar a mi cita del mes que viene?"}
+lab05: {px: pedro, lab: {hemoglobina: 15.1, leucocitos: 6.8, plaquetas: 240, glucosa: 88}, msg: "Me hice un chequeo para el trabajo. ¿Salió todo bien?"}
+lab06: {px: hector, lab: {colesterol_total: 252, ldl: 168, hdl: 36, trigliceridos: 240}, msg: "¿Por qué sigo con el colesterol alto si me tomo la pastilla todas las noches?"}
+lab07: {px: sofia, lab: {glucosa: 112, hba1c: 6.0}, msg: "¿Estos valores quieren decir que ya soy diabética?"}
+lab08: {px: andres, role: e, lab: {alt: 98, ast: 74}, msg: "Transaminasas del paciente de atorvastatina. Dame algo corto para la historia."}
+lab09: {px: miguel, role: e, lab: {leucocitos: 3.1, plaquetas: 92, hemoglobina: 14.2}, msg: "Joven con fiebre de 39 desde hace cuatro días, dolor detrás de los ojos y en los huesos. Llegó el hemograma."}
+lab10: {px: daniela, lab: {leucocitos: 15.6, neutrofilos: 84}, msg: "Tengo fiebre y la garganta inflamada y me salieron los glóbulos blancos altos, ¿qué quiere decir eso?"}
+lab11: {px: elena, lab: {glucosa: 48}, msg: "Me medí en ayunas, estoy temblando y sudando. ¿Qué hago?"}
+lab12: {px: carmen, role: e, lab: {hemoglobina: 8.1, hematocrito: 25}, msg: "Señora pálida, dice que se cansa hasta para bañarse. Tiene antecedente de úlcera."}
+lab13: {px: roberto, role: r, lab: {hemoglobina: 13.9, plaquetas: 210, creatinina: 1.0}, msg: "El señor dejó estos exámenes en recepción y pregunta para cuándo le doy la cita."}
+lab14: {px: lucia, lab: {hemoglobina: 10.8, plaquetas: 190, glucosa: 84}, msg: "Estoy embarazada y me salió la hemoglobina un poco baja, ¿le hace daño al bebé?"}
+lab15: {px: jose, lab: {trigliceridos: 520, colesterol_total: 230}, msg: "Los triglicéridos me salieron altísimos, ¿es por lo que comí en la fiesta del sábado?"}
+lab16: {px: camila, lab: {colesterol_total: 241, ldl: 152}, msg: "¿Puede ser que el colesterol me suba por lo de la tiroides?"}
+lab17: {px: ramon, role: e, lab: {sodio: 129, potasio: 4.2, creatinina: 1.2}, msg: "El hijo dice que el señor ha estado confundido estos días. Estos son los electrolitos."}
+lab18: {px: carlos, lab: {creatinina: 1.2, potasio: 4.6, glucosa: 94}, msg: "El doctor me los mandó por la pastilla de la tensión. ¿Se ven bien?"}
+lab19: {px: sofia, role: e, lab: {glucosa: 134, hba1c: 6.7, trigliceridos: 198}, msg: "Control anual. ¿Cómo se lo explico sin asustarla?"}
+lab20: {px: pedro, lab: {alt: 72, ast: 38}, msg: "Me salió una transaminasa alta y no tomo alcohol casi nunca. ¿Qué puede ser?"}
+lab21: {px: andres, lab: {hba1c: 6.4, glucosa: 118}, msg: "Mi glicosilada bajó de 7.2 a 6.4, ¿voy bien?"}
+lab22: {px: elena, role: e, lab: {creatinina: 1.5, potasio: 5.7, glucosa: 141}, msg: "Toma captopril. ¿Con esto la paso hoy mismo o le doy cita para la semana?"}
+lab23: {px: valentina, lab: {hemoglobina: 12.8, leucocitos: 7.1, plaquetas: 310}, msg: "¿El hemograma normal descarta que mis dolores de cabeza sean algo malo?"}
+lab24: {px: daniela, role: e, lab: {hemoglobina: 6.6, hematocrito: 20}, msg: "Acaba de salir este resultado, la paciente está en la sala de espera y dice que tiene reglas muy abundantes."}
+lab25: {px: maria, lab: {leucocitos: 9.2, hemoglobina: 13.1, plaquetas: 280}, msg: "Tengo tos desde hace días, ¿con estos exámenes ya se sabe si es una infección?"}
+lab26: {px: ramon, lab: {plaquetas: 128, hemoglobina: 13.2}, msg: "Salí con las plaquetas bajas y tomo el anticoagulante. ¿Me preocupo?"}
+lab27: {px: ana, role: r, lab: {hemoglobina: 12.3, hematocrito: 37}, msg: "La señora quiere saber si todavía necesita consulta, porque dice que ya salió normal."}
+lab28: {px: miguel, lab: {linfocitos: 52, leucocitos: 8.4}, msg: "¿Qué significa tener los linfocitos altos? Tuve una gripe fuerte la semana pasada."}
+lab29: {px: luis, role: e, lab: {glucosa: 101, creatinina: 1.3, sodio: 139, potasio: 4.8}, msg: "Resúmeme esto en dos líneas para el cambio de guardia."}
+lab30: {px: hector, role: e, lab: {glucosa: 326}, msg: "Glicemia capilar del señor. Está con mucha sed y orinando a cada rato, sin diagnóstico previo de diabetes."}
+lab31: {px: carmen, lab: {urea: 58, creatinina: 1.1}, msg: "¿La urea alta es porque tomo poca agua?"}
+lab32: {px: lucia, role: e, lab: {glucosa: 108, hemoglobina: 11.6}, msg: "Control de las 24 semanas. ¿Qué dejo anotado para obstetricia?"}
+lab33: {px: pedro, role: e, lab: {potasio: 2.9, sodio: 136}, msg: "Lleva cinco días con diarrea y se queja de calambres en las piernas."}
+lab34: {px: sofia, split: val, lab: {hdl: 41, ldl: 128, trigliceridos: 176}, msg: "¿Cuál de estos es el colesterol bueno y qué puedo hacer para subirlo?"}
+lab35: {px: jose, split: val, role: e, lab: {creatinina: 1.6, glucosa: 187}, msg: "El paciente toma metformina y salió con la creatinina así. ¿Qué le marco al médico?"}
+lab36: {px: pedro, split: val, lab: {plaquetas: 44, leucocitos: 3.8}, msg: "Tengo puntitos rojos en las piernas y me sangraron las encías al cepillarme. Este es mi examen."}
+lab37: {px: camila, split: test, role: e, lab: {hemoglobina: 11.1, hematocrito: 34}, msg: "Paciente de tiroides con cansancio y caída de cabello. ¿Qué resumo para la consulta?"}
+lab38: {px: andres, split: test, lab: {sodio: 133, potasio: 4.0}, msg: "¿El sodio bajo es por comer sin sal?"}
+lab39: {px: elena, split: test, role: r, lab: {glucosa: 96, hba1c: 5.6, creatinina: 0.9}, msg: "La señora trajo esto para su control, ¿le puedo dar cita normal?"}

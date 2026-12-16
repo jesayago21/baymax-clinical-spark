@@ -20,10 +20,12 @@ import time
 from dataclasses import dataclass
 from typing import Literal
 
-SessionRole = Literal["patient", "doctor"]
+SessionRole = Literal["patient", "nurse", "reception", "doctor"]
 
 _PATIENT_ID_PATTERN = re.compile(r"^P-\d{3,6}$")
-_VALID_ROLES: tuple[str, ...] = ("patient", "doctor")
+_VALID_ROLES: tuple[str, ...] = ("patient", "nurse", "reception", "doctor")
+# Mínimo privilegio: solo el médico puede tener varios pacientes asignados en un mismo token
+_SINGLE_PATIENT_ROLES: tuple[str, ...] = ("patient", "nurse", "reception")
 _DEFAULT_TTL_SECONDS = 3600
 _MIN_SECRET_LENGTH = 16
 
@@ -81,7 +83,7 @@ class SessionClaims:
         """Indica si el titular del token está autorizado para acceder al paciente."""
         if not isinstance(target_patient_id, str):
             return False
-        if self.role == "patient":
+        if self.role in _SINGLE_PATIENT_ROLES:
             return hmac.compare_digest(self.patient_id, target_patient_id)
         return target_patient_id in self.allowed_patient_ids
 
@@ -158,7 +160,7 @@ def create_session_token(
     expires_at = issued_at + ttl_seconds
     resolved_session_id = session_id or f"ses_{secrets.token_hex(12)}"
 
-    if role == "patient":
+    if role in _SINGLE_PATIENT_ROLES:
         allowed = [normalized_pid]
     else:
         raw_allowed = list(assigned_patient_ids or [normalized_pid])
@@ -229,7 +231,7 @@ def verify_session_token(
     except Exception as exc:  # noqa: BLE001
         raise InvalidSessionTokenError("Claims malformados en el token.") from exc
 
-    if role == "patient" and scope != (pid,):
+    if role in _SINGLE_PATIENT_ROLES and scope != (pid,):
         raise InvalidSessionTokenError(
             "Inconsistencia de seguridad: token de paciente con múltiples IDs."
         )
