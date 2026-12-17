@@ -39,7 +39,7 @@ start() { # sesión log comando...
   tmux new-session -d -s "$session" "$(printf '%q ' "$@") 2>&1 | tee $(printf '%q' "$log")"
 }
 # Un servidor tmux ya abierto conserva su entorno viejo: las variables se pasan en cada comando
-vars=(env USE_HUB_KERNELS=NO HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 STREAMLIT_BROWSER_GATHER_USAGE_STATS=false)
+vars=(env "PATH=$PATH" USE_HUB_KERNELS=NO HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 STREAMLIT_BROWSER_GATHER_USAGE_STATS=false)
 while IFS='=' read -r key _; do vars+=("$key=${!key}"); done < <(grep -E '^[A-Z_]+=' .env)
 [[ -n "${EMBEDDING_MODEL_PATH:-}" ]] && vars+=("EMBEDDING_MODEL_PATH=$EMBEDDING_MODEL_PATH")
 [[ -n "${RERANKER_MODEL_PATH:-}" ]] && vars+=("RERANKER_MODEL_PATH=$RERANKER_MODEL_PATH")

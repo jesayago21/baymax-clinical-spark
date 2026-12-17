@@ -26,11 +26,15 @@ wait_health() { # nombre puerto log sesión
   return 1
 }
 
+# Un servidor tmux ya abierto conserva su PATH viejo y podría no encontrar llama-server
+tmux_env=(env "PATH=$PATH")
+[[ -n "${LD_LIBRARY_PATH:-}" ]] && tmux_env+=("LD_LIBRARY_PATH=$LD_LIBRARY_PATH")
+
 start() { # sesión log comando...
   local session="$1" log="$2"; shift 2
   tmux kill-session -t "$session" 2>/dev/null || true
   sleep 1
-  tmux new-session -d -s "$session" "$(printf '%q ' "$@") 2>&1 | tee $(printf '%q' "$log")"
+  tmux new-session -d -s "$session" "$(printf '%q ' "${tmux_env[@]}" "$@") 2>&1 | tee $(printf '%q' "$log")"
 }
 
 if [[ "$WHAT" == all || "$WHAT" == llm ]]; then

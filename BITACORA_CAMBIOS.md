@@ -63,6 +63,8 @@ Se preparó contra un servidor falso que responde mal a propósito:
 
 - `infra/scripts/00_check_spark.sh`: revisa programas, modelos, librerías, disco y dataset, y dice cómo arreglar cada cosa. No cambia nada.
 - Sirve cualquier Qwen3-VL descargado, de 4B u 8B.
+- Los scripts de arranque pasan el PATH a `tmux`, que si ya estaba abierto podía no encontrar `llama-server`.
+- Las rutas de los modelos coinciden con la lista de descargas de la rama `Verificaciones-Descargas`.
 - Streamlit debe ser **1.50 o posterior**. Con una versión anterior la interfaz no abre.
 
 ## 16 de diciembre de 2026: RAG, dataset y entrenamiento (commit `e5fec89`)

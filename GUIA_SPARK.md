@@ -5,11 +5,17 @@ Todo se ejecuta desde la carpeta del proyecto. Orden recomendado: primero compro
 ## 0. Traer los cambios
 
 ```bash
-cd ~/baymax-clinical-spark      # o donde tengas el proyecto
-git status --short              # si hay cambios tuyos, guárdalos antes: git stash
+cd ~/projects/baymax-clinical-spark      # o donde tengas el proyecto
+git status --short                       # si hay cambios tuyos, guárdalos antes: git stash -u
 git fetch origin
 git checkout feat/rag-dataset-v2
 git pull
+```
+
+Si `git fetch` dice que `origin` no existe, conéctalo y repite las tres últimas líneas:
+
+```bash
+git remote add origin https://github.com/jesayago21/baymax-clinical-spark.git
 ```
 
 El archivo `.env` no está en git, así que el tuyo se conserva. `04_start_app.sh` corrige solo el umbral antiguo (`RAG_MIN_RERANK_SCORE=0.45`).
