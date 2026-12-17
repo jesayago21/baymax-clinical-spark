@@ -1,6 +1,6 @@
 # Guía para el DGX Spark
 
-Todo se ejecuta desde la carpeta del proyecto. Orden recomendado: primero comprobar que el sistema arranca, después entrenar y, al final, cambiar el modelo.
+Todo se ejecuta desde la carpeta del proyecto. Orden recomendado: primero comprobar que el sistema arranca, después entrenar y, al final, cambiar el modelo. La lista corta de comandos, en orden, está en [00_PASOS_EN_ORDEN.md](00_PASOS_EN_ORDEN.md).
 
 ## 0. Traer los cambios
 

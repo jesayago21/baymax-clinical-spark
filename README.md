@@ -1,5 +1,7 @@
 # Baymax Clinical Assistant — NVIDIA DGX Spark
 
+> **¿Vas a entrenar o probar en el Spark?** Sigue [00_PASOS_EN_ORDEN.md](00_PASOS_EN_ORDEN.md): todos los comandos, en orden.
+
 Proyecto final de **IA Aplicada (Universidad + Soutec)** corriendo localmente sobre **NVIDIA DGX Spark** (GB10 Grace Blackwell `aarch64`, 128 GB de memoria unificada).
 
 ## Los 6 Bloques Implementados
