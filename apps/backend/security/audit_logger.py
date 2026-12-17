@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -109,8 +110,11 @@ class AuditChainLogger:
             }
             entry_hash = _compute_entry_hash(entry_core)
             full_entry = {**entry_core, "entry_hash": entry_hash}
+            new_file = not self.log_path.exists()
             with self.log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(full_entry, ensure_ascii=False) + "\n")
+            if new_file and os.name == "posix":
+                os.chmod(self.log_path, 0o600)  # Solo el usuario que corre Baymax (OWASP LLM02)
 
         return full_entry
 

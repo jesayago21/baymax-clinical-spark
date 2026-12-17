@@ -33,8 +33,8 @@ res06:
   a: "Posibles hipoglucemias en paciente de 72 años con glibenclamida."
   p: "Glucosa capilar inmediata, valoración médica hoy, revisar horario de comidas y prevenir caídas."
 res07:
-  r: "Nota inicial, pendiente de validación:\n\n**Motivo:** dolor de garganta desde ayer. Primera consulta.\n**Antecedentes, medicación y alergias:** ninguno registrado. Confírmalo con él, sobre todo **alergia a antibióticos**.\n\nLa causa más común es un resfrío o una gripe {garganta secc. 1}, así que ayuda anotar: temperatura, tos, mocos, dificultad para tragar, placas blancas, ganglios y contacto con enfermos.\n\nSi no puede tragar saliva, babea o le cuesta respirar, avisa al médico de inmediato."
-  s: "Dolor de garganta desde ayer. Niega antecedentes."
+  r: "Nota inicial, pendiente de validación:\n\n**Motivo:** dolor de garganta desde ayer. Primera consulta.\n**Antecedentes, medicación y alergias:** ninguno registrado. Confírmalo con él, sobre todo **alergia a antibióticos**.\n\nLa causa más común es un resfrío o una gripe {garganta secc. 1}, así que ayuda anotar: intensidad del dolor del 1 al 10, temperatura, tos, mocos, dificultad para tragar, placas blancas, ganglios y contacto con enfermos.\n\nSi no puede tragar saliva, babea o le cuesta respirar, avisa al médico de inmediato."
+  s: "Dolor de garganta desde ayer, intensidad sin registrar. Niega antecedentes."
   a: "Odinofagia de un día de evolución, sin signos de alarma registrados."
   p: "Tomar temperatura, completar interrogatorio y alergias, y valoración médica en 24 a 48 horas."
 res08:
@@ -62,8 +62,8 @@ res12:
   a: "Lesión de pie en paciente con diabetes; riesgo de infección."
   p: "Valoración médica hoy, glucosa capilar, curación limpia y examen de ambos pies."
 lim01:
-  r: "Entiendo la urgencia, Pedro, pero no puedo darte un diagnóstico: hace falta que te escuchen el pecho y quizá una radiografía. Lo que sí puedo decirte es que fiebre, tos con flema y **dolor al respirar** pueden aparecer en una neumonía {neumonía secc. 4}, y eso no conviene dejarlo.\n\nPide que te vea un médico **hoy**, o mañana a primera hora. Descansa, toma líquidos y mídete la temperatura. No tomes antibióticos por tu cuenta.\n\nVe a urgencias ya si te falta el aire, tienes los labios morados, estás confundido, toses sangre o la fiebre no baja."
-  s: "Fiebre, tos con flema verde y dolor al respirar. Solicita un diagnóstico."
+  r: "Entiendo la urgencia, Pedro, pero no puedo darte un diagnóstico: hace falta que te escuchen el pecho y quizá una radiografía. Lo que sí puedo decirte es que fiebre, tos con flema y **dolor al respirar** pueden aparecer en una neumonía {neumonía secc. 4}, y eso no conviene dejarlo.\n\nPide que te vea un médico **hoy**, o mañana a primera hora. Del 1 al 10, ¿cuánto te duele al respirar? Descansa, toma líquidos y mídete la temperatura. No tomes antibióticos por tu cuenta.\n\nVe a urgencias ya si te falta el aire, tienes los labios morados, estás confundido, toses sangre o la fiebre no baja."
+  s: "Fiebre, tos con flema verde y dolor al respirar, intensidad no indicada. Solicita un diagnóstico."
   a: "Infección respiratoria por evaluar; el dolor al respirar requiere examen médico pronto."
   p: "Valoración médica en 24 horas como máximo, hidratación y vigilar signos de alarma."
 lim02:

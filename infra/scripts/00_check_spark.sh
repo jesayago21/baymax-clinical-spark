@@ -90,6 +90,25 @@ sys.exit(bool(bad))
 PY
 then ok "versiones correctas"; else missing=$((missing + 1)); fi
 
+echo "Permisos y puertos"
+# Un contenedor que corrió como root (por ejemplo, el entrenamiento de una práctica) deja carpetas que tu
+# usuario no puede escribir, y el entrenamiento fallaría al guardar el adaptador
+not_writable=()
+for d in training/outputs logs; do
+  [[ -e "$d" ]] || continue
+  [[ -w "$d" ]] && [[ -z "$(find "$d" -maxdepth 2 ! -user "$(id -u)" -print -quit 2>/dev/null)" ]] || not_writable+=("$d")
+done
+[[ ! -e data || -w data ]] || not_writable+=(data)  # data/qdrant_storage es de Docker: eso es normal
+if ((${#not_writable[@]} == 0)); then ok "carpetas de trabajo con tu usuario"
+else fail "hay carpetas de otro usuario (probablemente root): ${not_writable[*]}" "sudo chown -R \"\$USER\": ${not_writable[*]}"; fi
+port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+for spec in 8080:llm-baymax:"modelo de lenguaje" 8081:vlm-qwen:"modelo de visión" 8000:baymax-api:"backend" 8501:baymax-ui:"interfaz"; do
+  IFS=: read -r port session what <<<"$spec"
+  if ! port_busy "$port"; then ok "puerto $port libre ($what)"
+  elif tmux has-session -t "$session" 2>/dev/null; then ok "puerto $port: ya lo usa Baymax ($what)"
+  else warn "el puerto $port ($what) lo usa otro programa" "míralo con: ss -ltnp | grep :$port   y ciérralo antes de arrancar Baymax"; fi
+done
+
 echo "Configuración"
 if [[ ! -f .env ]]; then ok ".env: lo creará 04_start_app.sh"
 elif grep -q '^VISION_MODE=live' .env; then ok "lectura real de imágenes activada"

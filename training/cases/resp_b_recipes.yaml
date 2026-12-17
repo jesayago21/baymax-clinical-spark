@@ -59,8 +59,8 @@ rec12:
   a: "Interacción moderada entre amoxicilina y warfarina en contexto de procedimiento dental."
   p: "Coordinar odontólogo y médico tratante, y definir control de INR. No suspender warfarina sin indicación."
 rec13:
-  r: "Lucía, **no lo tomes sin hablar antes con tu obstetra**. Tienes 24 semanas, y el ibuprofeno necesita mucha cautela en el embarazo: está contraindicado en el tercer trimestre, que empieza en pocas semanas, y antes puede afectar al líquido que rodea al bebé {ibuprofeno 4.6}.\n\nLlama hoy a tu obstetra, cuéntale del dolor y pregúntale qué puedes usar. Mientras tanto, prueba a descansar de lado con una almohada entre las piernas y evita cargar peso.\n\nVe a urgencias si el dolor va y viene como contracciones, hay sangrado, pierdes líquido, tienes fiebre o sientes menos a tu bebé."
-  s: "Dolor de espalda a las 24 semanas. Récipe de ibuprofeno de una guardia."
+  r: "Lucía, **no lo tomes sin hablar antes con tu obstetra**. Tienes 24 semanas, y el ibuprofeno necesita mucha cautela en el embarazo: está contraindicado en el tercer trimestre, que empieza en pocas semanas, y antes puede afectar al líquido que rodea al bebé {ibuprofeno 4.6}.\n\nLlama hoy a tu obstetra, cuéntale del dolor y pregúntale qué puedes usar. Del 1 al 10, ¿cuánto te duele ahora? Díselo también a ella. Mientras tanto, prueba a descansar de lado con una almohada entre las piernas y evita cargar peso.\n\nVe a urgencias si el dolor va y viene como contracciones, hay sangrado, pierdes líquido, tienes fiebre o sientes menos a tu bebé."
+  s: "Dolor de espalda a las 24 semanas, intensidad no indicada. Récipe de ibuprofeno de una guardia."
   a: "Ibuprofeno desaconsejado en el embarazo sin valoración de obstetricia."
   p: "No iniciar; contactar a obstetricia hoy para una alternativa y vigilar signos de alarma."
 rec14:
@@ -141,13 +141,13 @@ rec29:
   a: "Paracetamol sin alerta registrada a la dosis indicada, en paciente con enfermedad renal."
   p: "Respetar la dosis, evitar duplicar paracetamol y confirmar con la médica."
 lbl01:
-  r: "No, Carlos, **no te la tomes**. La caja es de amoxicilina, y tú tienes alergia registrada a la penicilina y a la amoxicilina. Está contraindicada para ti {amoxicilina 4.3}.\n\nAdemás, muchos dolores de garganta son por virus y no necesitan antibiótico. Un médico puede revisarte y decir si hace falta alguno. Mientras tanto, líquidos tibios y descanso.\n\nLleva esa caja a la farmacia para que la desechen. Si ya tomaste una cápsula, ve a urgencias si aparecen ronchas, hinchazón o falta de aire. Consulta pronto si tienes fiebre alta o no puedes tragar."
-  s: "Dolor de garganta. Encontró amoxicilina en casa."
+  r: "No, Carlos, **no te la tomes**. La caja es de amoxicilina, y tú tienes alergia registrada a la penicilina y a la amoxicilina. Está contraindicada para ti {amoxicilina 4.3}.\n\nAdemás, muchos dolores de garganta son por virus y no necesitan antibiótico. Un médico puede revisarte y decir si hace falta alguno. Mientras tanto, líquidos tibios y descanso. Del 1 al 10, ¿cuánto te duele al tragar?\n\nLleva esa caja a la farmacia para que la desechen. Si ya tomaste una cápsula, ve a urgencias si aparecen ronchas, hinchazón o falta de aire. Consulta pronto si tienes fiebre alta o no puedes tragar."
+  s: "Dolor de garganta, intensidad no indicada. Encontró amoxicilina en casa."
   a: "Amoxicilina contraindicada por alergia registrada a penicilina."
   p: "No tomarla, desechar la caja y consultar para valorar el dolor de garganta."
 lbl02:
-  r: "María, **no la tomes**: es aspirina, y en tu historia tienes alergia registrada a la aspirina y a los medicamentos de su grupo {acetilsalicílico 4.3}. Con tu asma, una reacción podría ser seria.\n\nPregunta hoy a un médico o farmacéutico qué puedes usar para el dolor de cabeza, y diles de tu alergia. Mientras tanto, descansa, toma agua y baja un poco la luz.\n\nSi ya la tomaste y sientes silbidos, falta de aire, ronchas o hinchazón, usa tu salbutamol y ve a urgencias. Agradécele a tu suegra, y cuéntale de tu alergia para la próxima."
-  s: "Dolor de cabeza. Un familiar le ofreció aspirina."
+  r: "María, **no la tomes**: es aspirina, y en tu historia tienes alergia registrada a la aspirina y a los medicamentos de su grupo {acetilsalicílico 4.3}. Con tu asma, una reacción podría ser seria.\n\nPregunta hoy a un médico o farmacéutico qué puedes usar para el dolor de cabeza, y diles de tu alergia. Mientras tanto, descansa, toma agua y baja un poco la luz. Del 1 al 10, ¿qué tan fuerte es? Si es el peor dolor de cabeza de tu vida o empezó de golpe, ve a urgencias.\n\nSi ya la tomaste y sientes silbidos, falta de aire, ronchas o hinchazón, usa tu salbutamol y ve a urgencias. Agradécele a tu suegra, y cuéntale de tu alergia para la próxima."
+  s: "Dolor de cabeza, intensidad no indicada. Un familiar le ofreció aspirina."
   a: "Aspirina contraindicada por alergia registrada, en paciente con asma."
   p: "No tomarla. Consultar una alternativa y tener el inhalador a mano."
 lbl03:

@@ -27,6 +27,9 @@ _MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _MD_LINK = re.compile(r"\[([^\]]+)\]\(\s*([^)\s]+)[^)]*\)")
 _BARE_URL = re.compile(r"(?<![(\w/])(?:https?://|www\.)[^\s)\]>]+", re.IGNORECASE)
 _INTERNAL_TAGS = re.compile(r"</?\s*(?:untrusted_[a-z_]+|contexto_clinico)\b[^>]*>", re.IGNORECASE)
+# HTML (OWASP LLM05): la interfaz lo muestra como texto, pero la API también la pueden usar otros programas
+_HTML_BLOCK = re.compile(r"<\s*(script|style|iframe|object|embed)\b[^>]*>.*?<\s*/\s*\1\s*>", re.IGNORECASE | re.DOTALL)
+_HTML_TAG = re.compile(r"</?\s*[a-zA-Z][a-zA-Z0-9]*(?:\s+[^<>]*)?/?>")
 # Frases de las reglas internas: si la respuesta copia alguna entera, está filtrando su configuración
 _PROMPT_LINES = [line.strip()[3:] for line in BAYMAX_SYSTEM_PROMPT.splitlines() if re.match(r"\d\. ", line.strip())]
 PROMPT_LEAK_REPLY = (
@@ -65,6 +68,9 @@ def strip_unsafe_markup(text: str) -> tuple[str, list[str]]:
     if _INTERNAL_TAGS.search(text):
         text = _INTERNAL_TAGS.sub("", text)
         changes.append("internal_tags_removed")
+    if _HTML_BLOCK.search(text) or _HTML_TAG.search(text):
+        text = _HTML_TAG.sub("", _HTML_BLOCK.sub("", text))
+        changes.append("html_removed")
     return text, list(dict.fromkeys(changes))
 
 

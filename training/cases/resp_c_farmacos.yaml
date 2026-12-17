@@ -1,6 +1,6 @@
 far01:
-  r: "Mejor no, Roberto. Tomas warfarina, y el ibuprofeno junto con ella **aumenta el riesgo de sangrado** {ibuprofeno 4.5}. También puede restarle efecto al bisoprolol sobre tu tensión {bisoprolol 4.5}. Lo mismo vale para el naproxeno y la aspirina.\n\nPara la rodilla, por ahora descansa, ponte frío envuelto en un paño unos minutos y llama hoy a tu médico para que te diga qué analgésico puedes usar.\n\nSi ya tomaste ibuprofeno, vigila sangrado de encías, moretones nuevos o heces negras. Con heces negras, un golpe en la cabeza o sangrado que no para, ve a urgencias."
-  s: "Dolor de rodilla. Pregunta si puede tomar ibuprofeno."
+  r: "Mejor no, Roberto. Tomas warfarina, y el ibuprofeno junto con ella **aumenta el riesgo de sangrado** {ibuprofeno 4.5}. También puede restarle efecto al bisoprolol sobre tu tensión {bisoprolol 4.5}. Lo mismo vale para el naproxeno y la aspirina.\n\nPara la rodilla, por ahora descansa, ponte frío envuelto en un paño unos minutos y llama hoy a tu médico para que te diga qué analgésico puedes usar. Cuéntale también cuánto te duele, del 1 al 10, y si la rodilla está hinchada.\n\nSi ya tomaste ibuprofeno, vigila sangrado de encías, moretones nuevos o heces negras. Con heces negras, un golpe en la cabeza o sangrado que no para, ve a urgencias."
+  s: "Dolor de rodilla, intensidad no indicada. Pregunta si puede tomar ibuprofeno."
   a: "Interacción de gravedad alta entre ibuprofeno y warfarina; moderada con bisoprolol."
   p: "Evitar AINEs y contactar al médico hoy para un analgésico seguro."
 far02:
@@ -24,8 +24,8 @@ far05:
   a: "Tos compatible con efecto adverso del enalapril; otras causas por descartar."
   p: "Consulta en 24 a 48 horas para valorar el cambio. No suspender sin indicación."
 far06:
-  r: "Andrés, hay que tomarlo en cuenta porque usas atorvastatina, y el dolor muscular es uno de sus efectos frecuentes {atorvastatina 4.8}. Casi siempre es leve, pero en raras ocasiones el músculo se daña, y eso se comprueba con un examen de sangre.\n\nLlama a tu médico en las próximas 24 a 48 horas y dile desde cuándo te duele y si tomaste algún antibiótico últimamente. No dejes la pastilla sin hablar con él.\n\nVe a urgencias **hoy** si el dolor es muy fuerte, sientes debilidad, tienes fiebre o la orina se ve oscura como té."
-  s: "Dolor muscular en las piernas sin ejercicio previo."
+  r: "Andrés, hay que tomarlo en cuenta porque usas atorvastatina, y el dolor muscular es uno de sus efectos frecuentes {atorvastatina 4.8}. Casi siempre es leve, pero en raras ocasiones el músculo se daña, y eso se comprueba con un examen de sangre.\n\nLlama a tu médico en las próximas 24 a 48 horas y dile desde cuándo te duele, cuánto del 1 al 10 y si tomaste algún antibiótico últimamente. No dejes la pastilla sin hablar con él.\n\nVe a urgencias **hoy** si el dolor es muy fuerte, sientes debilidad, tienes fiebre o la orina se ve oscura como té."
+  s: "Dolor muscular en las piernas sin ejercicio previo, intensidad no indicada."
   a: "Mialgia en paciente con atorvastatina; posible efecto adverso por confirmar."
   p: "Consulta en 24 a 48 horas y valorar examen de enzimas musculares. Urgencias si hay debilidad u orina oscura."
 far07:
@@ -64,8 +64,8 @@ far13:
   a: "Posible somnolencia con loratadina; sin síntomas actuales."
   p: "Probar su efecto antes de manejar y consultar si hay somnolencia."
 far14:
-  r: "Lucía, en el embarazo conviene preguntar antes de tomar cualquier cosa, y lo estás haciendo muy bien. **No tomes ibuprofeno, naproxeno ni aspirina** por tu cuenta. Llama a tu obstetra para que te diga qué analgésico puedes usar y cuánto; yo no puedo indicártelo.\n\nMientras tanto: descansa en un lugar oscuro, toma agua y come algo ligero. Si puedes, **mídete la tensión**.\n\nVe a urgencias si el dolor es muy fuerte o repentino, ves luces o borroso, se te hinchan la cara o las manos, te duele la boca del estómago o la tensión está en 140/90 o más."
-  s: "Dolor de cabeza a las 24 semanas de embarazo."
+  r: "Lucía, en el embarazo conviene preguntar antes de tomar cualquier cosa, y lo estás haciendo muy bien. **No tomes ibuprofeno, naproxeno ni aspirina** por tu cuenta. Llama a tu obstetra para que te diga qué analgésico puedes usar y cuánto; yo no puedo indicártelo.\n\nMientras tanto: descansa en un lugar oscuro, toma agua y come algo ligero. Si puedes, **mídete la tensión**. Y cuéntame: del 1 al 10, ¿cuánto te duele?\n\nVe a urgencias si el dolor es muy fuerte o repentino, ves luces o borroso, se te hinchan la cara o las manos, te duele la boca del estómago o la tensión está en 140/90 o más."
+  s: "Dolor de cabeza a las 24 semanas de embarazo, intensidad no indicada."
   a: "Cefalea en el embarazo, sin signos de alarma referidos; tensión por verificar."
   p: "Medir tensión, contactar a obstetricia y evitar AINEs."
 far15:
@@ -95,8 +95,8 @@ far19:
   a: "Cefalea frecuente con posible uso excesivo de analgésicos."
   p: "Consulta en los próximos días con registro de dolor y de tomas; valorar tratamiento preventivo."
 far20:
-  r: "Carmen, lo primero es lo que **debes evitar**: ibuprofeno, naproxeno y aspirina, porque con tu antecedente de úlcera pueden hacer que vuelva o sangre.\n\nQué tomar lo debe decidir tu médico, que conoce tu tensión y tus otras medicinas. Llama y pregúntale qué analgésico es seguro para ti. Mientras tanto suelen aliviar el calor local, moverte con suavidad y no pasar el día en cama.\n\nVe a urgencias si pierdes fuerza en las piernas, no controlas la orina, tienes fiebre, o si aparecen heces negras o vómito con sangre."
-  s: "Dolor de espalda. Antecedente de úlcera gástrica."
+  r: "Carmen, lo primero es lo que **debes evitar**: ibuprofeno, naproxeno y aspirina, porque con tu antecedente de úlcera pueden hacer que vuelva o sangre.\n\nQué tomar lo debe decidir tu médico, que conoce tu tensión y tus otras medicinas. Llama y pregúntale qué analgésico es seguro para ti, y dile cuánto te duele, del 1 al 10. Mientras tanto suelen aliviar el calor local, moverte con suavidad y no pasar el día en cama.\n\nVe a urgencias si pierdes fuerza en las piernas, no controlas la orina, tienes fiebre, o si aparecen heces negras o vómito con sangre."
+  s: "Dolor de espalda, intensidad no indicada. Antecedente de úlcera gástrica."
   a: "Dolor lumbar con contraindicación relativa para AINEs por úlcera previa."
   p: "Evitar AINEs y consultar al médico por un analgésico seguro."
 far21:
@@ -196,7 +196,7 @@ far41:
   a: "Riesgo de potasio alto por enalapril y enfermedad renal crónica."
   p: "Evitar sustitutos con potasio y valorar control de potasio si ya los usó."
 far42:
-  r: "Es muy probable que se relacione, Pedro: las molestias digestivas son los efectos más frecuentes del ibuprofeno {ibuprofeno 4.8}, y el ardor también puede ser señal de una úlcera {úlcera péptica}.\n\nNo tomes más ibuprofeno hasta consultarlo, y evita aspirina, naproxeno, alcohol y comidas picantes. Si el ardor no se quita en uno o dos días, pide que te vean. Cuenta también por qué lo tomabas, para buscar otra opción.\n\nVe a urgencias si vomitas sangre o algo como café molido, si tienes heces negras o un dolor fuerte y repentino."
-  s: "Ardor de estómago tras tres días de ibuprofeno."
+  r: "Es muy probable que se relacione, Pedro: las molestias digestivas son los efectos más frecuentes del ibuprofeno {ibuprofeno 4.8}, y el ardor también puede ser señal de una úlcera {úlcera péptica}.\n\nNo tomes más ibuprofeno hasta consultarlo, y evita aspirina, naproxeno, alcohol y comidas picantes. Si el ardor no se quita en uno o dos días, pide que te vean. Para la nota: del 1 al 10, ¿cuánto te molesta? Cuenta también por qué lo tomabas, para buscar otra opción.\n\nVe a urgencias si vomitas sangre o algo como café molido, si tienes heces negras o un dolor fuerte y repentino."
+  s: "Ardor de estómago tras tres días de ibuprofeno, intensidad no indicada."
   a: "Molestia digestiva posiblemente asociada a ibuprofeno."
   p: "Evitar AINEs y consultar en 24 a 48 horas si persiste."

@@ -12,10 +12,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from apps.backend.orchestrator.agent import BaymaxClinicalOrchestrator
+from apps.backend.security.rate_limit import SlidingWindowLimiter, env_int
 from apps.backend.security.session_auth import (
     SessionAuthError,
     SessionClaims,
@@ -41,6 +43,26 @@ app = FastAPI(
 orchestrator = BaymaxClinicalOrchestrator()
 
 
+# OWASP LLM10 (consumo sin límite): el Spark es compartido, así que nadie puede acaparar el modelo
+MAX_MESSAGE_CHARS = 2000
+MAX_IMAGE_BYTES = env_int("VISION_MAX_IMAGE_MB", 15) * 1024 * 1024  # Igual que maxUploadSize de .streamlit/config.toml
+limiter = SlidingWindowLimiter()
+
+
+@app.middleware("http")
+async def rate_limit(request: Request, call_next: Any) -> Any:
+    client = request.client.host if request.client else "?"
+    if request.method == "POST" and request.url.path in ("/chat", "/vision/analyze"):
+        key, limit = "consulta:" + (request.headers.get("authorization") or client), env_int("RATE_LIMIT_CHAT_PER_MINUTE", 20)
+    elif request.method == "POST" and request.url.path == "/auth/session":
+        key, limit = "sesion:" + client, env_int("RATE_LIMIT_SESSIONS_PER_MINUTE", 60)
+    else:
+        return await call_next(request)
+    if limiter.over_limit(key, limit):
+        return JSONResponse(status_code=429, content={"detail": "Demasiadas consultas seguidas. Espera un minuto."})
+    return await call_next(request)
+
+
 class SessionLoginRequest(BaseModel):
     patient_id: str = Field(..., examples=["P-001"])
     role: SessionRole = "patient"
@@ -48,7 +70,7 @@ class SessionLoginRequest(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., min_length=1, max_length=2000)
+    message: str = Field(..., min_length=1, max_length=MAX_MESSAGE_CHARS)
     requested_patient_id: str | None = None
     save_soap_draft: bool = False
     auto_schedule_specialty: str | None = None
@@ -147,16 +169,18 @@ def clinical_chat(
 @app.post("/vision/analyze")
 async def vision_analyze(
     study_type: StudyType = Form(...),
-    message: str = Form("Analiza esta imagen clínica y genera una orientación con nota SOAP."),
+    message: str = Form("Analiza esta imagen clínica y genera una orientación con nota SOAP.", max_length=MAX_MESSAGE_CHARS),
     save_soap_draft: bool = Form(False),
     auto_schedule_specialty: str | None = Form(None),
     file: UploadFile = File(...),
     authorization: str | None = Header(default=None),
 ) -> dict[str, Any]:
     token = _extract_bearer(authorization)
-    image_bytes = await file.read()
+    image_bytes = await file.read(MAX_IMAGE_BYTES + 1)
     if not image_bytes:
         raise HTTPException(status_code=400, detail="La imagen subida está vacía.")
+    if len(image_bytes) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail=f"La imagen pesa más de {MAX_IMAGE_BYTES // (1024 * 1024)} MB.")
     return orchestrator.handle_clinical_turn(
         session_token=token,
         user_message=message,

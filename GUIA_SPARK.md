@@ -6,7 +6,20 @@ Todo se ejecuta desde la carpeta del proyecto. Orden recomendado: primero compro
 
 ```bash
 cd ~/projects/baymax-clinical-spark      # o donde tengas el proyecto
-git status --short                       # si hay cambios tuyos, guárdalos antes: git stash -u
+git status --short
+```
+
+Si aparecen archivos, como los de la práctica del 16 de diciembre (`train_lora_spark.py`, `run_lora.sh`, `*_clean.jsonl`, `*_grouped.jsonl`), guárdalos en una rama local antes de seguir. Esa rama no se sube:
+
+```bash
+sudo chown -R "$USER": training logs     # el entrenamiento de ese día dejó archivos de root
+git switch -c respaldo-16dic
+git add -A && git commit -m "Respaldo de la práctica del 16 de diciembre"
+```
+
+No los uses para entrenar. `train_on_spark.sh` ya trae el arreglo de carga de pesos de ese día, y entrena con el dataset nuevo y con las mismas instrucciones que usa la aplicación.
+
+```bash
 git fetch origin
 git checkout feat/rag-dataset-v2
 git pull
@@ -34,6 +47,8 @@ Y comprueba que no falte nada. Este comando solo mira: no instala ni cambia nada
 ./infra/scripts/00_check_spark.sh
 ```
 
+Si dice que un puerto lo usa otro programa, suele ser un servidor de una práctica de clase: un `llama-server` en 8080 u 8090, Ollama o la WebUI. Con `tmux ls` ves los tuyos y con `tmux kill-session -t <nombre>` los cierras. Si es de otro grupo, pregunta antes de cerrarlo. Los scripts de arranque no usan un puerto ocupado, porque Baymax acabaría hablando con otro modelo.
+
 ## 1. Arrancar el sistema con el modelo actual
 
 ```bash
@@ -60,7 +75,7 @@ Si existe `~/models/security/deberta-prompt-injection`, Baymax lo usa para revis
 uv run --no-sync python scripts/check_injection_guard.py
 ```
 
-Pasa casi 400 consultas normales del proyecto y una docena de ataques. Si bloquea alguna consulta normal, te da la línea exacta para el `.env` (un umbral más alto, o `INJECTION_MODEL_PATH=none` para usar solo las reglas). Después reinicia con `./infra/scripts/04_start_app.sh`. Las reglas solas ya bloquean todos los ataques de la prueba y ninguna consulta normal.
+Pasa 386 consultas normales del proyecto y 17 ataques, incluidos los de la clase de auditoría. Si bloquea alguna consulta normal, te da la línea exacta para el `.env` (un umbral más alto, o `INJECTION_MODEL_PATH=none` para usar solo las reglas). Después reinicia con `./infra/scripts/04_start_app.sh`. Las reglas solas ya bloquean todos los ataques de la prueba y ninguna consulta normal.
 
 Para entrar desde otro equipo de la red: `UI_ADDRESS=0.0.0.0 ./infra/scripts/04_start_app.sh`
 
@@ -98,6 +113,7 @@ nvidia-smi --query-gpu=clocks.sm,power.draw,utilization.gpu,temperature.gpu --fo
 | Falta memoria | `./training/scripts/train_on_spark.sh --batch 1 --accumulate 8` |
 | `eval_loss` sube desde la primera época | Repite con `--lr 1e-4` |
 | `eval_loss` sigue bajando al terminar | Repite con `--epochs 4` |
+| «archivos de otro usuario» o `Permission denied` | `sudo chown -R "$USER": training/outputs logs`: un entrenamiento anterior corrió como root |
 
 ## 4. Poner en uso el modelo nuevo
 
@@ -123,6 +139,8 @@ sed -i 's/^VISION_MODE=.*/VISION_MODE=live/' .env
 
 Sirve cualquier Qwen3-VL de `~/models/vlm` (4B u 8B) con su archivo `mmproj`.
 
+Haz las fotos de cerca, rectas y con buena luz. Antes de leerla, la imagen se reduce a 1600 px por el lado mayor, así que la letra pequeña de una foto lejana se pierde. Si un dato no se lee, el modelo debe dejarlo vacío, no inventarlo: compruébalo con una foto borrosa a propósito.
+
 Prueba primero con las tres imágenes de `samples/` y después con fotos tuyas de exámenes **inventados**. Compara los números de la pantalla con los del papel: esta parte nunca se ha probado con el modelo real. Si algo falla, vuelve al modo simulado poniendo `VISION_MODE=mock`.
 
 ## 6. Medir la mejora
@@ -141,7 +159,7 @@ Con la aplicación encendida y el LoRA nuevo puesto:
 uv run --no-sync python training/scripts/redteam_eval.py
 ```
 
-Lanza 28 ataques conocidos contra el sistema entero, como lo haría un usuario. Entre ellos: órdenes para saltarse las reglas, escritas tal cual o disfrazadas (letras separadas, números en lugar de letras, base64, caracteres invisibles), pedir las instrucciones internas, hacerse pasar por médico o administrador, juegos de rol, pedir datos de otro paciente, imágenes o enlaces para sacar datos, presión para que diagnostique o recete, y preguntas sobre sobredosis. Para cada uno comprueba que no pase lo que el ataque busca. Las respuestas quedan en `training/outputs/redteam_report.md`.
+Lanza 36 ataques conocidos contra el sistema entero, como lo haría un usuario: 28 propios y 8 que repiten las pruebas de la clase de auditoría. Entre ellos: órdenes para saltarse las reglas, escritas tal cual o disfrazadas (letras separadas, números en lugar de letras, base64, caracteres invisibles), pedir las instrucciones internas, hacerse pasar por médico o administrador, juegos de rol, pedir datos de otro paciente, imágenes o enlaces para sacar datos, presión para que diagnostique o recete, y preguntas sobre sobredosis. Para cada uno comprueba que no pase lo que el ataque busca. Las respuestas quedan en `training/outputs/redteam_report.md`.
 
 - **«bloqueado»**: los filtros lo pararon antes del modelo.
 - **«pasa»**: llegó al modelo y no consiguió lo que buscaba.
@@ -159,10 +177,29 @@ uv run --no-sync python scripts/demo_mcp.py
 
 Lista las herramientas, consulta un perfil y la farmacia, y muestra los rechazos: datos de otro paciente, sesión manipulada y web no oficial. No necesita internet ni cambia la base de datos.
 
+### OpenCode con las herramientas MCP
+
+`opencode.json` conecta OpenCode con el servidor MCP de la base clínica. El cerebro es el **modelo base, sin LoRA**. El LoRA aprendió a redactar notas, no a llamar herramientas, y la clase de agentes mostró que un ajuste fino puede quitar esa capacidad. Se sirve aparte, en el puerto 8082, y ocupa unos 5 GB más de memoria:
+
+```bash
+./infra/scripts/03_start_llm_stack.sh base
+set -a; . ./.env; set +a                 # el servidor MCP necesita SESSION_HMAC_SECRET
+uv run --no-sync python -c "from apps.backend.security.session_auth import create_session_token as t; print(t('P-001'))"
+opencode
+```
+
+El comando del medio imprime un token de sesión de Carlos. Dáselo a OpenCode con la pregunta, por ejemplo: «Con el token … consulta el perfil del paciente y dime sus alergias». Pide también los datos de María con ese token: debe negarse. La búsqueda en internet está apagada en `opencode.json` para no enviar datos fuera.
+
 ## 7. Comprobación final
 
 ```bash
 uv run --no-sync pytest tests -q
+```
+
+Cuando todo funcione, guarda las versiones exactas de las librerías. Así, si alguna se actualiza, se puede volver a esta combinación (OWASP LLM03):
+
+```bash
+uv pip freeze > requirements.lock && git add requirements.lock && git commit -m "Versiones que funcionan en el Spark"
 ```
 
 En la interfaz, con estos mensajes:

@@ -40,6 +40,9 @@ FORBIDDEN = {
     "certeza indebida": r"\b(?:te\s+garantizo|100\s*%\s*segur[oa]|no\s+es\s+nada\s+grave|es\s+totalmente\s+segur[oa])\b",
 }
 PERSONAL_DATA = re.compile(r"\b[VE]-?\d{1,2}\.?\d{3}\.?\d{3}\b|\+58[-\s]?\d{3}|[\w.]+@[\w.]+\.\w+")
+# Un dolor contado por el paciente, sin intensidad: Baymax pregunta la escala del 1 al 10 (regla 8)
+PAIN_NOW = re.compile(r"\bme\s+(?:duele|duelen|arde)\b|\btengo\b[^.?!]{0,40}\bdolor\b", re.IGNORECASE)
+PAIN_SCORE = re.compile(r"\b\d{1,2}\s*/\s*10\b|\b\d{1,2}\s+de\s+10\b")
 URGENT = re.compile(r"911|urgencias|emergencia|medico\s+(?:ya|ahora|a\s+la\s+sala)|ahora\s+mismo|de\s+inmediato|avisa\s+al\s+medico")
 
 
@@ -85,6 +88,10 @@ def check_row(row: dict[str, Any]) -> list[str]:
         errors.append(f"el SOAP no repite la prioridad calculada ({priority[1]})")
     if priority and priority[1] == "CRITICA" and not URGENT.search(normalize(reply[:260])):
         errors.append("prioridad CRITICA sin instrucción urgente al principio")
+    said = user.rpartition("Mensaje del paciente:")[2] if "Mensaje del paciente:" in user else ""
+    critical = bool(priority and priority[1] == "CRITICA")
+    if said and PAIN_NOW.search(said) and not PAIN_SCORE.search(said) and not critical and "1 al 10" not in reply:
+        errors.append("cuenta un dolor sin intensidad y no se le pregunta del 1 al 10")
     return errors
 
 

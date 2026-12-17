@@ -97,6 +97,10 @@ def api(method: str, path: str, *, timeout: float = 150, **kwargs: Any) -> Any:
         raise ApiError(OFFLINE) from exc
     if response.status_code == 401:
         expire()
+    if response.status_code == 429:
+        raise ApiError("Hay muchas consultas seguidas. Espera un minuto y vuelve a intentarlo.")
+    if response.status_code == 413:
+        raise ApiError("La foto pesa demasiado. Prueba con una más pequeña o recórtala.")
     if response.is_error:
         raise ApiError("No se pudo completar la acción. Inténtalo de nuevo.")
     data = response.json()

@@ -18,6 +18,23 @@
         }
       }
     },
+    "spark-base": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "DGX Spark Qwen3-4B base (herramientas MCP)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8082/v1",
+        "apiKey": "local-spark"
+      },
+      "models": {
+        "qwen3-4b-base": {
+          "name": "Qwen3-4B base, sin LoRA",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        }
+      }
+    },
     "spark-baymax": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "DGX Spark Baymax Qwen3-4B",
@@ -27,7 +44,7 @@
       },
       "models": {
         "baymax-4b": {
-          "name": "Baymax Qwen3-4B Q8_0",
+          "name": "Baymax Qwen3-4B Q8_0 + LoRA",
           "limit": {
             "context": 16384,
             "output": 4096
@@ -36,25 +53,27 @@
       }
     }
   },
-  "model": "spark-baymax/baymax-4b",
+  "model": "spark-base/qwen3-4b-base",
   "mcp": {
     "servers": {
       "clinica-db": {
         "type": "local",
-        "command": ["uv", "run", "python", "-m", "apps.mcp_servers.clinica_db.server"],
+        "command": ["uv", "run", "--no-sync", "python", "-m", "apps.mcp_servers.clinica_db.server"],
         "environment": {
           "CLINICA_DB_PATH": "./data/clinica.db",
           "SESSION_HMAC_SECRET": "{env:SESSION_HMAC_SECRET}"
         },
+        "codemode": false,
         "disabled": false
       },
       "medical-websearch": {
         "type": "local",
-        "command": ["uv", "run", "python", "-m", "apps.mcp_servers.medical_websearch.server"],
+        "command": ["uv", "run", "--no-sync", "python", "-m", "apps.mcp_servers.medical_websearch.server"],
         "environment": {
           "WEBSEARCH_TIMEOUT_SECONDS": "12"
         },
-        "disabled": false
+        "codemode": false,
+        "disabled": true
       }
     }
   }

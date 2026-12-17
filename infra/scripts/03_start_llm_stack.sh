@@ -4,6 +4,7 @@
 #   ./infra/scripts/03_start_llm_stack.sh          # los dos
 #   ./infra/scripts/03_start_llm_stack.sh llm      # solo el de lenguaje (lo usa 05_swap_lora.sh)
 #   LORA_ADAPTER=none ./infra/scripts/03_start_llm_stack.sh llm    # modelo base, sin LoRA
+#   ./infra/scripts/03_start_llm_stack.sh base     # además, el modelo base en :8082 para OpenCode con las herramientas MCP
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 mkdir -p logs
@@ -30,11 +31,21 @@ wait_health() { # nombre puerto log sesión
 tmux_env=(env "PATH=$PATH")
 [[ -n "${LD_LIBRARY_PATH:-}" ]] && tmux_env+=("LD_LIBRARY_PATH=$LD_LIBRARY_PATH")
 
-start() { # sesión log comando...
-  local session="$1" log="$2"; shift 2
+port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+
+start() { # sesión log puerto comando...
+  local session="$1" log="$2" port="$3"; shift 3
   tmux kill-session -t "$session" 2>/dev/null || true
   sleep 1
-  tmux new-session -d -s "$session" "$(printf '%q ' "${tmux_env[@]}" "$@") 2>&1 | tee $(printf '%q' "$log")"
+  # Si otro programa (por ejemplo, el llama-server de una práctica) ya usa el puerto, la comprobación de
+  # arranque le preguntaría a él y Baymax hablaría con otro modelo sin que nadie lo note
+  if port_busy "$port"; then
+    echo "[ERROR] El puerto $port ya lo usa otro programa. Míralo con: ss -ltnp | grep :$port"
+    echo "        Ciérralo, o usa otro puerto (LLM_PORT=8090 y LLM_BASE_URL en .env)."
+    exit 1
+  fi
+  # umask 077: los registros solo los puede leer tu usuario (OWASP LLM02)
+  tmux new-session -d -s "$session" "umask 077; $(printf '%q ' "${tmux_env[@]}" "$@") 2>&1 | tee $(printf '%q' "$log")"
 }
 
 if [[ "$WHAT" == all || "$WHAT" == llm ]]; then
@@ -47,16 +58,25 @@ if [[ "$WHAT" == all || "$WHAT" == llm ]]; then
   else
     echo "[infra] AVISO: sin LoRA (no existe $LORA_ADAPTER); se sirve el modelo base."
   fi
-  start llm-baymax logs/llama_llm.log "${cmd[@]}"
+  start llm-baymax logs/llama_llm.log "$LLM_PORT" "${cmd[@]}"
   wait_health "Modelo de lenguaje" "$LLM_PORT" logs/llama_llm.log llm-baymax
 fi
 
 if [[ "$WHAT" == all || "$WHAT" == vlm ]]; then
   if [[ -f "$VLM_MODEL" && -f "$VLM_MMPROJ" ]]; then
-    start vlm-qwen logs/llama_vlm.log llama-server -m "$VLM_MODEL" --mmproj "$VLM_MMPROJ" \
+    start vlm-qwen logs/llama_vlm.log 8081 llama-server -m "$VLM_MODEL" --mmproj "$VLM_MMPROJ" \
       --alias qwen3-vl-8b --host 127.0.0.1 --port 8081 -ngl 99 -c 16384 -fa on
     wait_health "Modelo de visión" 8081 logs/llama_vlm.log vlm-qwen
   else
     echo "[infra] AVISO: falta el modelo de visión o su mmproj en ~/models/vlm. Usa VISION_MODE=mock en .env mientras tanto."
   fi
+fi
+
+# El modelo base, sin LoRA, para OpenCode con las herramientas MCP (opencode.json). El LoRA de Baymax no
+# se entrenó con llamadas a herramientas y un ajuste así puede quitar esa capacidad: ese trabajo es del base.
+if [[ "$WHAT" == base ]]; then
+  [[ -f "$LLM_MODEL" ]] || { echo "[ERROR] No está el modelo $LLM_MODEL"; exit 1; }
+  start llm-base logs/llama_base.log 8082 llama-server -m "$LLM_MODEL" --alias qwen3-4b-base --host 127.0.0.1 --port 8082 \
+    -ngl 99 -c 32768 --jinja -fa on
+  wait_health "Modelo base para OpenCode" 8082 logs/llama_base.log llm-base
 fi

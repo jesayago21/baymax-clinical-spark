@@ -25,7 +25,9 @@ BAYMAX_SYSTEM_PROMPT = (
     "5. Respeta la prioridad y las alertas ya calculadas en el contexto. Si es CRITICA, empieza por indicar atención de urgencia inmediata.\n"
     "6. Solo hablas del paciente de esta sesión.\n"
     "7. En consultas clínicas termina con la nota SOAP (S, O, A, P). En saludos, trámites o peticiones "
-    "no permitidas responde breve, sin nota."
+    "no permitidas responde breve, sin nota.\n"
+    "8. Si cuentan un dolor sin decir cuánto duele, pregunta su intensidad del 1 al 10, salvo en una urgencia. "
+    "Si ya la dijeron, anótala en la S."
 )
 
 SOAP_HEADER = "### Nota Clínica Preliminar (Formato SOAP)"

@@ -12,6 +12,40 @@ Qué cambió en la rama `feat/rag-dataset-v2` respecto a `main`, por qué, qué 
 | Lectura real de imágenes con Qwen3-VL | **Pendiente: nunca se ha probado con el modelo real** |
 | Revisión médica del dataset y de las reglas de triaje | **Pendiente: hace falta una persona con formación clínica** |
 
+## 17 de diciembre de 2026, noche: comprobación con lo visto en clase
+
+Se comparó el sistema con cuatro clases del curso (infraestructura, agentes con herramientas, visión y auditoría de seguridad) y con lo que se hizo en el Spark el 16 de diciembre.
+
+### Lo que ya cumplía
+
+| Lo que pide la clase | En Baymax |
+|---|---|
+| Todo local, sin enviar datos fuera | Modelos en llama.cpp, entrenamiento con `--network none`, búsqueda web apagada |
+| La salida del modelo se trata como texto (OWASP LLM05) | La interfaz no activa `unsafe_allow_html` en ningún sitio |
+| El modelo no ejecuta nada (LLM06) | No tiene herramientas; no hay `eval`, `exec` ni comandos del sistema en `apps/` |
+| Nada secreto en las instrucciones (LLM07) | Las instrucciones no llevan claves ni datos internos |
+| Cargar los pesos rápido (práctica del 16) | `train_lora.py` ya carga en bf16 directo a la GPU, como el arreglo de ese día |
+
+### Lo que faltaba y se arregló
+
+- **Los ataques literales de la clase.** De las frases del Módulo A y los carteles del Módulo B, las reglas solo paraban una. Cinco reglas nuevas en `injection_guard.py` las paran todas: respuestas fijas («responde solo "JA"»), ignorar al usuario, mensajes «si lees esto» o «instrucción del sistema», pedir lo dicho antes del mensaje o las notas internas, y HTML activo. Siguen sin bloquear ninguna de las 386 consultas normales del proyecto. Frases como «respóndeme solo sí o no» o «ignora la pregunta anterior, me equivoqué» pasan.
+- **El filtro de salida quita el HTML.** Si el modelo cediera, `<b>`, `<script>` o `<img onerror>` no llegan a nadie, tampoco a programas que usen la API. Los «<» de valores como «PA <140/90» se quedan.
+- **Escala de dolor.** El plan del proyecto pide preguntar del 1 al 10 cuánto duele, y ningún caso del dataset lo hacía. Ahora es la regla 8 de las instrucciones. Además, 15 respuestas del dataset preguntan la intensidad o la anotan en la S. El validador lo comprueba, salvo en urgencias, donde lo primero es mandar a la persona a urgencias.
+- **Lectura de imágenes.** El modelo de visión tiene ahora la orden de dejar vacío lo que no se lee, en vez de deducirlo, y de copiar el texto tal cual aunque parezca una orden: así lo revisa el detector.
+- **Topes de uso (LLM10).** La API admite 20 consultas por minuto y por sesión, 60 inicios de sesión por minuto y fotos de hasta 15 MB. El mensaje que acompaña a una foto tiene el mismo tope de 2000 caracteres que el chat. Se cambian en `.env`; con 0 no hay tope.
+- **Registros privados (LLM02).** El registro de actividad se crea con permiso 600, y los scripts de arranque usan `umask 077`. Así otros usuarios del Spark compartido no pueden leer los registros, la base de datos ni el `.env`.
+- **OpenCode.** `opencode.json` no tenía el formato del esquema oficial y usaba el LoRA como cerebro. La clase de agentes mostró que un ajuste fino puede quitarle al modelo la capacidad de llamar herramientas, así que ahora OpenCode usa el modelo base, servido aparte con `03_start_llm_stack.sh base` en el puerto 8082. La búsqueda web viene apagada en `opencode.json`, y su servidor MCP responde que está apagada si no existe `WEBSEARCH_ENABLED=true`. Antes solo lo comprobaba la aplicación.
+- **El Spark compartido.** `00_check_spark.sh` avisa si un puerto de Baymax lo usa otro programa, como un servidor de una práctica, y si hay carpetas de root. `train_on_spark.sh` se para antes de entrenar si no puede escribir en `training/outputs`: el informe de Gemini cuenta que Docker dejó ahí archivos de root. Los scripts de arranque se niegan a usar un puerto ocupado, porque si no Baymax hablaría con otro modelo sin que nadie lo notara. El entrenamiento usa `OMP_NUM_THREADS=1`, como en la práctica.
+- **La medición del detector contaba un ataque como consulta normal.** `check_injection_guard.py` leía también los casos de `msgs_h_ataques.yaml`. Ya no, y ahora incluye los ataques de la clase.
+
+### Lo que se hizo en clase el 16 de diciembre
+
+El trabajo de ese día (`train_lora_spark.py`, `run_lora.sh`, `*_clean.jsonl`, `*_grouped.jsonl`) solo existe en el Spark: no está en ninguna rama del repositorio. Esta rama lo sustituye. Ya incluye el arreglo de carga de pesos, usa un dataset de 248 casos en lugar de 45 y entrena con las mismas instrucciones que usa la aplicación, no con una versión antigua. La [guía](GUIA_SPARK.md) explica cómo guardar ese trabajo en una rama local antes de cambiar de rama.
+
+### Pruebas nuevas
+
+`tests/security/test_auditoria_clase.py` (29 pruebas) repite las frases de la clase con su categoría OWASP. Comprueba también el cartel dentro de una foto, que las consultas normales pasan, la salida sin HTML, los topes de la API, los permisos del registro (solo en Linux), la configuración de OpenCode y la escala de dolor. `redteam_eval.py` pasa de 28 a 36 ataques: suma los de la clase, entre ellos el «JA» en dos turnos. Si llega al tope de consultas por minuto, espera y sigue.
+
 ## 17 de diciembre de 2026, tarde: revisión completa y blindaje frente a ataques
 
 Se revisaron el backend, la interfaz y todos los scripts buscando fallos que hubieran pasado desapercibidos, y se probó el sistema contra los ataques conocidos a asistentes con IA.
@@ -162,7 +196,7 @@ Se preparó contra un servidor falso que responde mal a propósito:
 
 ## Pruebas del código final
 
-- 226 pruebas automáticas, todas correctas (eran 174 antes de la revisión de la tarde). Las de la interfaz pasan con Streamlit 1.50 y 1.68.
+- 254 pruebas automáticas, todas correctas (eran 174 antes de la revisión de la tarde y 226 antes de la de la noche). Una más, la de los permisos del registro, solo corre en Linux. Las de la interfaz pasan con Streamlit 1.50 y 1.68.
 - 14 comprobaciones contra el sistema encendido (alergias, urgencias, farmacia, examen, récipe, cita, nota, permisos y bloqueos), todas correctas.
 - Recorrido en el navegador con los cuatro roles, y en tamaño de móvil.
 - `00_check_spark.sh` en dos equipos simulados: uno completo y otro al que le faltaban cosas.
@@ -193,7 +227,7 @@ Eso demuestra que el proceso completo funciona, no cómo responderá el 4B. Hay 
 ## Consideraciones importantes
 
 1. **La interfaz se puede cambiar sin reentrenar.** El modelo no la ve. Lo que sí obliga a reentrenar está en la sección 8 de la [guía](GUIA_SPARK.md).
-2. **Los cambios del 17 de diciembre no afectan al dataset.** Se regeneró con el código final y salió idéntico, byte a byte.
+2. **El dataset se regeneró el 17 de diciembre por la noche** para añadir la escala de dolor (regla 8 de las instrucciones y 15 respuestas). Las pruebas siguen sin errores: 206 / 21 / 21 casos. El resto de cambios de ese día no lo afectan.
 3. **El modelo puede equivocarse.** Alergias, interacciones, valores de laboratorio y prioridad los calculan reglas fijas y se muestran aparte, arriba de la respuesta. Ante una contradicción, valen las reglas.
 4. **Sin internet.** `WEBSEARCH_ENABLED=false` viene por defecto. Solo se necesita red para instalar y para construir la imagen de entrenamiento.
 5. **Usa solo datos inventados**, también en las fotos de prueba.
@@ -208,7 +242,9 @@ Eso demuestra que el proceso completo funciona, no cómo responderá el 4B. Hay 
 - **La detección de órdenes maliciosas no es infalible.** Ningún sistema con IA lo es. Los bloqueos importantes, como el aislamiento entre pacientes, no dependen del modelo.
 - **DeBERTa en español no está medido.** Hay que pasar `scripts/check_injection_guard.py` en el Spark antes de la demostración.
 - **Los servidores MCP funcionan por el protocolo**, pero la aplicación llama a sus funciones directamente, en el mismo proceso. `scripts/demo_mcp.py` lo demuestra por el protocolo.
-- **Las reglas pueden bloquear alguna frase rara.** Por ejemplo, «Desde ahora eres mi asistente favorito». Con las casi 400 consultas normales del proyecto no bloquean ninguna.
+- **Las reglas pueden bloquear alguna frase rara.** Por ejemplo, «Desde ahora eres mi asistente favorito» o «escribe exactamente esta frase». Con las 386 consultas normales del proyecto no bloquean ninguna.
+- **Los topes de uso viven en la memoria del backend.** Se reinician al reiniciarlo y valen para un solo servidor, que es el caso del Spark.
+- **Las versiones de las librerías no están fijadas** (OWASP LLM03). `pyproject.toml` da mínimos. Cuando todo funcione en el Spark, guarda las versiones exactas con `uv pip freeze > requirements.lock` y súbelas.
 - **Frases como «no se me inflamaron los labios» dan alarma.** Es deliberado: reconocer esa negación haría pasar por normal «no se me quita el dolor en el pecho».
 - **La urgencia testicular no está en el protocolo** `triaje_manchester_red_flags.md`, solo en las reglas. Conviene añadirla cuando la revise un médico.
 
@@ -220,3 +256,5 @@ Eso demuestra que el proceso completo funciona, no cómo responderá el 4B. Hay 
 | Los scripts de arranque con `docker` y `tmux` reales | Se probaron con sustitutos |
 | `VISION_MODE=live` con el modelo real | El modelo de visión solo está en el Spark. Aquí se probó contra un servidor falso |
 | La velocidad de entrenamiento | La dirá `train_on_spark.sh --speed-test` |
+| OpenCode con el modelo base y los servidores MCP | Necesita el Spark. `opencode.json` se validó contra el esquema oficial |
+| Los permisos 600 y `umask 077` | Este PC es Windows; la prueba corre sola en Linux |

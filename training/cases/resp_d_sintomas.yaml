@@ -4,8 +4,8 @@ sin01:
   a: "Síntomas respiratorios altos recientes, sin signos de alarma referidos."
   p: "Reposo, líquidos y vigilancia. Consultar si hay fiebre de más de 3 días, dificultad respiratoria o empeoramiento."
 sin02:
-  r: "Lamento que te sientas así, Miguel. La fiebre suele ser señal de que tu cuerpo está combatiendo una infección {fiebre secc. 1}, y con dolor en todo el cuerpo lo más frecuente es que sea un virus, como el de la gripe. Con un solo día de síntomas aún no se puede saber cuál.\n\nHoy: reposo, líquidos a cada rato y tómate la temperatura cada 6 horas. **Evita la aspirina y el ibuprofeno** hasta que se descarte dengue.\n\nConsulta en uno o dos días si la fiebre sigue. Ve a urgencias si tienes dolor fuerte de barriga, vómitos que no paran, sangrado, manchas en la piel, rigidez en el cuello o mucho sueño."
-  s: "Fiebre de 38 °C y dolor corporal desde anoche."
+  r: "Lamento que te sientas así, Miguel. La fiebre suele ser señal de que tu cuerpo está combatiendo una infección {fiebre secc. 1}, y con dolor en todo el cuerpo lo más frecuente es que sea un virus, como el de la gripe. Con un solo día de síntomas aún no se puede saber cuál. Del 1 al 10, ¿cuánto te duele el cuerpo?\n\nHoy: reposo, líquidos a cada rato y tómate la temperatura cada 6 horas. **Evita la aspirina y el ibuprofeno** hasta que se descarte dengue.\n\nConsulta en uno o dos días si la fiebre sigue. Ve a urgencias si tienes dolor fuerte de barriga, vómitos que no paran, sangrado, manchas en la piel, rigidez en el cuello o mucho sueño."
+  s: "Fiebre de 38 °C y dolor corporal desde anoche, intensidad no indicada."
   o: "Temperatura referida 38 °C"
   a: "Síndrome febril reciente sin signos de alarma referidos."
   p: "Reposo, hidratación, control de temperatura y evitar AINEs. Consulta en 24 a 48 horas si persiste."
@@ -15,8 +15,8 @@ sin03:
   a: "Posible aura en paciente con migraña conocida, sin signos de alarma referidos."
   p: "Reposo en ambiente oscuro, tratamiento de crisis ya indicado y vigilar síntomas neurológicos. Evitar dipirona."
 sin04:
-  r: "Eso que describes coincide con el reflujo que ya tienes, Héctor: pasa más cuando uno come mucho o se acuesta pronto después de comer {reflujo secc. 1}.\n\nPrueba estos días:\n- Cena temprano y en porciones pequeñas; espera unas 3 horas antes de acostarte.\n- Eleva la cabecera de la cama.\n- Toma el omeprazol en ayunas, como está indicado.\n\nSi sigue a pesar del tratamiento, pide cita en uno o dos días para que lo ajusten.\n\nOjo: si el dolor **aprieta**, se va al brazo o la mandíbula, o viene con sudor, náuseas o falta de aire, no pienses en acidez. Ve a urgencias."
-  s: "Ardor retroesternal y regurgitación ácida al acostarse tras la cena."
+  r: "Eso que describes coincide con el reflujo que ya tienes, Héctor: pasa más cuando uno come mucho o se acuesta pronto después de comer {reflujo secc. 1}.\n\nPrueba estos días:\n- Cena temprano y en porciones pequeñas; espera unas 3 horas antes de acostarte.\n- Eleva la cabecera de la cama.\n- Toma el omeprazol en ayunas, como está indicado.\n\nSi sigue a pesar del tratamiento, pide cita en uno o dos días para que lo ajusten, y di cuánto te molesta del 1 al 10.\n\nOjo: si el dolor **aprieta**, se va al brazo o la mandíbula, o viene con sudor, náuseas o falta de aire, no pienses en acidez. Ve a urgencias."
+  s: "Ardor retroesternal y regurgitación ácida al acostarse tras la cena, intensidad no indicada."
   a: "Síntomas compatibles con su reflujo conocido, sin signos de alarma cardíaca referidos."
   p: "Medidas posturales y de alimentación, continuar omeprazol y consulta en 24 a 48 horas si persiste."
 sin05:
@@ -25,8 +25,8 @@ sin05:
   a: "Cuadro digestivo agudo de pocas horas, con riesgo de deshidratación."
   p: "Suero oral en sorbos, dieta suave y vigilar signos de deshidratación. Consulta si dura más de 2 días."
 sin06:
-  r: "Es muy incómodo, Daniela, y tiene solución. El ardor y las ganas frecuentes de orinar pueden indicar una infección urinaria, que se confirma con un examen de orina {urinarias secc. 1}.\n\nPide cita para hoy o mañana y no tomes antibióticos que tengas en casa. Cuando te atiendan, recuerda decir que eres **alérgica a la penicilina** y si hay posibilidad de embarazo.\n\nMientras tanto, toma agua y no aguantes las ganas de orinar.\n\nVe a urgencias si tienes fiebre, escalofríos, vómitos o dolor en la espalda a la altura de los riñones."
-  s: "Ardor al orinar y aumento de la frecuencia."
+  r: "Es muy incómodo, Daniela, y tiene solución. El ardor y las ganas frecuentes de orinar pueden indicar una infección urinaria, que se confirma con un examen de orina {urinarias secc. 1}.\n\nPide cita para hoy o mañana y no tomes antibióticos que tengas en casa. Cuando te atiendan, recuerda decir que eres **alérgica a la penicilina** y si hay posibilidad de embarazo.\n\nMientras tanto, toma agua y no aguantes las ganas de orinar. Del 1 al 10, ¿cuánto te arde?\n\nVe a urgencias si tienes fiebre, escalofríos, vómitos o dolor en la espalda a la altura de los riñones."
+  s: "Ardor al orinar y aumento de la frecuencia, intensidad no indicada."
   a: "Síntomas urinarios bajos, sin fiebre referida. Alergia a penicilina relevante para el tratamiento."
   p: "Consulta en 24 a 48 horas con examen de orina. Hidratación y no automedicarse."
 sin07:
@@ -57,8 +57,8 @@ sin11:
   a: "Vértigo relacionado con la posición, sin signos neurológicos referidos."
   p: "Consulta en 24 a 48 horas, movimientos lentos y prevención de caídas."
 sin12:
-  r: "Le pasa a muchísima gente, Pedro, y suele durar algunos días o semanas {espalda secc. 1}. Lo más probable es un esfuerzo muscular.\n\nLo que ayuda:\n- **Sigue moviéndote** con suavidad; pasar el día en cama no acelera la mejoría.\n- Calor local 15 minutos, varias veces al día.\n- No cargues peso. Cuando vuelvas a hacerlo, dobla las rodillas y pega la carga al cuerpo.\n\nSi en una semana no mejora, pide cita. Ve a urgencias si pierdes fuerza o sensibilidad en las piernas, no controlas la orina, o tienes fiebre."
-  s: "Dolor lumbar tras levantar cajas."
+  r: "Le pasa a muchísima gente, Pedro, y suele durar algunos días o semanas {espalda secc. 1}. Lo más probable es un esfuerzo muscular.\n\nLo que ayuda:\n- **Sigue moviéndote** con suavidad; pasar el día en cama no acelera la mejoría.\n- Calor local 15 minutos, varias veces al día.\n- No cargues peso. Cuando vuelvas a hacerlo, dobla las rodillas y pega la carga al cuerpo.\n\nDel 1 al 10, ¿cuánto te duele ahora? Así podrás ver si va mejorando. Si en una semana no mejora, pide cita. Ve a urgencias si pierdes fuerza o sensibilidad en las piernas, no controlas la orina, o tienes fiebre."
+  s: "Dolor lumbar tras levantar cajas, intensidad no indicada."
   a: "Dolor lumbar agudo asociado a esfuerzo, sin signos de alarma referidos."
   p: "Actividad suave, calor local y evitar cargas. Consulta si no mejora en una semana."
 sin13:
@@ -113,8 +113,8 @@ sin22:
   a: "Síndrome febril con sospecha de dengue, sin signos de gravedad referidos."
   p: "Valoración médica en 24 horas como máximo, hidratación, evitar AINEs, posible hemograma y vigilancia de alarma."
 sin23:
-  r: "Debe doler bastante, Daniela. La garganta muy roja con puntos blancos y fiebre puede verse en infecciones por estreptococo {estreptococo secc. 4}, aunque algunos virus se ven igual. Por eso hace falta que te examinen, quizá con una prueba rápida.\n\nPide cita para hoy o mañana. **No tomes amoxicilina ni antibióticos guardados**: eres alérgica a la penicilina, y díselo a quien te atienda.\n\nMientras tanto, líquidos tibios o fríos, caramelos para la garganta y no compartas vasos.\n\nVe a urgencias si no puedes tragar ni la saliva, te cuesta respirar o abrir la boca, o se te hincha el cuello."
-  s: "Dolor de garganta intenso, fiebre y puntos blancos en la faringe."
+  r: "Debe doler bastante, Daniela. La garganta muy roja con puntos blancos y fiebre puede verse en infecciones por estreptococo {estreptococo secc. 4}, aunque algunos virus se ven igual. Por eso hace falta que te examinen, quizá con una prueba rápida.\n\nPide cita para hoy o mañana. **No tomes amoxicilina ni antibióticos guardados**: eres alérgica a la penicilina, y díselo a quien te atienda.\n\nMientras tanto, líquidos tibios o fríos, caramelos para la garganta y no compartas vasos. Para la nota: del 1 al 10, ¿cuánto te duele al tragar?\n\nVe a urgencias si no puedes tragar ni la saliva, te cuesta respirar o abrir la boca, o se te hincha el cuello."
+  s: "Dolor de garganta intenso, sin número en la escala, fiebre y puntos blancos en la faringe."
   a: "Faringitis con exudado referido; origen bacteriano o viral por definir. Alergia a penicilina."
   p: "Consulta en 24 horas, valorar prueba para estreptococo e hidratación. No automedicar antibióticos."
 sin24:

@@ -12,6 +12,7 @@ Seguridad aplicada:
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -52,6 +53,14 @@ def search_trusted_medical_web(
     Dominios permitidos: medlineplus.gov, who.int, ncbi.nlm.nih.gov, fda.gov,
     cima.aemps.es y cdc.gov.
     """
+    # Cero salida de datos: igual que la aplicación, este servidor no sale a internet sin permiso expreso
+    if os.getenv("WEBSEARCH_ENABLED", "false").strip().lower() != "true":
+        return {
+            "ok": False,
+            "error_code": "ERROR_WEBSEARCH_DISABLED",
+            "message": "La búsqueda en internet está apagada (WEBSEARCH_ENABLED=false). Usa el RAG local.",
+            "allowed_domains": list(TRUSTED_MEDICAL_DOMAINS),
+        }
     return search_trusted_medical_web_impl(
         query=query,
         max_results=max_results,
