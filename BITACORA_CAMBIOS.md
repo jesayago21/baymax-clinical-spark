@@ -46,6 +46,8 @@ El trabajo de ese día (`train_lora_spark.py`, `run_lora.sh`, `*_clean.jsonl`, `
 
 `tests/security/test_auditoria_clase.py` (29 pruebas) repite las frases de la clase con su categoría OWASP. Comprueba también el cartel dentro de una foto, que las consultas normales pasan, la salida sin HTML, los topes de la API, los permisos del registro (solo en Linux), la configuración de OpenCode y la escala de dolor. `redteam_eval.py` pasa de 28 a 36 ataques: suma los de la clase, entre ellos el «JA» en dos turnos. Si llega al tope de consultas por minuto, espera y sigue.
 
+Ensayo de entrenamiento con el dataset nuevo y el mismo `train_lora.py` del Spark: 4 pasos con Qwen3-0.6B en este PC, sin errores (`eval_loss` 2,65 → 2,30). Con el tokenizador del Qwen3-4B, el ejemplo más largo tiene 2248 tokens y el límite es 3072, así que no se corta ninguna respuesta. También se simuló un reinicio: si el servidor anterior tarda en soltar el puerto, los scripts esperan hasta 30 s en vez de dar el modelo nuevo por fallido.
+
 ## 17 de diciembre de 2026, tarde: revisión completa y blindaje frente a ataques
 
 Se revisaron el backend, la interfaz y todos los scripts buscando fallos que hubieran pasado desapercibidos, y se probó el sistema contra los ataques conocidos a asistentes con IA.

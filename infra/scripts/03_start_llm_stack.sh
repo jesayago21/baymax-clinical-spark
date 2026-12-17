@@ -34,9 +34,11 @@ tmux_env=(env "PATH=$PATH")
 port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 
 start() { # sesión log puerto comando...
-  local session="$1" log="$2" port="$3"; shift 3
+  local session="$1" log="$2" port="$3" wait_s=1; shift 3
+  # Al reiniciar (por ejemplo, 05_swap_lora.sh), el servidor anterior tarda unos segundos en soltar el puerto
+  tmux has-session -t "$session" 2>/dev/null && wait_s=30
   tmux kill-session -t "$session" 2>/dev/null || true
-  sleep 1
+  for _ in $(seq 1 "$wait_s"); do sleep 1; port_busy "$port" || break; done
   # Si otro programa (por ejemplo, el llama-server de una práctica) ya usa el puerto, la comprobación de
   # arranque le preguntaría a él y Baymax hablaría con otro modelo sin que nadie lo note
   if port_busy "$port"; then

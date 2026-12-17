@@ -36,9 +36,11 @@ fi
 
 port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 start() { # sesión log puerto comando...
-  local session="$1" log="$2" port="$3"; shift 3
+  local session="$1" log="$2" port="$3" wait_s=1; shift 3
+  # Al reiniciar, el servidor anterior tarda unos segundos en soltar el puerto
+  tmux has-session -t "$session" 2>/dev/null && wait_s=30
   tmux kill-session -t "$session" 2>/dev/null || true
-  sleep 1
+  for _ in $(seq 1 "$wait_s"); do sleep 1; port_busy "$port" || break; done
   if port_busy "$port"; then
     echo "[ERROR] El puerto $port ya lo usa otro programa. Míralo con: ss -ltnp | grep :$port"
     exit 1
