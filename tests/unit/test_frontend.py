@@ -105,8 +105,9 @@ def app(monkeypatch):
 
     def request(method: str, url: str, **kwargs: Any) -> httpx.Response:
         path = url.split(":8000")[1]
-        calls.append((path, kwargs.get("json") or kwargs.get("data") or {}))
-        return httpx.Response(200, json=answers[path](kwargs.get("json") or {}), request=httpx.Request(method, url))
+        body = kwargs.get("json") or kwargs.get("data") or {}
+        calls.append((path, body))
+        return httpx.Response(200, json=answers[path](body), request=httpx.Request(method, url))
 
     monkeypatch.setattr(httpx, "request", request)
     monkeypatch.delenv("BAYMAX_API_URL", raising=False)
@@ -174,15 +175,55 @@ def _with_photo(app):
     return app.run()
 
 
-def test_foto_sin_texto_pregunta_que_muestra(app) -> None:
+def test_elegir_a_mano_que_muestra_la_foto(app) -> None:
     _with_photo(app)
     assert not app.exception
-    app.answers["/vision/analyze"] = lambda _b: RESULT
+    app.answers["/vision/analyze"] = lambda _b: {**RESULT, "question": "¿Está todo bien con este récipe?"}
     _button(app, "Récipe médico").click().run()
     assert not app.exception
     sent = app.calls[-1]
-    assert sent == ("/vision/analyze", {"study_type": "recipe_ocr", "message": "¿Está todo bien con este récipe?"})
+    assert sent == ("/vision/analyze", {"study_type": "recipe_ocr", "message": ""})  # La pregunta habitual la pone el backend
     assert app.session_state["photo"] is None
+    assert any("¿Está todo bien con este récipe?" in m.value for m in app.markdown)
+
+
+def _send_photo(app, answer: Any):
+    """La persona adjunta una foto sin escribir nada: se envía en «auto»."""
+    _as(app, "patient")
+    app.answers["/vision/analyze"] = answer
+    image = (ROOT / "samples" / "recipe.png").read_bytes()
+    app.session_state["pending"] = {"text": "", "photo": ("foto.png", image, "image/png"), "study": "auto"}
+    return app.run()
+
+
+def test_la_foto_se_envia_sin_preguntar_que_es(app) -> None:
+    detected = {
+        **RESULT, "study_detected": True, "question": "¿Está todo bien con este récipe?",
+        "vision": {"study_type": "recipe_ocr", "vision_mode": "live", "structured_data": {"medications": [{"name": "Amoxicilina"}]}},
+    }
+    _send_photo(app, lambda b: detected if b["study_type"] == "auto" else RESULT)
+    assert not app.exception
+    assert app.calls[-1] == ("/vision/analyze", {"study_type": "auto", "message": ""})
+    assert any("Leí la foto como un récipe médico" in c.value for c in app.caption)
+    # Si se equivocó, se elige otro tipo con la misma foto
+    _button(app, "¿No es un récipe médico?").click().run()
+    assert not app.exception
+    labels = [b.label for b in app.button]
+    assert "Récipe médico" not in labels and "Examen de laboratorio" in labels and "Cancelar" in labels
+    _button(app, "Examen de laboratorio").click().run()
+    assert not app.exception
+    assert app.calls[-1] == ("/vision/analyze", {"study_type": "lab_sheet", "message": ""})
+    assert len(app.session_state["chat"]) == 2
+
+
+def test_si_no_reconoce_la_foto_pide_elegir(app) -> None:
+    unknown = {"ok": True, "blocked": False, "needs_study_type": True, "reply": "No reconocí qué muestra la foto. ¿Qué es? Así la leo bien."}
+    _send_photo(app, lambda _b: unknown)
+    assert not app.exception
+    assert not app.session_state["chat"]
+    assert any("No reconocí" in m.value for m in app.markdown)
+    labels = [b.label for b in app.button]
+    assert all(label in labels for label in ui.STUDIES.values()) and "Quitar esta foto" in labels
 
 
 def test_quitar_la_foto_no_envia_nada(app) -> None:
@@ -193,3 +234,11 @@ def test_quitar_la_foto_no_envia_nada(app) -> None:
     assert len(app.calls) == before
     assert app.session_state["photo"] is None
     assert _button(app, "Preguntar por un medicamento")
+
+
+def test_tipo_de_foto_reconocido() -> None:
+    result = {"study_detected": True, "vision": {"study_type": "xray_scan"}}
+    assert ui.detected_study_line(result) == "Leí la foto como una radiografía."
+    assert ui.wrong_study_label(result) == "¿No es una radiografía? Elige qué es"
+    assert ui.detected_study_line({**result, "study_detected": False}) == ""  # La eligió la persona
+    assert ui.wrong_study_label({"study_detected": True, "vision": None}) == ""

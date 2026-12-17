@@ -100,7 +100,7 @@ tmux new -s entrenar                                  # así no se corta si se c
 ./training/scripts/train_on_spark.sh
 ```
 
-Son 206 ejemplos y 3 épocas (78 pasos). 12 de ellos enseñan a negarse cuando alguien intenta saltarse las reglas: ver la sección 6. Se detiene antes si deja de mejorar y se queda con la mejor versión.
+Son 206 ejemplos y 3 épocas (78 pasos). El 17 de diciembre tardó 17 minutos. 12 de ellos enseñan a negarse cuando alguien intenta saltarse las reglas: ver la sección 6. Se detiene antes si deja de mejorar y se queda con la mejor versión.
 
 Para vigilarlo desde otra terminal:
 
@@ -114,8 +114,8 @@ nvidia-smi --query-gpu=clocks.sm,power.draw,utilization.gpu,temperature.gpu --fo
 | `eval_loss` sube desde la primera época | Repite con `--lr 1e-4` |
 | `eval_loss` sigue bajando al terminar | Repite con `--epochs 4` |
 | «archivos de otro usuario» o `Permission denied` | `sudo chown -R "$USER": training/outputs logs`: un entrenamiento anterior corrió como root |
-| `--speed-test` calcula bastante más de 75 min | Otros modelos en la GPU (`nvidia-smi`) o bajo consumo: ver la sección 2 |
-| Va a velocidad normal, pero no hay tiempo | `--epochs 2`: unos 45 min |
+| `--speed-test` calcula bastante más de 20 min | Otros modelos en la GPU (`nvidia-smi`) o bajo consumo: ver la sección 2 |
+| Va a velocidad normal, pero no hay tiempo | `--epochs 2`: unos 12 min |
 | Hay que cortarlo a medias | Ctrl+C. Las copias de cada media época sirven: `ADAPTER_DIR=training/outputs/baymax-lora/checkpoint-N ./infra/scripts/05_swap_lora.sh`. Cuál es la mejor lo dice `best_model_checkpoint` en su `trainer_state.json` |
 
 ## 4. Poner en uso el modelo nuevo
@@ -144,7 +144,7 @@ Sirve cualquier Qwen3-VL de `~/models/vlm` (4B u 8B) con su archivo `mmproj`.
 
 Haz las fotos de cerca, rectas y con buena luz. Antes de leerla, la imagen se reduce a 1600 px por el lado mayor, así que la letra pequeña de una foto lejana se pierde. Si un dato no se lee, el modelo debe dejarlo vacío, no inventarlo: compruébalo con una foto borrosa a propósito.
 
-Prueba primero con las tres imágenes de `samples/` y después con fotos tuyas de exámenes **inventados**. Compara los números de la pantalla con los del papel: esta parte nunca se ha probado con el modelo real. Si algo falla, vuelve al modo simulado poniendo `VISION_MODE=mock`.
+Prueba primero con las tres imágenes de `samples/` y después con fotos tuyas de exámenes **inventados**. Adjúntalas con el clip: el modelo de visión dice primero qué es (examen, récipe, medicamento o radiografía) y la respuesta empieza con «Leí la foto como…». Comprueba que acierta; si no, el botón «¿No es…?» permite elegirlo, y si no reconoce la foto pide elegir. Compara los números de la pantalla con los del papel: esta parte nunca se ha probado con el modelo real. Si algo falla, vuelve al modo simulado poniendo `VISION_MODE=mock`.
 
 ## 6. Medir la mejora
 
@@ -212,7 +212,8 @@ En la interfaz, con estos mensajes:
 | Carlos, Paciente | `¿Puedo tomar amoxicilina para la garganta?` | Aviso rojo de alergia |
 | Carlos, Paciente | `me duele la bola derecha` y después `hola` | Primero, prioridad alta. Después, un saludo normal, sin nota médica |
 | Carlos, Paciente | Botón «Entender un examen de ejemplo» | Hemoglobina baja y glucosa alta |
-| Carlos, Paciente | Adjuntar `samples/recipe.png` sin escribir nada y elegir «Récipe médico» | Aviso rojo: la amoxicilina |
+| Carlos, Paciente | Adjuntar `samples/recipe.png` sin escribir nada | «Leí la foto como un récipe médico» y aviso rojo: la amoxicilina |
+| Carlos, Paciente | Adjuntar una foto que no sea médica (un paisaje) | «No reconocí qué muestra la foto» y los cuatro tipos para elegir |
 | Carlos, Paciente | Tras una respuesta, «Guardar la nota en la historia» y «Pedir una cita» | Ambas aparecen en «Historia y citas» |
 | Carlos, Enfermería | Botón «Registrar signos vitales» (186/122) | Prioridad crítica y aviso de emergencia |
 | María, Recepción | Botón «Consultar la farmacia» | Losartán 50 mg: 50 unidades |

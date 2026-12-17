@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
 StudyType = Literal["lab_sheet", "recipe_ocr", "pill_or_label", "xray_scan"]
+# Lo que puede pedir la interfaz: un tipo concreto o «auto», que pregunta primero al modelo de visión qué es
+StudyChoice = Literal["auto", "lab_sheet", "recipe_ocr", "pill_or_label", "xray_scan"]
 LabFlag = Literal["NORMAL", "BAJO", "ALTO", "CRITICO_BAJO", "CRITICO_ALTO", "SIN_RANGO"]
 
 

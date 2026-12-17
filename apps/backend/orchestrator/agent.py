@@ -3,7 +3,8 @@
 Flujo Zero-Trust de extremo a extremo:
   1. Verifica `session_token` HMAC -> fija `patient_id` inmutable.
   2. Escanea mensaje del usuario contra prompt injection directo.
-  3. (Si hay imagen) Ejecuta pipeline multimodal + escaneo anti-injection sobre OCR.
+  3. (Si hay imagen) Si no se dijo qué es, lo pregunta al modelo de visión; después ejecuta el
+     pipeline multimodal + escaneo anti-injection sobre OCR.
   4. Consulta perfil, alergias e historial del paciente vía `clinica_db` MCP (aislado).
   5. Recupera evidencia clínica con `ClinicalHybridRetriever` (Qdrant + BM25 + Reranker).
   6. Si `needs_web_fallback=True`, consulta `medical_websearch` MCP (solo whitelist) con
@@ -30,13 +31,16 @@ from apps.backend.security.audit_logger import AuditChainLogger
 from apps.backend.security.injection_guard import injection_engine, scan_text
 from apps.backend.security.output_guard import enforce_clinical_output_guard
 from apps.backend.security.session_auth import SessionAuthError, verify_session_token
+from apps.backend.vision.client import VisionModelClient
 from apps.backend.vision.pipelines import (
+    STUDY_QUESTIONS,
     analyze_lab_sheet,
     analyze_medication_or_pill,
     analyze_prescription,
     analyze_radiology_image,
+    detect_study_type,
 )
-from apps.backend.vision.schemas import StudyType
+from apps.backend.vision.schemas import StudyChoice
 from apps.mcp_servers.clinica_db.service import (
     check_pharmacy_availability_impl,
     get_patient_history_impl,
@@ -158,6 +162,25 @@ class BaymaxClinicalOrchestrator:
         except Exception:  # noqa: BLE001
             return "", False
 
+    def _vision_unavailable(self, study_type: str, exc: Exception, patient_id: str, session_id: str) -> dict[str, Any]:
+        """Modelo de visión apagado o imagen ilegible: se pide otra foto o los datos escritos."""
+        self.audit.log_event(
+            "VISION_UNAVAILABLE",
+            {"study_type": study_type, "error": str(exc)[:200]},
+            patient_id=patient_id,
+            session_id=session_id,
+            severity="WARNING",
+        )
+        return {
+            "ok": False,
+            "blocked": False,
+            "error_code": "VISION_UNAVAILABLE",
+            "reply": (
+                "No pude leer la imagen. Prueba con una foto más nítida y bien iluminada, o escríbeme "
+                "los valores o el nombre del medicamento tal como aparecen en el papel."
+            ),
+        }
+
     def handle_clinical_turn(
         self,
         *,
@@ -165,7 +188,7 @@ class BaymaxClinicalOrchestrator:
         user_message: str,
         requested_patient_id: str | None = None,
         vision_bytes: bytes | None = None,
-        study_type: StudyType | None = None,
+        study_type: StudyChoice | None = None,
         save_soap_draft: bool = False,
         auto_schedule_specialty: str | None = None,
     ) -> dict[str, Any]:
@@ -229,7 +252,31 @@ class BaymaxClinicalOrchestrator:
 
         # 4. Pipeline multimodal opcional + escaneo anti-injection en OCR
         vision_output: dict[str, Any] | None = None
-        if vision_bytes is not None and study_type is not None:
+        study_detected = False
+        if vision_bytes is not None and study_type == "auto":
+            # La persona no tiene por qué saber si su papel es un récipe o un examen: se pregunta al modelo de visión
+            try:
+                detected = detect_study_type(vision_bytes)
+            except RuntimeError as exc:
+                return self._vision_unavailable("auto", exc, target_pid, claims.session_id)
+            if detected is None:
+                simulated = VisionModelClient().mode != "live"
+                self.audit.log_event(
+                    "VISION_TYPE_UNKNOWN", {"simulated": simulated}, patient_id=target_pid, session_id=claims.session_id
+                )
+                return {
+                    "ok": True,
+                    "blocked": False,
+                    "needs_study_type": True,  # La interfaz muestra los tipos para que la persona elija
+                    "reply": (
+                        "La lectura de imágenes está en modo de prueba, así que no sé qué muestra la foto. ¿Qué es?"
+                        if simulated
+                        else "No reconocí qué muestra la foto. ¿Qué es? Así la leo bien."
+                    ),
+                }
+            study_type, study_detected = detected, True
+        if vision_bytes is not None and study_type is not None and study_type != "auto":
+            user_message = user_message.strip() or STUDY_QUESTIONS[study_type]
             sex: Literal["M", "F"] = "F" if profile.get("sex") == "F" else "M"
             try:
                 if study_type == "lab_sheet":
@@ -241,22 +288,7 @@ class BaymaxClinicalOrchestrator:
                 else:
                     v_out = analyze_radiology_image(vision_bytes)
             except RuntimeError as exc:  # Modelo de visión apagado o imagen ilegible
-                self.audit.log_event(
-                    "VISION_UNAVAILABLE",
-                    {"study_type": study_type, "error": str(exc)[:200]},
-                    patient_id=target_pid,
-                    session_id=claims.session_id,
-                    severity="WARNING",
-                )
-                return {
-                    "ok": False,
-                    "blocked": False,
-                    "error_code": "VISION_UNAVAILABLE",
-                    "reply": (
-                        "No pude leer la imagen. Prueba con una foto más nítida y bien iluminada, o escríbeme "
-                        "los valores o el nombre del medicamento tal como aparecen en el papel."
-                    ),
-                }
+                return self._vision_unavailable(study_type, exc, target_pid, claims.session_id)
 
             # También los campos: una orden oculta puede venir como si fuera el nombre de un medicamento
             read = json.dumps(v_out.structured_data, ensure_ascii=False)
@@ -412,6 +444,7 @@ class BaymaxClinicalOrchestrator:
                 "rag_max_score": rag_res.max_score,
                 "web_fallback_used": bool(web_res is not None),
                 "study_type": study_type,
+                "study_detected": study_detected,
                 "drug_alerts_count": len(drug_alerts),
                 "reply_drug_alerts": len(reply_alerts),
                 "triage_priority": turn.triage.priority,
@@ -430,6 +463,8 @@ class BaymaxClinicalOrchestrator:
             "ok": True,
             "blocked": False,
             "llm_online": llm_online,
+            "question": user_message,  # Con una foto sin texto, la pregunta que se usó por defecto
+            "study_detected": study_detected,  # El tipo de la foto lo decidió el modelo de visión
             "reply": guarded.safe_text,
             "answer": answer,  # `reply` sin la nota ni los avisos fijos, que la interfaz muestra aparte
             "note": note,

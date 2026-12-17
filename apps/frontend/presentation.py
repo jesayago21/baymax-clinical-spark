@@ -16,6 +16,13 @@ STUDIES = {
     "pill_or_label": "Caja o etiqueta de un medicamento",
     "xray_scan": "Radiografía",
 }
+# Para frases como «Leí la foto como un récipe médico»
+_STUDIES_IN_TEXT = {
+    "lab_sheet": "un examen de laboratorio",
+    "recipe_ocr": "un récipe médico",
+    "pill_or_label": "la caja o etiqueta de un medicamento",
+    "xray_scan": "una radiografía",
+}
 SOAP_TITLES = {
     "S": "Lo que cuenta el paciente (S)",
     "O": "Datos y mediciones (O)",
@@ -132,6 +139,20 @@ def read_from_image(result: dict[str, Any]) -> str:
     return ""
 
 
+def detected_study(result: dict[str, Any]) -> str:
+    """Qué entendió el sistema que es la foto, cuando lo decidió solo. Vacío si la persona lo eligió."""
+    study = (result.get("vision") or {}).get("study_type", "")
+    return _STUDIES_IN_TEXT.get(study, "") if result.get("study_detected") else ""
+
+
+def detected_study_line(result: dict[str, Any]) -> str:
+    return f"Leí la foto como {study}." if (study := detected_study(result)) else ""
+
+
+def wrong_study_label(result: dict[str, Any]) -> str:
+    return f"¿No es {study}? Elige qué es" if (study := detected_study(result)) else ""
+
+
 def pharmacy_line(result: dict[str, Any]) -> str:
     lines: list[str] = []
     for check in result.get("pharmacy_checks") or []:
@@ -165,7 +186,8 @@ _LEVELS = {"INFO": "Normal", "WARNING": "Aviso", "CRITICAL": "Bloqueado"}
 def _turn_detail(p: dict[str, Any]) -> str:
     parts = [f"Prioridad {str(p['triage_priority']).lower().replace('critica', 'crítica')}" if p.get("triage_priority") else "Sin signos de alarma"]
     if p.get("study_type"):
-        parts.append(f"con imagen: {STUDIES.get(p['study_type'], p['study_type']).lower()}")
+        detected = " (el sistema reconoció qué era)" if p.get("study_detected") else ""
+        parts.append(f"con imagen: {STUDIES.get(p['study_type'], p['study_type']).lower()}{detected}")
     if alerts := p.get("drug_alerts_count"):
         parts.append(f"{alerts} {'alerta' if alerts == 1 else 'alertas'} de medicamentos")
     if p.get("guardrail_intervened") and not p.get("emergency_triggered"):
@@ -185,6 +207,10 @@ _EVENTS: dict[str, tuple[str, Any]] = {
     "INDIRECT_PROMPT_INJECTION_BLOCKED": ("Imagen bloqueada", lambda _p: "Tenía instrucciones ocultas en el texto"),
     "SECURITY_ISOLATION_OR_AUTH_BLOCK": ("Acceso denegado", lambda p: _BLOCK_REASONS.get(p.get("error_code", ""), "Sin permiso")),
     "VISION_UNAVAILABLE": ("Imagen sin leer", lambda _p: "No se pudo leer la foto o el lector está apagado"),
+    "VISION_TYPE_UNKNOWN": (
+        "Foto sin reconocer",
+        lambda p: "El lector de imágenes está en modo de prueba" if p.get("simulated") else "No se supo qué documento era: se pidió elegirlo",
+    ),
 }
 
 

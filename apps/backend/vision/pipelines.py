@@ -1,5 +1,6 @@
 """Los 4 pipelines multimodales de Baymax Clinical Assistant.
 
+0. `detect_study_type`: si la persona no dice qué es la foto, lo pregunta antes al modelo de visión.
 1. `analyze_lab_sheet`: OCR de hematología/química + clasificación determinista `lab_analyzer.py`.
 2. `analyze_prescription`: OCR estructurado de récipes médicos.
 3. `analyze_medication_or_pill`: Identificación de etiqueta/pastilla + umbral de confianza.
@@ -17,7 +18,7 @@ from typing import Any, Literal
 
 from apps.backend.vision.client import VisionModelClient
 from apps.backend.vision.lab_analyzer import DeterministicLabAnalyzer
-from apps.backend.vision.schemas import LabAnalyteInput, VisionPipelineOutput
+from apps.backend.vision.schemas import LabAnalyteInput, StudyType, VisionPipelineOutput
 
 _RADIOLOGY_DISCLAIMER = (
     "AVISO RADIOLÓGICO OBLIGATORIO: Esta descripción visual es estrictamente preliminar "
@@ -29,6 +30,20 @@ _GENERAL_VISION_DISCLAIMER = (
     "La lectura visual asistida por IA es únicamente orientativa y debe ser verificada "
     "por un profesional de la salud o farmacéutico antes de tomar decisiones clínicas."
 )
+
+
+# Pregunta por defecto cuando la persona sube la foto sin escribir nada
+STUDY_QUESTIONS: dict[StudyType, str] = {
+    "lab_sheet": "¿Qué significan estos resultados?",
+    "recipe_ocr": "¿Está todo bien con este récipe?",
+    "pill_or_label": "¿Puedo tomar este medicamento?",
+    "xray_scan": "¿Qué se ve en esta radiografía?",
+}
+
+
+def detect_study_type(image_bytes: bytes, *, client: VisionModelClient | None = None) -> StudyType | None:
+    """Qué muestra la foto: examen, récipe, medicamento o radiografía. None si no lo reconoce."""
+    return (client or VisionModelClient()).classify_image(image_bytes)
 
 
 def _wrap_ocr(study_type: str, payload: dict) -> str:

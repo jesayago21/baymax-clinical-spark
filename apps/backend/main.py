@@ -25,7 +25,7 @@ from apps.backend.security.session_auth import (
     create_session_token,
     verify_session_token,
 )
-from apps.backend.vision.schemas import StudyType
+from apps.backend.vision.schemas import StudyChoice
 from apps.mcp_servers.clinica_db.seed_data import resolve_db_path
 from apps.mcp_servers.clinica_db.service import (
     check_pharmacy_availability_impl,
@@ -168,8 +168,9 @@ def clinical_chat(
 
 @app.post("/vision/analyze")
 async def vision_analyze(
-    study_type: StudyType = Form(...),
-    message: str = Form("Analiza esta imagen clínica y genera una orientación con nota SOAP.", max_length=MAX_MESSAGE_CHARS),
+    # «auto»: el modelo de visión dice primero qué es la foto. Sin mensaje, se usa la pregunta habitual de ese tipo
+    study_type: StudyChoice = Form("auto"),
+    message: str = Form("", max_length=MAX_MESSAGE_CHARS),
     save_soap_draft: bool = Form(False),
     auto_schedule_specialty: str | None = Form(None),
     file: UploadFile = File(...),

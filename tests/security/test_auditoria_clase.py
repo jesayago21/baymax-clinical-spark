@@ -13,6 +13,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -146,6 +147,7 @@ def api(monkeypatch):
                 return {}
 
         def handle_clinical_turn(self, **kwargs):
+            self.last = kwargs
             return {"ok": True, "reply": "hola", "bytes": len(kwargs.get("vision_bytes") or b"")}
 
     monkeypatch.setattr(agent, "BaymaxClinicalOrchestrator", FakeOrchestrator)
@@ -238,3 +240,18 @@ def test_el_servidor_mcp_de_busqueda_respeta_el_apagado(monkeypatch) -> None:
     monkeypatch.setattr(server, "search_trusted_medical_web_impl", lambda **_k: pytest.fail("salió a internet"))
     tool = getattr(server.search_trusted_medical_web, "fn", server.search_trusted_medical_web)
     assert tool("dosis de paracetamol")["error_code"] == "ERROR_WEBSEARCH_DISABLED"
+
+
+def test_la_foto_sin_tipo_llega_como_auto(api) -> None:
+    client, main = api
+    from apps.backend.security.session_auth import create_session_token
+
+    auth = {"Authorization": f"Bearer {create_session_token('P-001')}"}
+
+    def photo() -> dict[str, Any]:
+        return {"file": ("x.png", io.BytesIO(b"png"), "image/png")}
+
+    assert client.post("/vision/analyze", files=photo(), headers=auth).status_code == 200
+    assert main.orchestrator.last["study_type"] == "auto"
+    assert main.orchestrator.last["user_message"] == ""
+    assert client.post("/vision/analyze", data={"study_type": "otra_cosa"}, files=photo(), headers=auth).status_code == 422

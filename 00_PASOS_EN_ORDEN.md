@@ -2,7 +2,7 @@
 
 Lista corta para el día de entrenamiento. Cada comando se ejecuta desde la carpeta del proyecto, en este orden. El porqué de cada paso y qué hacer si algo falla está en [GUIA_SPARK.md](GUIA_SPARK.md). Lo que cambió y por qué está en [BITACORA_CAMBIOS.md](BITACORA_CAMBIOS.md).
 
-Tiempo total aproximado: 2,5 horas, de las que algo más de 1 es entrenamiento.
+Tiempo total aproximado: 1,5 horas, de las que unos 20 minutos son de entrenamiento.
 
 ## 1. Traer el código (5 min)
 
@@ -65,9 +65,9 @@ for s in llm-baymax vlm-qwen baymax-api; do tmux kill-session -t $s; done
 
 La primera vez construye la imagen de entrenamiento: necesita internet y tarda un rato. Si avisa de **bajo consumo**, apaga el Spark, desconéctalo unos minutos y repite.
 
-## 5. Entrenar (unos 60-75 min)
+## 5. Entrenar (unos 20 min)
 
-Es un cálculo hecho con la velocidad que se midió en la práctica del 16 de diciembre: unos 250 tokens por segundo. Ahora hay más ejemplos que entonces (206 frente a 45) y más largos (1480 tokens de media frente a 1037). `--speed-test` da la cifra exacta en 2-3 minutos. Si el modelo deja de mejorar, el entrenamiento termina antes.
+Medido en el Spark el 17 de diciembre: 17 minutos para las 3 épocas, a unos 950 tokens por segundo (12 s por paso). `--speed-test` da la cifra en 2-3 minutos: solo mide la velocidad, no entrena ni guarda nada. El entrenamiento de verdad se detiene antes si el modelo deja de mejorar.
 
 ```bash
 ./training/scripts/train_on_spark.sh --speed-test     # dice cuánto tardará
@@ -88,8 +88,8 @@ tmux new -s entrenar
 
 | Si ocurre | Haz esto |
 |---|---|
-| `--speed-test` calcula bastante más de 75 min | Mira `nvidia-smi`. Si hay modelos de otros grupos, la GPU se comparte: pide que los cierren o entrena cuando esté libre. Si avisa de bajo consumo, apaga el Spark, desconéctalo unos minutos y repite |
-| Va a la velocidad normal, pero no te da tiempo | `./training/scripts/train_on_spark.sh --epochs 2`: unos 45 min. Aprende algo menos, pero sirve |
+| `--speed-test` calcula bastante más de 20 min | Mira `nvidia-smi`. Si hay modelos de otros grupos, la GPU se comparte: pide que los cierren o entrena cuando esté libre. Si avisa de bajo consumo, apaga el Spark, desconéctalo unos minutos y repite |
+| Va a la velocidad normal, pero no te da tiempo | `./training/scripts/train_on_spark.sh --epochs 2`: unos 12 min. Aprende algo menos, pero sirve |
 | Hay que cortarlo a medias | Pulsa Ctrl+C. Cada media época se guarda una copia en `training/outputs/baymax-lora/checkpoint-N`. Para saber cuál es la mejor: `grep -h best_model_checkpoint training/outputs/baymax-lora/checkpoint-*/trainer_state.json`; el número del final es su carpeta. Ponla en uso con `ADAPTER_DIR=training/outputs/baymax-lora/checkpoint-N ./infra/scripts/05_swap_lora.sh` |
 
 No uses `--checkpointing` salvo que falte memoria: es un 30 % más lento. Si se corta, el entrenamiento no continúa donde se quedó: empieza de cero.
@@ -117,7 +117,7 @@ uv run --no-sync python scripts/demo_mcp.py
 - `redteam_eval.py` lanza 36 ataques contra el sistema entero. Lee `training/outputs/redteam_report.md`.
 - `demo_mcp.py` muestra los servidores MCP funcionando por el protocolo.
 
-En la interfaz, prueba los mensajes de la tabla de la sección 7 de [GUIA_SPARK.md](GUIA_SPARK.md), las tres imágenes de `samples/` y alguna foto, de cerca y recta, de un examen **inventado**.
+En la interfaz, prueba los mensajes de la tabla de la sección 7 de [GUIA_SPARK.md](GUIA_SPARK.md), las tres imágenes de `samples/` y alguna foto, de cerca y recta, de un examen **inventado**. Súbelas con el clip, sin elegir nada: Baymax debe decir «Leí la foto como…» con el tipo correcto. Si se equivoca, el botón «¿No es…?» deja elegirlo.
 
 ## 8. Cerrar
 

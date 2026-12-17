@@ -169,14 +169,20 @@ def ask_example(message: str, sample: tuple[str, str] | None) -> None:
 
 
 def ask_about_photo(study: str) -> None:
-    ask(state.photo["text"] or STUDY_QUESTIONS[study], state.photo["file"], study)
+    # Sin texto, el backend usa la pregunta habitual de ese tipo y la devuelve en `question`
+    ask(state.photo["text"], state.photo["file"], study)
+
+
+def choose_other_study(message: dict[str, Any]) -> None:
+    """El sistema se equivocó de tipo: se vuelve a preguntar con la misma foto y el mismo texto."""
+    state.photo = {"text": message.get("typed", ""), "file": message["photo"], "exclude": message["study"]}
 
 
 def show_user(message: dict[str, Any]) -> None:
     with st.chat_message("user"):
         st.markdown(ui.without_images(message["text"]))
         if message.get("photo"):
-            st.image(message["photo"][1], width=220, caption=ui.STUDIES[message["study"]])
+            st.image(message["photo"][1], width=220, caption=ui.STUDIES.get(message.get("study") or ""))
 
 
 def show_note(result: dict[str, Any]) -> None:
@@ -200,6 +206,8 @@ def show_answer(result: dict[str, Any]) -> None:
             st.warning("Lectura simulada: el lector de imágenes no está activo. Estos datos son de ejemplo, no de tu foto.")
         for alert in result.get("drug_alerts") or []:
             (st.error if alert["severity"] == "ALTA" else st.warning)(ui.plain_citation(alert["text"]))
+        if line := ui.detected_study_line(result):
+            st.caption(line)
         if read := ui.read_from_image(result):
             st.markdown(read)
         if rows := ui.lab_rows(result):
@@ -221,6 +229,8 @@ def show_answer(result: dict[str, Any]) -> None:
 def show_next_steps(message: dict[str, Any]) -> None:
     """Qué hacer después de leer la respuesta. Antes había que decidirlo antes de preguntar."""
     result = message["result"]
+    if wrong := ui.wrong_study_label(result):
+        st.button(wrong, type="tertiary", on_click=choose_other_study, args=(message,))
     if appointment := message.get("appointment"):
         st.success(ui.appointment_text(appointment))
     if message.get("note_saved"):
@@ -271,7 +281,13 @@ def send_pending() -> None:
                 result = api("POST", "/chat", json={"message": pending["text"]})
         except ApiError as exc:
             result = {"ok": False, "reply": str(exc)}
-    state.chat.append({**pending, "result": result})
+    if result.get("needs_study_type"):
+        # No se supo qué es la foto: la persona elige el tipo y se envía de nuevo
+        state.photo = {"text": pending["text"], "file": pending["photo"], "prompt": result["reply"]}
+    else:
+        study = (result.get("vision") or {}).get("study_type") or pending["study"]
+        shown = pending["text"] or result.get("question") or ""
+        state.chat.append({**pending, "text": shown, "typed": pending["text"], "study": study, "result": result})
     state.pending = None
     st.rerun()
 
@@ -298,11 +314,13 @@ def chat_page() -> None:
         show_next_steps(state.chat[-1])
     if state.photo:
         with st.chat_message("assistant"):
-            st.markdown("Recibí tu foto. ¿Qué muestra?")
+            st.markdown(state.photo.get("prompt") or "¿Qué muestra la foto?")
             st.image(state.photo["file"][1], width=220)
             for study, label in ui.STUDIES.items():
-                st.button(label, key=f"study_{study}", width="stretch", on_click=ask_about_photo, args=(study,))
-            st.button("Quitar esta foto", type="tertiary", on_click=lambda: state.update(photo=None))
+                if study != state.photo.get("exclude"):
+                    st.button(label, key=f"study_{study}", width="stretch", on_click=ask_about_photo, args=(study,))
+            cancel = "Cancelar" if state.photo.get("exclude") else "Quitar esta foto"
+            st.button(cancel, type="tertiary", on_click=lambda: state.update(photo=None))
 
     entry = st.chat_input(
         PLACEHOLDERS[state.role], accept_file=True, file_type=["png", "jpg", "jpeg", "webp"], max_chars=2000, disabled=bool(state.pending)
@@ -311,8 +329,9 @@ def chat_page() -> None:
         send_pending()
     if entry:
         if entry.files:
+            # El tipo de documento lo reconoce el modelo de visión; si no puede, se pregunta a la persona
             photo = entry.files[0]
-            state.photo = {"text": entry.text, "file": (photo.name, photo.getvalue(), photo.type or "image/png")}
+            ask(entry.text, (photo.name, photo.getvalue(), photo.type or "image/png"), "auto")
         else:
             ask(entry.text)
         st.rerun()

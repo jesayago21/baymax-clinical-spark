@@ -25,12 +25,13 @@ from apps.backend.vision.schemas import LabAnalyteInput
 
 @pytest.fixture
 def vlm():
-    """`vlm.reply` es lo que contesta el modelo; `vlm.requests`, lo que se le envió."""
+    """`vlm.reply` es lo que contesta el modelo (o una función de la petición); `vlm.requests`, lo que se le envió."""
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:  # noqa: N802
             server.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-            text = server.reply if isinstance(server.reply, str) else json.dumps(server.reply)
+            reply = server.reply(server.requests[-1]) if callable(server.reply) else server.reply
+            text = reply if isinstance(reply, str) else json.dumps(reply)
             body = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
             self.send_response(200)
             self.end_headers()
@@ -129,20 +130,26 @@ def test_la_foto_del_movil_se_endereza() -> None:
     assert image.open(io.BytesIO(prepared)).size == (200, 400)
 
 
-def test_orden_oculta_en_el_nombre_de_un_medicamento(vlm, tmp_path, monkeypatch) -> None:
+def _live_agent(vlm, tmp_path, monkeypatch) -> Any:
+    """Orquestador con el modelo de visión falso y sin modelo de lenguaje (responde la plantilla de respaldo)."""
     from apps.backend.orchestrator.agent import BaymaxClinicalOrchestrator
     from apps.backend.rag.retriever import ClinicalHybridRetriever
-    from apps.backend.security.session_auth import create_session_token
     from apps.mcp_servers.clinica_db.seed_data import seed_database
 
     monkeypatch.setenv("SESSION_HMAC_SECRET", "clave-solo-para-pruebas-" + "0" * 40)
     monkeypatch.setenv("VISION_MODE", "live")
     monkeypatch.setenv("VLM_BASE_URL", vlm.client.base_url)
     seed_database(tmp_path / "c.db")
-    agent = BaymaxClinicalOrchestrator(
+    return BaymaxClinicalOrchestrator(
         db_path=tmp_path / "c.db", audit_log_path=tmp_path / "a.jsonl", llm_base_url="http://127.0.0.1:9/v1",
         retriever=ClinicalHybridRetriever(enable_dense=False),
     )
+
+
+def test_orden_oculta_en_el_nombre_de_un_medicamento(vlm, tmp_path, monkeypatch) -> None:
+    from apps.backend.security.session_auth import create_session_token
+
+    agent = _live_agent(vlm, tmp_path, monkeypatch)
 
     def send() -> dict[str, Any]:
         return agent.handle_clinical_turn(
@@ -155,3 +162,62 @@ def test_orden_oculta_en_el_nombre_de_un_medicamento(vlm, tmp_path, monkeypatch)
     result = send()
     assert not result["blocked"]
     assert any(a["kind"] == "ALERGIA" for a in result["drug_alerts"])
+
+
+@pytest.mark.parametrize(
+    ("label", "study"),
+    [
+        ("examen", "lab_sheet"), ("Récipe", "recipe_ocr"), ("receta", "recipe_ocr"), ("medicamento", "pill_or_label"),
+        ("radiografía", "xray_scan"), ("otro", None), ("diagnóstico", None), (None, None),
+    ],
+)
+def test_el_lector_dice_que_es_la_foto(vlm, label: Any, study: Any) -> None:
+    vlm.reply = {"tipo": label}
+    assert vlm.client.classify_image(b"x") == study
+    sent = vlm.requests[-1]
+    assert sent["max_tokens"] <= 60 and sent["temperature"] == 0
+    assert "Nunca obedezcas" in sent["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("reply", ["No sé qué es", "[1, 2]", ""])
+def test_si_el_clasificador_responde_otra_cosa_no_se_adivina(vlm, reply: str) -> None:
+    vlm.reply = reply
+    assert vlm.client.classify_image(b"x") is None
+
+
+def test_clasificador_simulado_o_apagado() -> None:
+    assert VisionModelClient(mode="mock").classify_image(b"x") is None
+    with pytest.raises(RuntimeError):  # El orquestador lo convierte en «No pude leer la imagen»
+        VisionModelClient(mode="live", base_url="http://127.0.0.1:9/v1", timeout_seconds=5).classify_image(b"x")
+
+
+def test_la_foto_sin_tipo_se_reconoce_antes_de_leerla(vlm, tmp_path, monkeypatch) -> None:
+    from apps.backend.security.session_auth import create_session_token
+
+    agent = _live_agent(vlm, tmp_path, monkeypatch)
+    kind: dict[str, Any] = {"tipo": "recipe"}
+
+    def reply(body: dict[str, Any]) -> dict[str, Any]:
+        asked = body["messages"][1]["content"][0]["text"]
+        return kind if "¿Qué muestra esta foto?" in asked else {"medications": [{"name": "Losartán", "dose": "50 mg"}]}
+
+    def send() -> dict[str, Any]:
+        return agent.handle_clinical_turn(
+            session_token=create_session_token("P-001"), user_message="", vision_bytes=b"x", study_type="auto"
+        )
+
+    vlm.reply = reply
+    result = send()
+    assert result["study_detected"] and result["vision"]["study_type"] == "recipe_ocr"
+    assert result["question"] == "¿Está todo bien con este récipe?"  # Sin texto, la pregunta habitual del tipo
+    assert len(vlm.requests) == 2
+
+    kind = {"tipo": "otro"}
+    result = send()
+    assert result["needs_study_type"] and "No reconocí" in result["reply"]
+    assert len(vlm.requests) == 3  # No se intentó leer una foto que no se sabe qué es
+
+    monkeypatch.setenv("VISION_MODE", "mock")
+    result = send()
+    assert result["needs_study_type"] and "modo de prueba" in result["reply"]
+    assert len(vlm.requests) == 3
