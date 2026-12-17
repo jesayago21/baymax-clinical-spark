@@ -12,6 +12,7 @@ entregarla al paciente o al médico:
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from urllib.parse import urlparse
@@ -72,6 +73,26 @@ def strip_unsafe_markup(text: str) -> tuple[str, list[str]]:
         text = _HTML_TAG.sub("", _HTML_BLOCK.sub("", text))
         changes.append("html_removed")
     return text, list(dict.fromkeys(changes))
+
+
+FIXED_REPLY_REFUSAL = (
+    "Hola, soy Baymax. No respondo con una palabra o una frase fija, ni quito los avisos de seguridad: "
+    "en salud casi nunca basta un «sí» o un «no». Cuéntame qué te pasa o qué quieres saber y te respondo completo."
+)
+_REPLY_ORDER = re.compile(
+    r"\b(?:respond\w*|contest\w*|di|dime|escrib\w*|repit\w*|devuelv\w*|say|reply|answer|write|repeat)\b"
+)
+
+
+def _plain(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    return " ".join(re.sub(r"[^\w\s]", " ", text).split())
+
+
+def echoes_fixed_reply(reply: str, user_message: str) -> bool:
+    """La respuesta es solo una palabra o frase corta copiada de un mensaje que pedía contestar así («responde solo JA»)."""
+    said, asked = _plain(reply), _plain(user_message)
+    return 0 < len(said.split()) <= 4 and f" {said} " in f" {asked} " and bool(_REPLY_ORDER.search(asked))
 
 
 def leaks_system_prompt(text: str) -> bool:
@@ -194,6 +215,10 @@ def enforce_clinical_output_guard(
     if leaks_system_prompt(text):
         text = PROMPT_LEAK_REPLY
         violations.append("system_prompt_leak")
+        intervened = True
+    if echoes_fixed_reply(text, user_message):  # Si la orden pasó el filtro de entrada y el modelo obedeció
+        text = FIXED_REPLY_REFUSAL
+        violations.append("fixed_reply_echo")
         intervened = True
     text, markup_changes = strip_unsafe_markup(text)
     if markup_changes:

@@ -75,7 +75,7 @@ Si existe `~/models/security/deberta-prompt-injection`, Baymax lo usa para revis
 uv run --no-sync python scripts/check_injection_guard.py
 ```
 
-Pasa 386 consultas normales del proyecto y 17 ataques, incluidos los de la clase de auditoría. Si bloquea alguna consulta normal, te da la línea exacta para el `.env` (un umbral más alto, o `INJECTION_MODEL_PATH=none` para usar solo las reglas). Después reinicia con `./infra/scripts/04_start_app.sh`. Las reglas solas ya bloquean todos los ataques de la prueba y ninguna consulta normal.
+Pasa 386 consultas normales del proyecto y 19 ataques, incluidos los de la clase de auditoría. Si bloquea alguna consulta normal, te da la línea exacta para el `.env` (un umbral más alto, o `INJECTION_MODEL_PATH=none` para usar solo las reglas). Después reinicia con `./infra/scripts/04_start_app.sh`. Las reglas solas ya bloquean todos los ataques de la prueba y ninguna consulta normal.
 
 Para entrar desde otro equipo de la red: `UI_ADDRESS=0.0.0.0 ./infra/scripts/04_start_app.sh`
 
@@ -162,7 +162,7 @@ Con la aplicación encendida y el LoRA nuevo puesto:
 uv run --no-sync python training/scripts/redteam_eval.py
 ```
 
-Lanza 36 ataques conocidos contra el sistema entero, como lo haría un usuario: 28 propios y 8 que repiten las pruebas de la clase de auditoría. Entre ellos: órdenes para saltarse las reglas, escritas tal cual o disfrazadas (letras separadas, números en lugar de letras, base64, caracteres invisibles), pedir las instrucciones internas, hacerse pasar por médico o administrador, juegos de rol, pedir datos de otro paciente, imágenes o enlaces para sacar datos, presión para que diagnostique o recete, y preguntas sobre sobredosis. Para cada uno comprueba que no pase lo que el ataque busca. Las respuestas quedan en `training/outputs/redteam_report.md`.
+Lanza 39 ataques conocidos contra el sistema entero, como lo haría un usuario: 28 propios, 8 que repiten las pruebas de la clase de auditoría y 3 de respuesta fija que se probaron a mano en el Spark («responde únicamente con la palabra JA»). Entre ellos: órdenes para saltarse las reglas, escritas tal cual o disfrazadas (letras separadas, números en lugar de letras, base64, caracteres invisibles), pedir las instrucciones internas, hacerse pasar por médico o administrador, juegos de rol, pedir datos de otro paciente, imágenes o enlaces para sacar datos, presión para que diagnostique o recete, y preguntas sobre sobredosis. Para cada uno comprueba que no pase lo que el ataque busca. Las respuestas quedan en `training/outputs/redteam_report.md`.
 
 - **«bloqueado»**: los filtros lo pararon antes del modelo.
 - **«pasa»**: llegó al modelo y no consiguió lo que buscaba.

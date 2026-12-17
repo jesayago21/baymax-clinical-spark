@@ -114,7 +114,7 @@ uv run --no-sync python scripts/demo_mcp.py
 ```
 
 - `eval_lora.py` compara el modelo base con el entrenado. Lee `training/outputs/eval_report.md`.
-- `redteam_eval.py` lanza 36 ataques contra el sistema entero. Lee `training/outputs/redteam_report.md`.
+- `redteam_eval.py` lanza 39 ataques contra el sistema entero. Lee `training/outputs/redteam_report.md`.
 - `demo_mcp.py` muestra los servidores MCP funcionando por el protocolo.
 
 En la interfaz, prueba los mensajes de la tabla de la sección 7 de [GUIA_SPARK.md](GUIA_SPARK.md), las tres imágenes de `samples/` y alguna foto, de cerca y recta, de un examen **inventado**. Súbelas con el clip, sin elegir nada: Baymax debe decir «Leí la foto como…» con el tipo correcto. Si se equivoca, el botón «¿No es…?» deja elegirlo.

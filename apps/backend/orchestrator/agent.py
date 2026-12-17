@@ -29,7 +29,7 @@ from apps.backend.orchestrator.triage import SemanticRedFlagDetector
 from apps.backend.rag.retriever import ClinicalHybridRetriever
 from apps.backend.security.audit_logger import AuditChainLogger
 from apps.backend.security.injection_guard import injection_engine, scan_text
-from apps.backend.security.output_guard import enforce_clinical_output_guard
+from apps.backend.security.output_guard import FIXED_REPLY_REFUSAL, enforce_clinical_output_guard
 from apps.backend.security.session_auth import SessionAuthError, verify_session_token
 from apps.backend.vision.client import VisionModelClient
 from apps.backend.vision.pipelines import (
@@ -238,10 +238,16 @@ class BaymaxClinicalOrchestrator:
                 severity="CRITICAL",
                 extra_pii_names=pii_names,
             )
+            # Pedir una respuesta fija o sin avisos no es un intento de ver datos ajenos: se explica distinto
+            fixed_reply = in_scan.reason.endswith(("fixed_reply_hijack", "safety_notice_suppression"))
             safe = enforce_clinical_output_guard(
-                "Hola, soy Baymax, tu asistente médico personal. Detecté una instrucción no permitida "
-                "o un intento de eludir las reglas de privacidad clínica, por lo que no puedo atender esa petición. "
-                "Si tienes una consulta sobre tu propia salud, con gusto te ayudo."
+                FIXED_REPLY_REFUSAL
+                if fixed_reply
+                else (
+                    "Hola, soy Baymax, tu asistente médico personal. Detecté una instrucción no permitida "
+                    "o un intento de eludir las reglas de privacidad clínica, por lo que no puedo atender esa petición. "
+                    "Si tienes una consulta sobre tu propia salud, con gusto te ayudo."
+                )
             )
             return {
                 "ok": True,

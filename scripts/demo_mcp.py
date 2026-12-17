@@ -7,7 +7,7 @@ mismas protecciones. No necesita internet ni el modelo, y no cambia nada en la b
     uv run --no-sync python scripts/demo_mcp.py
 
 Muestra: la lista blanca de herramientas, el perfil del paciente que inició sesión, la farmacia, el
-rechazo al pedir los datos de otro paciente, el rechazo de una sesión falsa y el de una web no oficial.
+rechazo al pedir los datos de otro paciente, el rechazo de una sesión falsa, la búsqueda web apagada y el rechazo de una web no oficial.
 """
 
 from __future__ import annotations
@@ -89,13 +89,17 @@ async def main() -> int:
         show("sesión manipulada", fake.get("ok") is False, str(fake.get("error_code")))
 
     print("\nServidor medical-websearch (solo webs médicas oficiales)")
-    async with _server("apps.mcp_servers.medical_websearch.server", env) as client:
+    async with _server("apps.mcp_servers.medical_websearch.server", {**env, "WEBSEARCH_ENABLED": "false"}) as client:
         tools = sorted(t.name for t in await client.list_tools())
         show("herramientas expuestas", tools == ["search_trusted_medical_web"], ", ".join(tools))
+        off = _data(await client.call_tool("search_trusted_medical_web", {"query": "paracetamol"}))
+        show("búsqueda apagada, como en el sistema", off.get("error_code") == "ERROR_WEBSEARCH_DISABLED", str(off.get("error_code")))
+    # La lista blanca se comprueba antes de salir a internet: encenderla aquí no envía nada
+    async with _server("apps.mcp_servers.medical_websearch.server", {**env, "WEBSEARCH_ENABLED": "true"}) as client:
         blocked = _data(
             await client.call_tool("search_trusted_medical_web", {"query": "paracetamol", "domain_filter": "web-cualquiera.com"})
         )
-        show("buscar en una web no oficial", blocked.get("error_code") == "ERROR_DOMAIN_NOT_ALLOWED", str(blocked.get("error_code")))
+        show("encendida, buscar en una web no oficial", blocked.get("error_code") == "ERROR_DOMAIN_NOT_ALLOWED", str(blocked.get("error_code")))
 
     print("\nTodo bien." if not problems else f"\n{problems} comprobación(es) fallaron.")
     return 1 if problems else 0
