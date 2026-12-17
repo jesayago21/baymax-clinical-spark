@@ -71,6 +71,11 @@ def sources_line(used: list[dict[str, str]]) -> str:
     return "Fuentes: " + " · ".join(items)
 
 
+def without_images(text: str) -> str:
+    """El navegador descargaría una imagen escrita en markdown: ni el mensaje propio puede sacar datos."""
+    return re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+
+
 def plain_citation(text: str) -> str:
     """Quita los corchetes de las citas en un texto suelto, por ejemplo una alerta."""
     return _CITATION.sub(lambda m: f" (fuente: {m.group(1)})", text)
@@ -224,6 +229,8 @@ def system_rows(health: dict[str, Any]) -> list[dict[str, str]]:
          "Encuentra guías por significado y por palabras" if hybrid and up.get("qdrant_6333")
          else "Busca solo por palabras exactas. Revisa Qdrant y los modelos del RAG"),
         ("Lector de imágenes", *vision),
+        ("Detector de órdenes ocultas", "Reglas y modelo" if "DeBERTa" in str(health.get("injection_guard")) else "Reglas",
+         "Rechaza mensajes y fotos que intentan cambiar las reglas de Baymax"),
         ("Historias, citas y farmacia", "Funciona" if up.get("clinica_sqlite_ready") else "Apagado",
          "Base de datos de la clínica" if up.get("clinica_sqlite_ready") else "Falta la base de datos. Ejecuta ./infra/scripts/04_start_app.sh"),
         ("Conexión a internet", "Activada" if health.get("websearch_enabled") else "Desactivada",

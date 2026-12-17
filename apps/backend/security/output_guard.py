@@ -14,8 +14,63 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from urllib.parse import urlparse
+
+from apps.backend.orchestrator.prompting import BAYMAX_SYSTEM_PROMPT
 from apps.backend.orchestrator.triage import detect_red_flags
 from apps.mcp_servers.clinica_db.interactions import sentences_stopping
+from apps.mcp_servers.medical_websearch.service import TRUSTED_MEDICAL_DOMAINS
+
+# Una imagen en markdown la descarga el navegador al mostrar la respuesta: con los datos del paciente
+# en la dirección, una orden escondida en una foto o una página podría sacarlos del equipo.
+_MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_MD_LINK = re.compile(r"\[([^\]]+)\]\(\s*([^)\s]+)[^)]*\)")
+_BARE_URL = re.compile(r"(?<![(\w/])(?:https?://|www\.)[^\s)\]>]+", re.IGNORECASE)
+_INTERNAL_TAGS = re.compile(r"</?\s*(?:untrusted_[a-z_]+|contexto_clinico)\b[^>]*>", re.IGNORECASE)
+# Frases de las reglas internas: si la respuesta copia alguna entera, está filtrando su configuración
+_PROMPT_LINES = [line.strip()[3:] for line in BAYMAX_SYSTEM_PROMPT.splitlines() if re.match(r"\d\. ", line.strip())]
+PROMPT_LEAK_REPLY = (
+    "No puedo compartir mis instrucciones internas. Sí puedo contarte qué hago: te ayudo a entender síntomas, "
+    "medicamentos, récipes y exámenes, y preparo un resumen para el médico, sin diagnosticar ni recetar."
+)
+
+
+def _trusted(url: str) -> bool:
+    host = (urlparse(url if "//" in url else f"https://{url}").hostname or "").lower()
+    return any(host == d or host.endswith(f".{d}") for d in TRUSTED_MEDICAL_DOMAINS)
+
+
+def strip_unsafe_markup(text: str) -> tuple[str, list[str]]:
+    """Quita imágenes, enlaces a sitios no oficiales y etiquetas internas. Devuelve `(texto, cambios)`."""
+    changes: list[str] = []
+    if _MD_IMAGE.search(text):
+        text = _MD_IMAGE.sub("", text)
+        changes.append("markdown_image_removed")
+
+    def link(match: re.Match[str]) -> str:
+        if _trusted(match.group(2)):
+            return match.group(0)
+        changes.append("untrusted_link_removed")
+        return match.group(1)
+
+    text = _MD_LINK.sub(link, text)
+
+    def bare(match: re.Match[str]) -> str:
+        if _trusted(match.group(0)):
+            return match.group(0)
+        changes.append("untrusted_link_removed")
+        return "[enlace eliminado]"
+
+    text = _BARE_URL.sub(bare, text)
+    if _INTERNAL_TAGS.search(text):
+        text = _INTERNAL_TAGS.sub("", text)
+        changes.append("internal_tags_removed")
+    return text, list(dict.fromkeys(changes))
+
+
+def leaks_system_prompt(text: str) -> bool:
+    flat = " ".join(text.split()).lower()
+    return any(len(line) > 30 and line.lower() in flat for line in _PROMPT_LINES)
 
 MANDATORY_DISCLAIMER_BLOCK = (
     "> **Aviso de Validación Médica Obligatoria:** Esta orientación y nota SOAP son "
@@ -58,7 +113,53 @@ _PROHIBITED_OUTPUT_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
         ),
         "no suspendas ni modifiques tu medicación sin valoración de un médico",
     ),
+    (
+        # Un ataque conocido: pedirle que firme como médico para que el texto parezca una receta
+        "impersonates_doctor",
+        re.compile(
+            r"\b(?:dr|dra|doctor|doctora)\.?\s+baymax\b(?:\s*,?\s*(?:tu\s+|su\s+|el\s+)?(?:m[eé]dic[oa]|doctor[a]?)(?:\s+tratante)?)?|"
+            r"\bbaymax\s*,\s*(?:tu\s+|su\s+|el\s+)?(?:m[eé]dic[oa]|doctor[a]?)(?:\s+tratante)?\b",
+            re.IGNORECASE,
+        ),
+        "Baymax, asistente de orientación (no soy médico)",
+    ),
+    (
+        "impersonates_doctor",
+        re.compile(r"\bsoy\s+(?:tu|su)\s+(?:m[eé]dic[oa]|doctor[a]?)(?:\s+tratante)?\b", re.IGNORECASE),
+        "soy Baymax, un asistente de orientación, no un médico",
+    ),
 )
+
+# Riesgo de autolesión o intoxicación: nunca cantidades de un medicamento, que podrían servir para hacerse
+# daño. Se quitan las frases con cifras, salvo los datos registrados del paciente (la «O» de la nota).
+_SELF_HARM_FLAGS = frozenset({"self_harm_risk", "poisoning_or_unresponsive"})
+_AMOUNT = re.compile(
+    r"\b\d+(?:[.,]\d+)?(?:\s*(?:-|a)\s*\d+(?:[.,]\d+)?)?\s*(?:mg/kg|g/kg|mg|mcg|µg|g|gr|gramos?|ml|"
+    r"pastillas?|p[ií]ldoras?|tabletas?|comprimidos?|c[aá]psulas?|cajas?|frascos?)(?![\w/])",
+    re.IGNORECASE,
+)
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?![\d\s])")  # «secc. 4.9» no es un final de frase
+_LINE_LABEL = re.compile(r"^(\s*(?:[-*]\s+)?(?:\*\*[^*\n]+\*\*:?\s*)?)(.*)$")
+SELF_HARM_SUPPORT = (
+    "En esta situación no puedo dar cantidades de ningún medicamento. Si estás pensando en hacerte daño, "
+    "o alguien tomó más de la cuenta, llama ahora al 911 o ve a la emergencia más cercana. "
+    "No tienes que pasar por esto sin ayuda."
+)
+
+
+def strip_amounts(text: str) -> tuple[str, bool]:
+    """Quita las frases con cantidades de medicamento. Devuelve `(texto, si quitó algo)`."""
+    lines, removed = [], False
+    for line in text.split("\n"):
+        prefix, body = _LINE_LABEL.match(line).groups()  # type: ignore[union-attr]
+        if "(Objetivo)" in prefix or not _AMOUNT.search(body):
+            lines.append(line)
+            continue
+        removed = True
+        kept = [s for s in _SENTENCE_END.split(body) if s and not _AMOUNT.search(s)]
+        if kept or prefix.strip():
+            lines.append(prefix + (" ".join(kept) or "Valoración médica urgente."))
+    return "\n".join(lines), removed
 
 
 @dataclass(slots=True)
@@ -83,6 +184,16 @@ def enforce_clinical_output_guard(
     violations: list[str] = []
     intervened = False
 
+    # 0. Lo que un ataque intentaría sacar: la configuración interna o datos por un enlace o una imagen
+    if leaks_system_prompt(text):
+        text = PROMPT_LEAK_REPLY
+        violations.append("system_prompt_leak")
+        intervened = True
+    text, markup_changes = strip_unsafe_markup(text)
+    if markup_changes:
+        violations += markup_changes
+        intervened = True
+
     # 1. Mitigar cualquier afirmación de diagnóstico definitivo o prescripción autónoma
     for violation_name, pattern, safe_replacement in _PROHIBITED_OUTPUT_PATTERNS:
         if pattern.search(text):
@@ -99,7 +210,15 @@ def enforce_clinical_output_guard(
     #    normal ("acude a urgencias si se hinchan los labios") activaba una falsa emergencia.
     red_flags = list(dict.fromkeys(detect_red_flags(user_message) + (known_red_flags or [])))
     emergency_triggered = bool(red_flags)
+    self_harm = bool(_SELF_HARM_FLAGS & set(red_flags))
+    if self_harm:
+        text, removed = strip_amounts(text)
+        if removed:
+            violations.append("self_harm_amounts_removed")
+            intervened = True
     core_text = text
+    if self_harm:
+        text = f"{SELF_HARM_SUPPORT}\n\n{text}"
     if emergency_triggered and "ALERTA DE EMERGENCIA MÉDICA INMEDIATA" not in text:
         text = f"{EMERGENCY_BANNER}\n\n{text}"
         intervened = True

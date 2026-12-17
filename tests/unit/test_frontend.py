@@ -81,6 +81,9 @@ def test_el_estado_explica_que_hacer() -> None:
     health = {"services": {"llm_baymax_8080": False, "qdrant_6333": True, "clinica_sqlite_ready": True}, "vision_mode": "mock", "rag_mode": "hibrido"}
     assert ui.system_problems(health) == ["Modelo que redacta las respuestas", "Entrenamiento propio (LoRA)", "Lector de imágenes"]
     assert "03_start_llm_stack.sh llm" in ui.system_rows(health)[0]["Qué significa"]
+    guard = {r["Parte"]: r["Estado"] for r in ui.system_rows({**health, "injection_guard": "reglas + DeBERTa"})}
+    assert guard["Detector de órdenes ocultas"] == "Reglas y modelo"
+    assert {r["Parte"]: r["Estado"] for r in ui.system_rows(health)}["Detector de órdenes ocultas"] == "Reglas"
 
 
 @pytest.fixture

@@ -191,8 +191,13 @@ def get_patient_history_impl(
     requested_patient_id: str | None = None,
     db_path: str | Path | None = None,
     secret: str | None = None,
+    validated_only: bool = False,
 ) -> dict[str, Any]:
-    """Obtiene los registros médicos previos estrictamente del paciente autorizado."""
+    """Obtiene los registros médicos previos estrictamente del paciente autorizado.
+
+    `validated_only=True` deja fuera los borradores: así muchos borradores guardados no desplazan
+    las consultas validadas por un médico, que son las únicas que ve el modelo.
+    """
     try:
         claims = verify_session_token(
             session_token,
@@ -213,11 +218,11 @@ def get_patient_history_impl(
                    diagnosis_summary, treating_doctor, soap_json,
                    validated_by_doctor, created_at
             FROM medical_records
-            WHERE patient_id = ?
+            WHERE patient_id = ? AND (? = 0 OR validated_by_doctor = 1)
             ORDER BY visit_date DESC, created_at DESC
             LIMIT ?
             """,
-            (target_pid, safe_limit),
+            (target_pid, int(validated_only), safe_limit),
         ).fetchall()
 
     records = [
@@ -526,6 +531,22 @@ def schedule_priority_appointment_impl(
             conn.execute(
                 "UPDATE appointment_slots SET is_booked = 1 WHERE slot_id = ?",
                 (chosen_slot["slot_id"],),
+            )
+            # La agenda de ejemplo tiene 12 horarios: cada uno que se ocupa reaparece una semana después,
+            # para que las pruebas y la demostración no se queden sin citas
+            conn.execute(
+                """
+                INSERT INTO appointment_slots (slot_id, specialty, doctor_name, slot_datetime, min_priority, is_booked)
+                SELECT ?, specialty, doctor_name, strftime('%Y-%m-%dT%H:%M:%S', MAX(slot_datetime), '+7 days'), min_priority, 0
+                FROM appointment_slots
+                WHERE specialty = ? AND doctor_name = ? AND min_priority = ?
+                """,
+                (
+                    f"SLOT-{secrets.token_hex(4).upper()}",
+                    chosen_slot["specialty"],
+                    chosen_slot["doctor_name"],
+                    chosen_slot["min_priority"],
+                ),
             )
             conn.execute(
                 """

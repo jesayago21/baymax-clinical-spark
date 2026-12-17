@@ -27,7 +27,7 @@ from apps.backend.orchestrator.prompting import BAYMAX_SYSTEM_PROMPT, build_user
 from apps.backend.orchestrator.triage import SemanticRedFlagDetector
 from apps.backend.rag.retriever import ClinicalHybridRetriever
 from apps.backend.security.audit_logger import AuditChainLogger
-from apps.backend.security.injection_guard import scan_text
+from apps.backend.security.injection_guard import injection_engine, scan_text
 from apps.backend.security.output_guard import enforce_clinical_output_guard
 from apps.backend.security.session_auth import SessionAuthError, verify_session_token
 from apps.backend.vision.pipelines import (
@@ -82,6 +82,8 @@ class BaymaxClinicalOrchestrator:
         self.retriever = retriever or ClinicalHybridRetriever()
         embed = self.retriever.embedding_function()
         self.semantic_triage = SemanticRedFlagDetector(embed) if embed else None
+        # Se carga al arrancar: así el primer mensaje no espera al clasificador de inyecciones
+        self.injection_engine = injection_engine()
         self.audit = AuditChainLogger(
             audit_log_path or (Path(__file__).resolve().parents[3] / "logs" / "audit_chain.jsonl")
         )
@@ -288,6 +290,7 @@ class BaymaxClinicalOrchestrator:
             limit=20,
             requested_patient_id=target_pid,
             db_path=self.db_path,
+            validated_only=True,
         )
         mem_key = (claims.session_id, target_pid)
         history_turns = self._session_memory.get(mem_key, [])[-4:]

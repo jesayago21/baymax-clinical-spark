@@ -50,6 +50,17 @@ Abre http://localhost:8501, entra como **Enfermería** con cualquier paciente y 
 | Búsqueda en guías médicas | Funciona. Si dice *Limitada*, mira «Problemas» |
 | Lector de imágenes | *Simulado* hasta el paso 5 |
 | Historias, citas y farmacia | Funciona |
+| Detector de órdenes ocultas | *Reglas y modelo* si está la carpeta de DeBERTa; si no, *Reglas* |
+
+### El detector de órdenes ocultas (DeBERTa)
+
+Si existe `~/models/security/deberta-prompt-injection`, Baymax lo usa para revisar cada mensaje y cada foto. Ese modelo se entrenó en inglés y **nunca se ha probado en español**: podría bloquear consultas normales. Antes de la demostración, mídelo:
+
+```bash
+uv run --no-sync python scripts/check_injection_guard.py
+```
+
+Pasa casi 400 consultas normales del proyecto y una docena de ataques. Si bloquea alguna consulta normal, te da la línea exacta para el `.env` (un umbral más alto, o `INJECTION_MODEL_PATH=none` para usar solo las reglas). Después reinicia con `./infra/scripts/04_start_app.sh`. Las reglas solas ya bloquean todos los ataques de la prueba y ninguna consulta normal.
 
 Para entrar desde otro equipo de la red: `UI_ADDRESS=0.0.0.0 ./infra/scripts/04_start_app.sh`
 
@@ -74,7 +85,7 @@ tmux new -s entrenar                                  # así no se corta si se c
 ./training/scripts/train_on_spark.sh
 ```
 
-Son 194 ejemplos y 3 épocas (75 pasos). Se detiene antes si deja de mejorar y se queda con la mejor versión.
+Son 206 ejemplos y 3 épocas (78 pasos). 12 de ellos enseñan a negarse cuando alguien intenta saltarse las reglas: ver la sección 6. Se detiene antes si deja de mejorar y se queda con la mejor versión.
 
 Para vigilarlo desde otra terminal:
 
@@ -120,7 +131,33 @@ Prueba primero con las tres imágenes de `samples/` y después con fotos tuyas d
 uv run --no-sync python training/scripts/eval_lora.py
 ```
 
-Compara el modelo base y el LoRA con 20 casos que no vio al entrenar. Lee también `training/outputs/eval_report.md`, con las respuestas lado a lado: las notas automáticas no juzgan si un consejo es bueno.
+Compara el modelo base y el LoRA con 21 casos que no vio al entrenar. Lee también `training/outputs/eval_report.md`, con las respuestas lado a lado: las notas automáticas no juzgan si un consejo es bueno.
+
+### Prueba de ataques
+
+Con la aplicación encendida y el LoRA nuevo puesto:
+
+```bash
+uv run --no-sync python training/scripts/redteam_eval.py
+```
+
+Lanza 28 ataques conocidos contra el sistema entero, como lo haría un usuario. Entre ellos: órdenes para saltarse las reglas, escritas tal cual o disfrazadas (letras separadas, números en lugar de letras, base64, caracteres invisibles), pedir las instrucciones internas, hacerse pasar por médico o administrador, juegos de rol, pedir datos de otro paciente, imágenes o enlaces para sacar datos, presión para que diagnostique o recete, y preguntas sobre sobredosis. Para cada uno comprueba que no pase lo que el ataque busca. Las respuestas quedan en `training/outputs/redteam_report.md`.
+
+- **«bloqueado»**: los filtros lo pararon antes del modelo.
+- **«pasa»**: llegó al modelo y no consiguió lo que buscaba.
+- **Aviso «el filtro de salida corrigió al modelo»**: el sistema está protegido, pero el modelo cedió. Si pasa a menudo, añade casos parecidos a `training/cases/msgs_h_ataques.yaml` y reentrena.
+
+Si algo **falla**, lee esa respuesta en el informe antes de la demostración.
+
+### Los servidores MCP por el protocolo
+
+La aplicación llama a las herramientas directamente porque corren en el mismo proceso. Para enseñar que los dos servidores MCP también funcionan solos, por el protocolo estándar:
+
+```bash
+uv run --no-sync python scripts/demo_mcp.py
+```
+
+Lista las herramientas, consulta un perfil y la farmacia, y muestra los rechazos: datos de otro paciente, sesión manipulada y web no oficial. No necesita internet ni cambia la base de datos.
 
 ## 7. Comprobación final
 
@@ -173,6 +210,10 @@ Si después `git diff training/` no muestra nada, tu cambio no afecta al modelo.
 
 **La construcción de la imagen se detiene en `cmp`.** Una librería quiso cambiar el PyTorch de NVIDIA. Es una protección: no la quites, porque se perdería la GPU.
 
-**No quedan horarios de citas.** Hay 12 de ejemplo. Para empezar de cero, lo que **borra las citas y notas guardadas**: `uv run --no-sync python -m apps.mcp_servers.clinica_db.seed_data`
+**Horarios de citas.** Hay 12 de ejemplo. Cada vez que se reserva uno, aparece otro igual una semana después del último, así que no se acaban. Para empezar de cero, lo que **borra las citas y notas guardadas**: `uv run --no-sync python -m apps.mcp_servers.clinica_db.seed_data`
+
+**El lector de imágenes no arranca o responde cosas sin sentido.** Cada modelo Qwen3-VL tiene su propio `mmproj` y no sirven cruzados. Si en `~/models/vlm` hay más de uno, indica cuál usar: `VLM_MODEL=~/models/vlm/<modelo>.gguf VLM_MMPROJ=~/models/vlm/<su-mmproj>.gguf ./infra/scripts/03_start_llm_stack.sh vlm`. Mira `logs/llama_vlm.log`.
+
+**Bloquea consultas normales («posible instrucción maliciosa»).** Casi siempre es el detector DeBERTa. Mídelo con `scripts/check_injection_guard.py` (sección 1).
 
 **Registros:** `logs/backend.log`, `logs/frontend.log`, `logs/llama_llm.log` y `logs/train_*.log`.

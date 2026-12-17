@@ -62,7 +62,12 @@ class AuditChainLogger:
                     last_line = stripped
         if not last_line:
             return 0, GENESIS_HASH
-        last_obj = json.loads(last_line)
+        try:
+            last_obj = json.loads(last_line)
+        except json.JSONDecodeError:
+            # Línea rota (un corte de luz, o alguien la editó): antes cada consulta fallaba desde ese
+            # momento. Se sigue escribiendo y la verificación seguirá señalando esa línea.
+            return count, hashlib.sha256(last_line.encode("utf-8")).hexdigest()
         return count, str(last_obj.get("entry_hash", GENESIS_HASH))
 
     def log_event(
@@ -119,7 +124,13 @@ class AuditChainLogger:
             if line.strip()
         ]
         selected = lines[-max(1, min(limit, 500)) :]
-        return [json.loads(item) for item in reversed(selected)]
+        entries = []
+        for item in reversed(selected):
+            try:
+                entries.append(json.loads(item))
+            except json.JSONDecodeError:
+                continue  # La verificación de la cadena ya avisa de la línea dañada
+        return entries
 
     def verify_chain(self) -> dict[str, Any]:
         """Verifica la integridad criptográfica SHA-256 de toda la bitácora."""

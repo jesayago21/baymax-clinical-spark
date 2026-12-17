@@ -233,6 +233,7 @@ def health_check() -> dict[str, Any]:
         },
         "lora": _loaded_lora(llm_root),
         "rag_mode": "hibrido" if orchestrator.semantic_triage else "solo_lexico",
+        "injection_guard": orchestrator.injection_engine,
         "websearch_enabled": os.getenv("WEBSEARCH_ENABLED", "false").strip().lower() == "true",
         "audit_chain": orchestrator.audit.verify_chain(),
     }

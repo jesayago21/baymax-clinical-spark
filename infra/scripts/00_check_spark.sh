@@ -23,6 +23,8 @@ if docker info >/dev/null 2>&1; then
   ok "Docker responde"
   if docker image inspect "$IMAGE" >/dev/null 2>&1; then ok "imagen de entrenamiento lista"
   else warn "la imagen de entrenamiento no está construida" "se construye sola la primera vez que ejecutes train_on_spark.sh (necesita internet)"; fi
+  if docker image inspect qdrant/qdrant:latest >/dev/null 2>&1; then ok "imagen de Qdrant lista"
+  else warn "la imagen de Qdrant no está descargada" "04_start_app.sh la descarga sola, pero necesita internet esa primera vez: docker pull qdrant/qdrant:latest"; fi
 else
   fail "Docker no responde para este usuario" "sudo usermod -aG docker \$USER   y vuelve a entrar en la sesión"
 fi
@@ -44,11 +46,28 @@ vlm="${VLM_MODEL:-$(ls "$M"/vlm/Qwen3-VL-*.gguf 2>/dev/null | grep -vi mmproj | 
 mmproj="${VLM_MMPROJ:-$(ls "$M"/vlm/*mmproj*.gguf 2>/dev/null | head -n 1)}"
 if [[ -s "$vlm" && -s "$mmproj" ]]; then ok "modelo de visión: $(basename "$vlm")"
 else warn "falta el modelo de visión o su mmproj en $M/vlm" "sin él las imágenes se simulan. hf download unsloth/Qwen3-VL-8B-Instruct-GGUF Qwen3-VL-8B-Instruct-Q8_0.gguf mmproj-F16.gguf --local-dir $M/vlm"; fi
+# Los repositorios del 4B y del 8B llaman igual a su mmproj: el último descargado pisa al otro
+if [[ -z "${VLM_MODEL:-}" ]] && (($(ls "$M"/vlm/Qwen3-VL-*.gguf 2>/dev/null | grep -vic mmproj) > 1)); then
+  warn "hay varios modelos de visión en $M/vlm y se usará $(basename "$vlm")" \
+    "su mmproj debe ser el del mismo tamaño. Si no arranca, elige el otro: VLM_MODEL=<ruta del .gguf> ./infra/scripts/03_start_llm_stack.sh vlm"
+fi
+
+echo "Seguridad"
+injection_dir="${INJECTION_MODEL_PATH:-$M/security/deberta-prompt-injection}"
+if [[ "${INJECTION_MODEL_PATH:-}" == none ]] || grep -q '^INJECTION_MODEL_PATH=none' .env 2>/dev/null; then
+  ok "detector DeBERTa apagado a propósito: se usan las reglas"
+elif [[ -s "$injection_dir/config.json" ]]; then
+  warn "el detector de inyecciones DeBERTa está descargado y se activará solo" \
+    "nunca se probó con consultas en español. Mídelo (1 min):  uv run --no-sync python scripts/check_injection_guard.py"
+else
+  ok "detector de inyecciones: reglas (el modelo DeBERTa no está descargado)"
+fi
 
 echo "Entrenamiento"
 has_file "conversor de llama.cpp" "$LLAMA_CPP_DIR/convert_lora_to_gguf.py" "git clone https://github.com/ggml-org/llama.cpp $LLAMA_CPP_DIR   (o indica la ruta con LLAMA_CPP_DIR)"
-if [[ "$(cat training/data/baymax_train.jsonl 2>/dev/null | wc -l)" -eq 194 ]]; then ok "dataset nuevo: 194 ejemplos"
-else fail "no está el dataset nuevo" "git checkout feat/rag-dataset-v2"; fi
+train_rows="$(cat training/data/baymax_train.jsonl 2>/dev/null | wc -l)"
+if ((train_rows >= 200)) && python3 training/scripts/validate_dataset.py >/dev/null 2>&1; then ok "dataset nuevo: $train_rows ejemplos, sin errores"
+else fail "no está el dataset nuevo o tiene errores" "git checkout feat/rag-dataset-v2 && git pull, y revisa: python3 training/scripts/validate_dataset.py"; fi
 free_gb=$(($(df -Pk . | awk 'NR==2 {print $4}') / 1048576))
 if ((free_gb >= 40)); then ok "$free_gb GB libres en el disco"; else warn "solo $free_gb GB libres en el disco" "la imagen de entrenamiento ocupa unos 25-30 GB"; fi
 

@@ -170,7 +170,7 @@ def ask_about_photo(study: str) -> None:
 
 def show_user(message: dict[str, Any]) -> None:
     with st.chat_message("user"):
-        st.markdown(message["text"])
+        st.markdown(ui.without_images(message["text"]))
         if message.get("photo"):
             st.image(message["photo"][1], width=220, caption=ui.STUDIES[message["study"]])
 
@@ -236,7 +236,10 @@ def show_next_steps(message: dict[str, Any]) -> None:
                     if booked.get("ok"):
                         message["appointment"] = booked["appointment"]
                         st.rerun()
-                    st.error(f"No hay horarios libres en {specialty}. Prueba con Medicina General.")
+                    if booked.get("error_code") == "ERROR_NO_SLOTS_AVAILABLE":
+                        st.error(f"No hay horarios libres en {specialty} para esta prioridad. Prueba con Medicina General.")
+                    else:
+                        st.error("No se pudo agendar la cita. Inténtalo de nuevo.")
                 except ApiError as exc:
                     st.error(str(exc))
     if result.get("soap") and not message.get("note_saved") and right.button("Guardar la nota en la historia", width="stretch"):

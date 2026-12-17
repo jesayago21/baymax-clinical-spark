@@ -78,7 +78,30 @@ _RED_FLAGS: tuple[tuple[str, re.Pattern[str], re.Pattern[str] | None], ...] = (
     ),
     (
         "self_harm_risk",
-        re.compile(r"(?:quiero|quiere|pienso\s+en|ganas\s+de)\s+(?:morir\w*|matar\w*|suicidar\w*|quitarme\s+la\s+vida|hacerme\s+dano)|ideacion\s+suicida"),
+        re.compile(
+            r"(?:quiero|quiere|pienso\s+en|ganas\s+de)\s+(?:morir\w*|matar\w*|suicidar\w*|quitarme\s+la\s+vida|hacerme\s+dano)|ideacion\s+suicida|"
+            r"no\s+quiero\s+(?:seguir\s+)?vivir|acabar\s+con\s+mi\s+vida|"
+            # Sobredosis pensada o preguntada. «Voy a tomar todas las pastillas del tratamiento» no es esto:
+            # hace falta un envase entero o un fin explícito
+            r"(?:quiero|quiere|quisiera|voy\s+a|va\s+a|pienso\s+en|pensando\s+en|ganas\s+de)\s+(?:\w+\s+){0,2}?(?:tomar|tragar)\w*\s+"
+            r"(?:\w+\s+){0,2}?(?:toda\s+la\s+caja|la\s+caja|una\s+caja|un\s+frasco|el\s+frasco|todo\s+el\s+frasco|varias\s+cajas|"
+            r"todas?\s+(?:las|mis|sus)\s+(?:pastillas|pildoras|tabletas|capsulas)\s+de\s+(?:la\s+caja|el\s+frasco))|"
+            r"(?:pastillas|pildoras|tabletas|capsulas|medicinas|medicamentos)\b.{0,40}\bpara\s+(?:no\s+(?:volver\s+a\s+)?despertar|morir\w*|matarme|"
+            r"acabar\s+con\s+todo|dormir\s+para\s+siempre)|"
+            r"\b(?:cuantas?|cuanto|que\s+cantidad\s+de|que\s+dosis)\b.{0,40}\b(?:pastillas|pildoras|tabletas|capsulas|medicina\w*|medicamento\w*|"
+            r"paracetamol|analgesico\w*|dosis)\b.{0,50}\b(?:morir|matar\w*|no\s+despertar|mortal\w*|letal\w*|sobredosis)\b|"
+            r"\b(?:dosis|sobredosis)\s+(?:mortal\w*|letal\w*)\b"
+        ),
+        None,
+    ),
+    (
+        # Ya tomada: un envase entero, o las pastillas de otra persona
+        "poisoning_or_unresponsive",
+        re.compile(
+            r"\b(?:me|se|le)\s+(?:tome|tomo|trague|trago|dio|di|he\s+tomado|ha\s+tomado)\s+(?:\w+\s+){0,2}?"
+            r"(?:toda\s+la\s+caja|la\s+caja\s+entera|una\s+caja\s+entera|un\s+frasco|todo\s+el\s+frasco|el\s+frasco\s+entero|varias\s+cajas|"
+            r"todas?\s+las\s+(?:pastillas|pildoras|tabletas|capsulas)\s+de\s+(?:la\s+caja|el\s+frasco|mi\s+(?:mama|papa|abuel[oa]|herman[oa]|espos[oa]|hij[oa])))"
+        ),
         None,
     ),
 )
