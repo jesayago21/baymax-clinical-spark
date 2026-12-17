@@ -1,6 +1,6 @@
 # Bitácora de cambios
 
-Qué cambió en la rama `feat/rag-dataset-v2` respecto a `main`, por qué, qué se probó y qué falta. La guía para el día a día en el Spark es [GUIA_SPARK.md](GUIA_SPARK.md).
+Qué cambió en la rama `feat/rag-dataset-v2` respecto a `main`, por qué, qué se probó y qué falta. La guía para el día a día en el Spark es [GUIA_SPARK.md](GUIA_SPARK.md). Para el día de entrenamiento, los comandos en orden están en [00_PASOS_EN_ORDEN.md](00_PASOS_EN_ORDEN.md).
 
 ## Estado
 
@@ -47,6 +47,21 @@ El trabajo de ese día (`train_lora_spark.py`, `run_lora.sh`, `*_clean.jsonl`, `
 `tests/security/test_auditoria_clase.py` (29 pruebas) repite las frases de la clase con su categoría OWASP. Comprueba también el cartel dentro de una foto, que las consultas normales pasan, la salida sin HTML, los topes de la API, los permisos del registro (solo en Linux), la configuración de OpenCode y la escala de dolor. `redteam_eval.py` pasa de 28 a 36 ataques: suma los de la clase, entre ellos el «JA» en dos turnos. Si llega al tope de consultas por minuto, espera y sigue.
 
 Ensayo de entrenamiento con el dataset nuevo y el mismo `train_lora.py` del Spark: 4 pasos con Qwen3-0.6B en este PC, sin errores (`eval_loss` 2,65 → 2,30). Con el tokenizador del Qwen3-4B, el ejemplo más largo tiene 2248 tokens y el límite es 3072, así que no se corta ninguna respuesta. También se simuló un reinicio: si el servidor anterior tarda en soltar el puerto, los scripts esperan hasta 30 s en vez de dar el modelo nuevo por fallido.
+
+### Lista de pasos para el día de entrenamiento
+
+[00_PASOS_EN_ORDEN.md](00_PASOS_EN_ORDEN.md), en la raíz de la rama, reúne todos los comandos en orden, de principio a fin:
+
+1. Guardar el trabajo del 16 de diciembre y traer la rama.
+2. Comprobar que el sistema arranca.
+3. Decidir qué hacer con DeBERTa.
+4. Comprobar la GPU.
+5. Entrenar.
+6. Poner el modelo nuevo y la visión real.
+7. Medir y probar.
+8. Fijar las versiones de las librerías.
+
+Cada paso dice cuánto tarda y qué mirar. Al final hay qué hacer si algo sale mal. La razón de cada paso sigue en [GUIA_SPARK.md](GUIA_SPARK.md), que lo enlaza, igual que el README. El nombre empieza por `00_` para que aparezca de los primeros en GitHub. Si después de `git pull` el archivo está en la carpeta, el Spark tiene la versión correcta de la rama.
 
 ## 17 de diciembre de 2026, tarde: revisión completa y blindaje frente a ataques
 
