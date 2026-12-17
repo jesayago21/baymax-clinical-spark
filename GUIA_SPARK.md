@@ -114,6 +114,9 @@ nvidia-smi --query-gpu=clocks.sm,power.draw,utilization.gpu,temperature.gpu --fo
 | `eval_loss` sube desde la primera época | Repite con `--lr 1e-4` |
 | `eval_loss` sigue bajando al terminar | Repite con `--epochs 4` |
 | «archivos de otro usuario» o `Permission denied` | `sudo chown -R "$USER": training/outputs logs`: un entrenamiento anterior corrió como root |
+| `--speed-test` calcula bastante más de 75 min | Otros modelos en la GPU (`nvidia-smi`) o bajo consumo: ver la sección 2 |
+| Va a velocidad normal, pero no hay tiempo | `--epochs 2`: unos 45 min |
+| Hay que cortarlo a medias | Ctrl+C. Las copias de cada media época sirven: `ADAPTER_DIR=training/outputs/baymax-lora/checkpoint-N ./infra/scripts/05_swap_lora.sh`. Cuál es la mejor lo dice `best_model_checkpoint` en su `trainer_state.json` |
 
 ## 4. Poner en uso el modelo nuevo
 
