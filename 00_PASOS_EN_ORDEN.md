@@ -113,7 +113,7 @@ uv run --no-sync python training/scripts/redteam_eval.py
 uv run --no-sync python scripts/demo_mcp.py
 ```
 
-- `eval_lora.py` compara el modelo base con el entrenado. Lee `training/outputs/eval_report.md`.
+- `eval_lora.py` compara el modelo base con el entrenado. Lee `training/outputs/eval_report.md`. Para probar el LoRA a menos intensidad, sin reentrenar: `eval_lora.py --scales 0.5 0.7 1` (unos 4 minutos por valor, sin usar la interfaz mientras tanto). Si un valor mejora, ponlo en `.env` como `LORA_SCALE=0.7` y reinicia con `./infra/scripts/03_start_llm_stack.sh llm`.
 - `redteam_eval.py` lanza 39 ataques contra el sistema entero. Lee `training/outputs/redteam_report.md`.
 - `demo_mcp.py` muestra los servidores MCP funcionando por el protocolo.
 

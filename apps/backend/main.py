@@ -118,7 +118,10 @@ def _loaded_lora(llm_root: str) -> str | None:
             active = [a for a in json.loads(resp.read().decode("utf-8")) if a.get("scale", 0) > 0]
     except Exception:  # noqa: BLE001
         return None
-    return Path(active[0]["path"]).name if active else None
+    if not active:
+        return None
+    name, scale = Path(active[0]["path"]).name, float(active[0]["scale"])
+    return name if scale == 1 else f"{name} (intensidad {scale:g})"
 
 
 @app.post("/auth/session")

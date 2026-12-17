@@ -154,6 +154,14 @@ uv run --no-sync python training/scripts/eval_lora.py
 
 Compara el modelo base y el LoRA con 21 casos que no vio al entrenar. Lee también `training/outputs/eval_report.md`, con las respuestas lado a lado: las notas automáticas no juzgan si un consejo es bueno.
 
+El LoRA se puede aplicar a menos intensidad sin reentrenar: 0 es el modelo original y 1 el LoRA completo. Con intensidades intermedias, el modelo conserva algo de lo aprendido y algo del original, que citaba más. Para medir varias:
+
+```bash
+uv run --no-sync python training/scripts/eval_lora.py --scales 0.5 0.7 1 --skip-base
+```
+
+Cada valor tarda unos 4 minutos. Mientras mide, el servidor contesta con la intensidad que está probando, también a la interfaz, así que no la uses; al terminar la deja como estaba. Para quedarte con un valor, ponlo en `.env` (`LORA_SCALE=0.7`) y reinicia el modelo con `./infra/scripts/03_start_llm_stack.sh llm`. En **Estado del sistema** se verá «baymax-lora.gguf (intensidad 0.7)».
+
 ### Prueba de ataques
 
 Con la aplicación encendida y el LoRA nuevo puesto:

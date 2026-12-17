@@ -78,6 +78,21 @@ def sources_line(used: list[dict[str, str]]) -> str:
     return "Fuentes: " + " · ".join(items)
 
 
+def consulted_line(citations: list[dict[str, Any]]) -> str | None:
+    """Si la respuesta no cita, qué documentos recibió Baymax para contestar.
+
+    No dice que cada frase salga de ahí, solo qué se consultó. El modelo entrenado cita menos que el
+    original (eval_lora.py en el Spark, 17 de diciembre), y sin esto la persona no vería ninguna fuente.
+    """
+    seen: list[dict[str, str]] = []
+    for c in citations:
+        name = c["citation"].strip("[] ").removeprefix("Fuente:").strip()
+        if name and name.lower() not in [s["name"].lower() for s in seen]:
+            seen.append({"name": name, "url": c.get("url") or ""})
+    items = [f"[{s['name']}]({s['url']})" if s["url"] else s["name"] for s in seen[:4]]
+    return "Baymax consultó: " + " · ".join(items) if items else None
+
+
 def without_images(text: str) -> str:
     """El navegador descargaría una imagen escrita en markdown: ni el mensaje propio puede sacar datos."""
     return re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)

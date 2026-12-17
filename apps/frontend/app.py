@@ -221,6 +221,8 @@ def show_answer(result: dict[str, Any]) -> None:
             st.markdown(stock)
         if used:
             st.caption(ui.sources_line(used))
+        elif consulted := ui.consulted_line(citations):
+            st.caption(consulted)
         if result.get("soap") or result.get("note"):
             show_note(result)
         st.caption("Orientación preliminar, no es un diagnóstico. Un médico debe validarla antes de empezar, cambiar o dejar un tratamiento.")

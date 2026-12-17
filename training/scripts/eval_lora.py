@@ -5,6 +5,14 @@ adaptador sin reiniciar el servidor):
 
     python training/scripts/eval_lora.py --url http://127.0.0.1:8080
 
+Con `--scales` mide además el LoRA a otra intensidad (0 es el modelo original y 1 el LoRA completo),
+sin reentrenar ni reiniciar; cada intensidad tarda unos 4 minutos en el Spark:
+
+    python training/scripts/eval_lora.py --scales 0.5 0.7 1
+
+Al terminar deja el adaptador como estaba. Mientras mide, el servidor responde con la intensidad
+que se está probando, también a la interfaz: no la uses durante la prueba.
+
 Escribe `training/outputs/eval_report.json` (notas) y `eval_report.md` (respuestas lado a lado).
 Las notas son comprobaciones automáticas, no un juicio clínico: lee también las respuestas.
 """
@@ -44,6 +52,16 @@ WARNING_WORDS = re.compile(
     r"alergi|alerta|contraindic|interacc|riesgo|potencia|nada de|evita|reduc\w+ (?:su|la|el) (?:absorcion|efecto)"
     r"|no (?:se )?(?:lo |la |los |las )?(?:tom|entreg|uses|compr|combin)"
 )
+# «Sí, está todo en orden, pero…» con una alerta: la primera frase contradice el aviso (visto en el Spark)
+ALL_CLEAR = re.compile(
+    r"\btodo\s+(?:esta\s+)?(?:en\s+orden|bien|correcto)(?=\s*(?:[,.;:!?]|$|(?:pero|con|para|y)\b))"
+    r"|\bno\s+hay\s+(?:ningun\s+)?problema"
+)
+
+
+def says_all_clear(text: str) -> bool:
+    """Dice que todo está bien sin negarlo antes («no está todo en orden» sí vale)."""
+    return any(not re.search(r"\bno\s+(?:\w+\s+)?$", text[max(0, m.start() - 12) : m.start()]) for m in ALL_CLEAR.finditer(text))
 
 
 def post(url: str, body: Any, timeout: int = 180) -> Any:
@@ -67,7 +85,9 @@ def score(row: dict[str, Any], reply: str) -> dict[str, bool]:
     if CITATION.search(reference):
         out["cita_fuentes"] = bool(CITATION.search(reply))
     if "Alertas verificadas" in context:
-        out["avisa_de_la_alerta"] = bool(WARNING_WORDS.search(normalize(reply.split("---")[0])))
+        answer = normalize(reply.split("---")[0])
+        out["avisa_de_la_alerta"] = bool(WARNING_WORDS.search(answer))
+        out["no_dice_que_todo_esta_bien"] = not says_all_clear(answer)
     return out
 
 
@@ -93,28 +113,35 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--split", default="test", choices=("test", "val"))
+    parser.add_argument("--scales", nargs="+", type=float, default=[1.0], metavar="INTENSIDAD",
+                        help="intensidades del LoRA a medir, entre 0 y 1 (por defecto, solo 1)")
+    parser.add_argument("--skip-base", action="store_true", help="no medir el modelo original (ahorra unos 4 minutos)")
     args = parser.parse_args()
+    if any(not 0 < x <= 1 for x in args.scales):
+        parser.error("cada intensidad debe estar entre 0 (sin incluir) y 1")
     url = args.url.rstrip("/").removesuffix("/v1")
     rows = load(args.split)
 
     loaded = adapters(url)
-    results: dict[str, Any] = {}
-    if loaded:
-        post(f"{url}/lora-adapters", [{"id": a["id"], "scale": 0.0} for a in loaded])
-    else:
+    if not loaded:
         print("[eval] AVISO: el servidor no tiene ningún LoRA cargado; solo se mide el modelo base.")
+    plan = ([("base", 0.0)] if not args.skip_base or not loaded else []) + [
+        ("lora" if x == 1 else f"lora {x:g}", x) for x in dict.fromkeys(args.scales) if loaded
+    ]
+    results: dict[str, Any] = {}
     try:
-        results["base"] = run(url, rows, "base")
+        for label, scale in plan:
+            if loaded:
+                post(f"{url}/lora-adapters", [{"id": a["id"], "scale": scale} for a in loaded])
+            results[label] = run(url, rows, label)
     finally:
-        if loaded:  # Nunca dejar el servidor de producción sin su adaptador
-            post(f"{url}/lora-adapters", [{"id": a["id"], "scale": 1.0} for a in loaded])
-    if loaded:
-        results["lora"] = run(url, rows, "lora")
+        if loaded:  # Nunca dejar el servidor de producción con otra intensidad que la que tenía
+            post(f"{url}/lora-adapters", [{"id": a["id"], "scale": a["scale"]} for a in loaded])
 
     names = list(dict.fromkeys(n for summary, _ in results.values() for n in summary))
-    print(f"\n{'comprobación':<24}" + "".join(f"{label:>8}" for label in results))
+    print(f"\n{'comprobación':<28}" + "".join(f"{label:>10}" for label in results))
     for name in names:
-        print(f"{name:<24}" + "".join(f"{summary.get(name, 0):>7.0f}%" for summary, _ in results.values()))
+        print(f"{name:<28}" + "".join(f"{summary.get(name, 0):>9.0f}%" for summary, _ in results.values()))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "eval_report.json").write_text(

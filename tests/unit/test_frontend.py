@@ -72,6 +72,24 @@ def test_las_citas_se_numeran_y_las_inventadas_se_senalan() -> None:
     assert [u["name"] for u in used] == ["Ficha técnica Ibuprofeno (CIMA), secc. 4.3"]
 
 
+def test_si_la_respuesta_no_cita_se_dice_que_se_consulto() -> None:
+    citations = [*RESULT["rag"]["citations"], {"citation": CITA}, {"citation": "[Fuente: MedlinePlus: Dolor de cabeza, secc. 2]"}]
+    line = ui.consulted_line(citations)
+    assert line == (
+        "Baymax consultó: [Ficha técnica Ibuprofeno (CIMA), secc. 4.3](https://cima.aemps.es/x) · MedlinePlus: Dolor de cabeza, secc. 2"
+    )
+    assert ui.consulted_line([]) is None
+
+
+def test_la_respuesta_sin_citas_muestra_lo_consultado(app) -> None:
+    app.answers["/chat"] = lambda _b: {**RESULT, "answer": "No lo tomes. Consulta hoy."}
+    _as(app, "patient")
+    _button(app, "Preguntar por un medicamento").click().run()
+    assert not app.exception
+    assert any(c.value.startswith("Baymax consultó: [Ficha técnica Ibuprofeno") for c in app.caption)
+    assert not any(c.value.startswith("Fuentes:") for c in app.caption)
+
+
 def test_ficha_sin_abreviaturas() -> None:
     assert ui.plain_clinical(["losartan 50 mg VO c/24h"]) == "losartán 50 mg por boca cada 24 horas"
     assert ui.plain_clinical(["atorvastatina 20 mg VO noche"]) == "atorvastatina 20 mg por boca por la noche"

@@ -4,6 +4,7 @@
 #   ./infra/scripts/03_start_llm_stack.sh          # los dos
 #   ./infra/scripts/03_start_llm_stack.sh llm      # solo el de lenguaje (lo usa 05_swap_lora.sh)
 #   LORA_ADAPTER=none ./infra/scripts/03_start_llm_stack.sh llm    # modelo base, sin LoRA
+#   LORA_SCALE=0.7 en .env: el LoRA a esa intensidad (1 = completo). La mide eval_lora.py --scales
 #   ./infra/scripts/03_start_llm_stack.sh base     # además, el modelo base en :8082 para OpenCode con las herramientas MCP
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -13,6 +14,10 @@ WHAT="${1:-all}"
 LLM_MODEL="${LLM_MODEL:-$HOME/models/llm/Qwen3-4B-Instruct-2507-Q8_0.gguf}"
 LORA_ADAPTER="${LORA_ADAPTER:-$HOME/models/llm/baymax-lora.gguf}"
 LLM_PORT="${LLM_PORT:-8080}"
+if [[ -z "${LORA_SCALE:-}" && -f .env ]]; then LORA_SCALE="$(sed -n 's/^LORA_SCALE=//p' .env | tr -d '\r ' | tail -n 1)"; fi
+LORA_SCALE="${LORA_SCALE:-1}"
+[[ "$LORA_SCALE" =~ ^(0?\.[0-9]+|1(\.0*)?)$ && ! "$LORA_SCALE" =~ ^0?\.0*$ ]] \
+  || { echo "[ERROR] LORA_SCALE=$LORA_SCALE: debe ser un número mayor que 0 y hasta 1, por ejemplo 0.7"; exit 1; }
 # Sirve cualquier Qwen3-VL descargado (4B u 8B); si hay varios, el mayor
 VLM_MODEL="${VLM_MODEL:-$(ls "$HOME"/models/vlm/Qwen3-VL-*.gguf 2>/dev/null | grep -vi mmproj | tail -n 1 || true)}"
 VLM_MMPROJ="${VLM_MMPROJ:-$(ls "$HOME"/models/vlm/*mmproj*.gguf 2>/dev/null | head -n 1 || true)}"
@@ -54,14 +59,23 @@ if [[ "$WHAT" == all || "$WHAT" == llm ]]; then
   [[ -f "$LLM_MODEL" ]] || { echo "[ERROR] No está el modelo $LLM_MODEL"; exit 1; }
   cmd=(llama-server -m "$LLM_MODEL" --alias baymax-4b --host 127.0.0.1 --port "$LLM_PORT"
        -ngl 99 -c 16384 --jinja -fa on --cache-type-k q8_0 --cache-type-v q8_0)
+  lora_on=no
   if [[ "$LORA_ADAPTER" != none && -f "$LORA_ADAPTER" ]]; then
     cmd+=(--lora "$LORA_ADAPTER")
+    lora_on=yes
     echo "[infra] LoRA: $LORA_ADAPTER"
   else
     echo "[infra] AVISO: sin LoRA (no existe $LORA_ADAPTER); se sirve el modelo base."
   fi
   start llm-baymax logs/llama_llm.log "$LLM_PORT" "${cmd[@]}"
   wait_health "Modelo de lenguaje" "$LLM_PORT" logs/llama_llm.log llm-baymax
+  # La intensidad se fija con la misma llamada que usa eval_lora.py, que funciona en cualquier versión de llama.cpp
+  if [[ "$lora_on" == yes && ! "$LORA_SCALE" =~ ^1(\.0*)?$ ]]; then
+    curl -sf "http://127.0.0.1:$LLM_PORT/lora-adapters" -H 'Content-Type: application/json' \
+      -d "[{\"id\": 0, \"scale\": $LORA_SCALE}]" >/dev/null \
+      || { echo "[ERROR] No se pudo poner el LoRA a la intensidad $LORA_SCALE"; exit 1; }
+    echo "[infra] LoRA a intensidad $LORA_SCALE (LORA_SCALE en .env; 1 = completo)"
+  fi
 fi
 
 if [[ "$WHAT" == all || "$WHAT" == vlm ]]; then
