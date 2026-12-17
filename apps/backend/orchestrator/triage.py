@@ -59,7 +59,12 @@ _RED_FLAGS: tuple[tuple[str, re.Pattern[str], re.Pattern[str] | None], ...] = (
         "anaphylaxis",
         re.compile(
             r"hincha\w*\b.{0,25}\b(?:labios?|lengua|garganta)|(?:labios?|lengua|garganta)\b.{0,20}\bhincha\w*|anafilaxia|"
-            r"cierra\s+la\s+garganta|garganta\s+se\s+(?:me\s+|le\s+)?cierra"
+            r"cierra\s+la\s+garganta|garganta\s+se\s+(?:me\s+|le\s+)?cierra|"
+            r"inflam\w*\b.{0,15}\b(?:labios?|lengua)|(?:labios?|lengua)\b.{0,12}\binflam\w*|"
+            # Una garganta inflamada es corriente; si empezó tras comer, un fármaco o una picadura, no
+            r"inflam\w*\b.{0,15}\b(?:boca|cara)\b.{0,20}\bcon\s+(?:el|la|los|las|un|una)\b|"
+            r"\b(?:comi|comio|tome|tomo|pusieron|puso|inyect\w+|pico|picaron)\b.{0,60}\b(?:(?:me|le)\s+(?:esta\s+)?inflam\w+\b.{0,15}"
+            r"\b(?:boca|cara|garganta)|ahora\s+(?:me|le)\s+cuesta\s+(?:mucho\s+)?(?:tragar|respirar))"
         ),
         None,
     ),
@@ -198,6 +203,16 @@ _CONTEXT_RULES: tuple[tuple[str, re.Pattern[str], Priority, str], ...] = (
 _ANY_PATIENT_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"confundid[oa]|confusion|desorientad[oa]"), "confusión reciente"),
     (re.compile(r"(?:dolor|duele)\b.{0,60}\babajo\s+a\s+la\s+derecha|fosa\s+iliaca\s+derecha"), "dolor abdominal localizado abajo a la derecha"),
+    (
+        # Una torsión testicular se resuelve en horas. Las palabras coloquiales solo cuentan junto al síntoma:
+        # "me salió una bola en el cuello" o "me cae mal el huevo" no son esto.
+        re.compile(
+            r"(?:dol\w+|duel\w*|hinch\w*|inflam\w*|golpe\w*)\b.{0,30}\b(?:testicul\w+|escroto)|"
+            r"(?:testicul\w+|escroto)\b.{0,25}\b(?:duel\w*|dolor\w*|hinch\w*|inflam\w*)|"
+            r"duel\w*\s+(?:mucho\s+)?(?:la|el|las|los|una?|mis?)\s+(?:bolas?|huevos?)\b(?!\s+(?:en|de|del|que)\b)"
+        ),
+        "dolor o hinchazón testicular, que puede ser urgente",
+    ),
 )
 
 
@@ -282,7 +297,7 @@ def evaluate_triage(
             candidates.append(("ALTA", f"{altered} valores de laboratorio alterados"))
         elif altered == 1:
             candidates.append(("MEDIA", "1 valor de laboratorio alterado"))
-        elif values and len(values) == sum(i["flag"] == "NORMAL" for i in values.values()):
+        elif values and not lab_evaluation.get("unread") and len(values) == sum(i["flag"] == "NORMAL" for i in values.values()):
             candidates.append(("BAJA", "valores de laboratorio dentro de rango"))
 
     for alert in drug_alerts or []:

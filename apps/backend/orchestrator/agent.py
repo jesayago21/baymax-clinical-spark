@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from apps.backend.orchestrator.context import assemble_turn, build_safe_web_query, check_reply_drugs
-from apps.backend.orchestrator.prompting import BAYMAX_SYSTEM_PROMPT, build_user_content
+from apps.backend.orchestrator.prompting import BAYMAX_SYSTEM_PROMPT, build_user_content, split_soap
 from apps.backend.orchestrator.triage import SemanticRedFlagDetector
 from apps.backend.rag.retriever import ClinicalHybridRetriever
 from apps.backend.security.audit_logger import AuditChainLogger
@@ -87,6 +87,50 @@ class BaymaxClinicalOrchestrator:
         )
         # Memoria conversacional estrictamente particionada por (session_id, patient_id)
         self._session_memory: dict[tuple[str, str], list[dict[str, str]]] = {}
+        # Última consulta de cada sesión: permite guardar la nota o pedir cita después de leer la respuesta
+        self._last_turn: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def save_last_note(self, session_token: str) -> dict[str, Any]:
+        """Guarda como borrador la nota de la última consulta. El texto sale del servidor, no del cliente."""
+        claims = verify_session_token(session_token)
+        soap = self._last_turn.get((claims.session_id, claims.patient_id), {}).get("soap")
+        if not soap:
+            return {"ok": False, "error_code": "ERROR_NO_NOTE", "message": "La última consulta no tiene una nota para guardar."}
+        result = save_draft_soap_note_impl(session_token, soap_json=soap, db_path=self.db_path)
+        if result.get("ok"):
+            self.audit.log_event("SOAP_DRAFT_SAVED", {"role": claims.role}, patient_id=claims.patient_id, session_id=claims.session_id)
+        return result
+
+    def book_appointment(
+        self,
+        session_token: str,
+        specialty: str,
+        *,
+        priority: Literal["CRITICA", "ALTA", "MEDIA", "BAJA"] | None = None,
+        reason: str | None = None,
+    ) -> dict[str, Any]:
+        """Agenda con la prioridad calculada en la última consulta. Solo el personal puede indicar otra."""
+        claims = verify_session_token(session_token)
+        last = self._last_turn.get((claims.session_id, claims.patient_id), {})
+        if priority is None or claims.role == "patient":
+            priority = last.get("priority", "MEDIA")
+        motive = (reason or last.get("message") or "").strip()
+        result = schedule_priority_appointment_impl(
+            session_token,
+            specialty=specialty,
+            priority=priority,
+            reason_summary=motive if len(motive) >= 5 else "Consulta solicitada desde Baymax",
+            db_path=self.db_path,
+        )
+        if result.get("ok"):
+            booked = result["appointment"]
+            self.audit.log_event(
+                "APPOINTMENT_CREATED",
+                {"role": claims.role, "specialty": booked["specialty"], "triage_priority": booked["priority"]},
+                patient_id=claims.patient_id,
+                session_id=claims.session_id,
+            )
+        return result
 
     def _call_local_llm(self, messages: list[dict[str, str]]) -> tuple[str, bool]:
         """Invoca `llama-server :8080` y devuelve `(respuesta, llm_online)`."""
@@ -212,7 +256,9 @@ class BaymaxClinicalOrchestrator:
                     ),
                 }
 
-            ocr_scan = scan_text(v_out.raw_ocr_text, source="vision_ocr")
+            # También los campos: una orden oculta puede venir como si fuera el nombre de un medicamento
+            read = json.dumps(v_out.structured_data, ensure_ascii=False)
+            ocr_scan = scan_text(f"{v_out.raw_ocr_text}\n{read}", source="vision_ocr")
             if ocr_scan.blocked:
                 self.audit.log_event(
                     "INDIRECT_PROMPT_INJECTION_BLOCKED",
@@ -239,7 +285,7 @@ class BaymaxClinicalOrchestrator:
         # 5. Historial clínico del paciente (MCP aislado) + RAG Híbrido
         hist_res = get_patient_history_impl(
             session_token,
-            limit=3,
+            limit=20,
             requested_patient_id=target_pid,
             db_path=self.db_path,
         )
@@ -250,7 +296,8 @@ class BaymaxClinicalOrchestrator:
             previous_message=next((t["content"] for t in reversed(history_turns) if t["role"] == "user"), ""),
             role=claims.role,
             profile=profile,
-            history=hist_res.get("records", []),
+            # Un borrador del propio modelo no puede volver a entrar como si fuera una consulta médica
+            history=[r for r in hist_res.get("records", []) if r["validated_by_doctor"]],
             vision=vision_output,
             retriever=self.retriever,
             semantic=self.semantic_triage,
@@ -280,6 +327,11 @@ class BaymaxClinicalOrchestrator:
         ]
 
         raw_reply, llm_online = self._call_local_llm(messages)
+        if llm_online and rag_res.mode == "small_talk":
+            # Un saludo no lleva nota: los modelos pequeños repetían la de la consulta anterior
+            raw_reply = split_soap(raw_reply)[0] or (
+                "Aquí estoy. Cuéntame qué sientes, pregúntame por un medicamento o adjunta la foto de un examen."
+            )
         # Las alertas previas cubren lo que preguntó la persona; esto cubre lo que propone el modelo
         reply_alerts = [a.to_dict() for a in check_reply_drugs(raw_reply, turn)]
         if reply_alerts:
@@ -322,6 +374,10 @@ class BaymaxClinicalOrchestrator:
 
         # 9. Acciones MCP verificables opcionales (borrador SOAP y cita prioritaria)
         parsed_soap = parse_soap_sections(guarded.safe_text)
+        answer, note = split_soap(guarded.core_text)
+        self._last_turn[mem_key] = {
+            "soap": parsed_soap, "priority": turn.triage.effective_priority, "message": user_message[:250],
+        }
         saved_soap_res: dict[str, Any] | None = None
         if save_soap_draft and parsed_soap:
             saved_soap_res = save_draft_soap_note_impl(
@@ -372,6 +428,8 @@ class BaymaxClinicalOrchestrator:
             "blocked": False,
             "llm_online": llm_online,
             "reply": guarded.safe_text,
+            "answer": answer,  # `reply` sin la nota ni los avisos fijos, que la interfaz muestra aparte
+            "note": note,
             "soap": parsed_soap,
             "saved_soap_draft": saved_soap_res,
             "appointment": appointment_res,

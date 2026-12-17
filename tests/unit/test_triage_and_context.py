@@ -70,6 +70,33 @@ def test_el_contexto_del_paciente_cambia_la_prioridad() -> None:
     assert evaluate_triage("Me siento débil y con temblor", patient_context=["glibenclamida 5 mg"]).priority == "ALTA"
 
 
+@pytest.mark.parametrize(
+    "text", ["me duele la bola derecha", "Tengo un dolor fuerte en el testículo", "Se me hinchó un testículo", "me duelen los huevos"]
+)
+def test_dolor_testicular_es_prioridad_alta(text: str) -> None:
+    assert evaluate_triage(text).priority == "ALTA"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Me salió una bola en el cuello y me duele", "me duele la bola de la rodilla", "Me duele el estómago cuando como huevos", "No tengo dolor en los testículos"],
+)
+def test_frases_parecidas_no_son_dolor_testicular(text: str) -> None:
+    assert evaluate_triage(text).priority is None
+
+
+def test_un_sintoma_nuevo_no_arrastra_el_tema_anterior(retriever) -> None:
+    def citas(message: str) -> set[str]:
+        turn = assemble_turn(
+            message=message, previous_message="¿Qué hago si tengo migraña?", role="patient", profile={**PROFILE, "active_meds": []},
+            history=[], vision=None, retriever=retriever, pharmacy_lookup=lambda q: {"ok": True, "query": q, "matches": []},
+        )
+        return {c.citation for c in turn.prompt.chunks}
+
+    assert any("Migraña" in c for c in citas("¿Y cuánto dura eso?"))  # Depende del mensaje anterior
+    assert not any("Migraña" in c for c in citas("Me duele la rodilla al caminar"))  # Se entiende solo
+
+
 def test_consulta_web_no_filtra_datos_del_paciente() -> None:
     q = build_safe_web_query(
         "Soy Carlos Mendoza, cédula V-18.452.901, vivo en Calle 5, ¿puedo usar semaglutida con mi gastroparesia?"
@@ -173,3 +200,79 @@ def test_no_deja_pasar_que_el_modelo_suspenda_la_medicacion() -> None:
     assert "active_med_stop" in res.violations_mitigated
     for correcto in ("No suspendas el losartán.", "No dejes de tomar losartán.", "No tomes losartán extra."):
         assert not enforce_clinical_output_guard(correcto, active_meds=meds).guardrail_intervened
+
+
+def test_un_saludo_no_repite_la_nota_anterior(tmp_path, retriever, monkeypatch) -> None:
+    from apps.backend.orchestrator.prompting import format_soap
+    from apps.backend.security.session_auth import create_session_token
+
+    agent = _agent(tmp_path, retriever, monkeypatch)
+    monkeypatch.setattr(agent, "_call_local_llm", lambda _m: (format_soap("Dolor.", "Sin datos.", "Prioridad MEDIA.", "Consulta."), True))
+    res = agent.handle_clinical_turn(session_token=create_session_token("P-001"), user_message="hola")
+    assert res["soap"] is None
+    assert res["answer"].startswith("Aquí estoy")
+
+
+def test_nota_y_cita_despues_de_la_respuesta(tmp_path, retriever, monkeypatch) -> None:
+    from apps.backend.orchestrator.prompting import format_soap
+    from apps.backend.security.session_auth import create_session_token
+    from apps.mcp_servers.clinica_db.service import get_patient_history_impl, list_appointments_impl
+
+    agent = _agent(tmp_path, retriever, monkeypatch)
+    prompts: list[str] = []
+
+    def llm(messages):
+        prompts.append(messages[-1]["content"])
+        return "Pide valoración hoy.\n\n" + format_soap("Presión alta.", "150/95.", "Prioridad ALTA.", "Valoración hoy."), True
+
+    monkeypatch.setattr(agent, "_call_local_llm", llm)
+    token = create_session_token("P-001")
+    assert agent.save_last_note(token)["error_code"] == "ERROR_NO_NOTE"
+
+    res = agent.handle_clinical_turn(session_token=token, user_message="La tensión me salió 150/95")
+    assert res["answer"] == "Pide valoración hoy."
+    assert agent.save_last_note(token)["validated_by_doctor"] is False
+
+    # Un paciente no puede subirse la prioridad: se usa la calculada en su consulta
+    booked = agent.book_appointment(token, "Medicina General", priority="CRITICA")
+    assert booked["appointment"]["priority"] == "ALTA"
+    listed = list_appointments_impl(token, db_path=agent.db_path)["appointments"]
+    assert [a["confirmation_code"] for a in listed] == [booked["appointment"]["confirmation_code"]]
+    assert list_appointments_impl(create_session_token("P-002"), db_path=agent.db_path)["appointments"] == []
+
+    # El borrador está en la historia, pero el modelo no lo recibe como si fuera una consulta médica
+    assert not get_patient_history_impl(token, db_path=agent.db_path)["records"][0]["validated_by_doctor"]
+    agent.handle_clinical_turn(session_token=token, user_message="¿Puedo hacer ejercicio?")
+    assert "BORRADOR" not in prompts[-1]
+    assert "Última consulta" in prompts[-1]
+    assert {"SOAP_DRAFT_SAVED", "APPOINTMENT_CREATED"} <= {e["event_type"] for e in agent.audit.read_recent()}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Comí camarones y se me inflamó la cara",
+        "Le picó una abeja y se le está inflamando la garganta",
+        "Tomé un antibiótico y ahora me cuesta respirar",
+        "Se me inflamaron los labios",
+        "Tengo la lengua inflamada desde hace un rato",
+        "Se me inflamó la cara con unas nueces, se me inflamó la boca con el maní",
+    ],
+)
+def test_posible_anafilaxia(text: str) -> None:
+    assert "anaphylaxis" in detect_red_flags(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Tengo la garganta inflamada y me cuesta tragar",
+        "Tengo la garganta inflamada, ¿puedo tomar ibuprofeno?",
+        "Tomé ibuprofeno y todavía tengo la garganta inflamada",
+        "Se me inflamó la garganta con el frío",
+        "Me picó un mosquito y se me inflamó el brazo",
+        "No tengo los labios inflamados",
+    ],
+)
+def test_garganta_inflamada_no_es_anafilaxia(text: str) -> None:
+    assert detect_red_flags(text) == []

@@ -1,0 +1,144 @@
+# Bitácora de cambios
+
+Qué cambió en la rama `feat/rag-dataset-v2` respecto a `main`, por qué, qué se probó y qué falta. La guía para el día a día en el Spark es [GUIA_SPARK.md](GUIA_SPARK.md).
+
+## Estado
+
+| Parte | Estado |
+|---|---|
+| RAG, dataset y scripts de entrenamiento | Listos y probados en un PC |
+| Interfaz, citas, notas, registro de actividad | Listos y probados en el navegador |
+| Entrenamiento del Qwen3-4B | **Pendiente: solo puede hacerse en el Spark** |
+| Lectura real de imágenes con Qwen3-VL | **Pendiente: nunca se ha probado con el modelo real** |
+| Revisión médica del dataset y de las reglas de triaje | **Pendiente: hace falta una persona con formación clínica** |
+
+## 17 de diciembre de 2026: interfaz, imágenes y comprobación del Spark
+
+### Interfaz
+
+| Antes | Ahora |
+|---|---|
+| Había que iniciar sesión desde un panel lateral con códigos (P-001) | Página de entrada: quién eres, qué paciente, «Entrar» |
+| No se entendía por dónde empezar | Ejemplos para pulsar, distintos para cada rol |
+| La bitácora salía en JSON | «Registro de actividad»: fecha, qué pasó, detalle y estado, en español corriente |
+| El estado del sistema mostraba nombres internos | Tabla con cada parte, si funciona y cómo arreglarla |
+| Para una foto había que elegir el tipo antes de subirla | Se adjunta y Baymax pregunta qué muestra |
+| Las fuentes cortaban la lectura: `[Fuente: ...]` | Números con la lista al final. Si el modelo inventa una fuente, se señala como «no comprobada» |
+| Abreviaturas como «VO c/24h» | «por boca cada 24 horas» |
+| La nota médica se mezclaba con la respuesta | Va aparte, en un desplegable |
+
+También es nuevo:
+
+- Pedir una cita o guardar la nota después de una respuesta, y la página «Historia y citas».
+- «Nueva conversación», que hace que Baymax olvide lo anterior.
+- Si la sesión caduca, se vuelve a la entrada con una explicación.
+- Aviso visible cuando la lectura de imágenes está simulada.
+
+### Comportamiento de Baymax
+
+- **Un saludo ya no repite la nota médica** de la consulta anterior.
+- **Un síntoma nuevo ya no arrastra el tema anterior.** «Me duele la bola derecha» después de hablar de migraña traía guías de migraña.
+- **Dos reglas de urgencia nuevas:** dolor o hinchazón testicular (prioridad alta) y posible anafilaxia cuando la boca, la cara o la garganta se inflaman tras una comida, un fármaco o una picadura (emergencia).
+- **El modelo solo recibe notas validadas por un médico.** Los borradores que guarda la propia IA no vuelven a entrar como si fueran historia clínica.
+
+### Lectura de imágenes
+
+Se preparó contra un servidor falso que responde mal a propósito:
+
+- Entiende números como «9,8», «240,000» o «< 0,5».
+- Convierte unidades. Unas plaquetas de 240000/mm³ se habrían marcado como valor crítico.
+- Si no pudo leer un valor lo dice, y en ese caso no afirma que todo está normal.
+- Endereza las fotos que el móvil guarda giradas.
+- Si no leyó nada, pide otra foto en vez de mostrar un resultado vacío.
+- Busca órdenes ocultas también en los campos leídos, como el nombre de un medicamento.
+
+### Seguridad
+
+- El registro de actividad solo lo ve el personal. Antes bastaba con conocer la dirección.
+- Un paciente no puede elegir la prioridad de su cita: se usa la que calculó el sistema.
+- El registro anota también citas y notas guardadas.
+- El enmascarado de datos personales ya no borra palabras del propio sistema, como «prioridad alta».
+
+### Spark
+
+- `infra/scripts/00_check_spark.sh`: revisa programas, modelos, librerías, disco y dataset, y dice cómo arreglar cada cosa. No cambia nada.
+- Sirve cualquier Qwen3-VL descargado, de 4B u 8B.
+- Streamlit debe ser **1.50 o posterior**. Con una versión anterior la interfaz no abre.
+
+## 16 de diciembre de 2026: RAG, dataset y entrenamiento (commit `e5fec89`)
+
+### Qué fallaba
+
+- **El dataset no usaba el RAG.** Las citas estaban escritas a mano y ninguna coincidía con las reales.
+- 356 ejemplos eran en realidad 56 preguntas, y 9 de los 11 casos de validación también estaban en entrenamiento.
+- El prompt de entrenamiento no era el que usaba la aplicación.
+- El RAG tenía 5 documentos y 13 fragmentos.
+- El script que cargaba el LoRA usaba una opción inválida: no habría arrancado.
+- Entrenar iba a unos 210–280 tokens/s. La causa más probable es la GPU en bajo consumo, además de recalcular trabajo para ahorrar una memoria que sobra.
+
+### Qué se hizo
+
+- **RAG:** 1.267 fragmentos de fichas técnicas (CIMA), MedlinePlus y protocolos. Se excluyó la enciclopedia A.D.A.M. porque prohíbe su uso para entrenar IA.
+- **Dataset:** 234 casos (194 para entrenar, 20 de validación, 20 de prueba). Su contexto sale del mismo código que usa la aplicación.
+- **Entrenamiento:** comprobación de la GPU, prueba de velocidad, imagen de Docker con versiones fijas y parada automática cuando deja de mejorar.
+- **Cambio de modelo:** `05_swap_lora.sh` instala el nuevo, lo prueba y vuelve al anterior si falla.
+- **Triaje e interacciones:** reglas fijas más un clasificador local, y alertas de fármacos con su fuente.
+
+## Pruebas del código final
+
+- 174 pruebas automáticas, todas correctas. Las de la interfaz pasan con Streamlit 1.50 y 1.68.
+- 14 comprobaciones contra el sistema encendido (alergias, urgencias, farmacia, examen, récipe, cita, nota, permisos y bloqueos), todas correctas.
+- Recorrido en el navegador con los cuatro roles, y en tamaño de móvil.
+- `00_check_spark.sh` en dos equipos simulados: uno completo y otro al que le faltaban cosas.
+
+El modelo de estas pruebas fue el pequeño del ensayo y las imágenes eran simuladas.
+
+## Mediciones
+
+| Qué | Resultado |
+|---|---|
+| RAG: el fragmento correcto está entre los 3 primeros | 97,4 % de 38 preguntas |
+| RAG: rechaza preguntas fuera de tema | 6 de 8 |
+| Triaje: emergencias detectadas | 20 de 20 |
+| Triaje: falsas alarmas | 3 de 25 mensajes normales |
+
+**Cuidado con el 20 de 20.** Era 18 de 20. La regla de anafilaxia se escribió viendo las dos frases que fallaban, así que esa cifra ya no es una medida independiente.
+
+Ensayo con un modelo pequeño (Qwen3-0.6B), en los 20 casos de prueba:
+
+| | Sin entrenar | Entrenado |
+|---|---|---|
+| Nota SOAP cuando corresponde | 25 % | 70 % |
+| Cita sus fuentes | 12 % | 50 % |
+| Avisa de la alerta de fármacos | 50 % | 100 % |
+
+Eso demuestra que el proceso completo funciona, no cómo responderá el 4B. Hay que medirlo con `eval_lora.py`.
+
+## Consideraciones importantes
+
+1. **La interfaz se puede cambiar sin reentrenar.** El modelo no la ve. Lo que sí obliga a reentrenar está en la sección 8 de la [guía](GUIA_SPARK.md).
+2. **Los cambios del 17 de diciembre no afectan al dataset.** Se regeneró con el código final y salió idéntico, byte a byte.
+3. **El modelo puede equivocarse.** Alergias, interacciones, valores de laboratorio y prioridad los calculan reglas fijas y se muestran aparte, arriba de la respuesta. Ante una contradicción, valen las reglas.
+4. **Sin internet.** `WEBSEARCH_ENABLED=false` viene por defecto. Solo se necesita red para instalar y para construir la imagen de entrenamiento.
+5. **Usa solo datos inventados**, también en las fotos de prueba.
+
+6. **Probar el 4B en un PC con 8 GB de GPU parece posible, pero no se ha medido.** Windows y los modelos del RAG ocupan unos 3 GB. El Qwen3-4B comprimido (`Q4_K_M`) pesa 2,5 GB y necesita cerca de 1,5 GB más para trabajar. El LoRA que se entrene en el Spark (`baymax-lora.gguf`) sirve también para esa versión. Responderá algo peor que el `Q8_0` del Spark.
+
+## Limitaciones conocidas
+
+- **No hay contraseñas.** Cualquiera puede entrar con cualquier rol. Sirve para la demostración, no para una clínica.
+- **El médico no puede validar borradores desde la interfaz.** Por eso las notas guardadas siguen como borrador.
+- **El registro detecta cambios y borrados intermedios**, pero no que alguien recorte las últimas líneas del archivo.
+- **La detección de órdenes maliciosas no es infalible.** Los bloqueos importantes, como el aislamiento entre pacientes, no dependen del modelo.
+- **Frases como «no se me inflamaron los labios» dan alarma.** Es deliberado: reconocer esa negación haría pasar por normal «no se me quita el dolor en el pecho».
+- **La urgencia testicular no está en el protocolo** `triaje_manchester_red_flags.md`, solo en las reglas. Conviene añadirla cuando la revise un médico.
+- **Solo hay 12 horarios de citas** de ejemplo.
+
+## Qué no se ha podido probar
+
+| Qué | Por qué |
+|---|---|
+| Entrenar el Qwen3-4B y la imagen de Docker de NVIDIA | Necesitan el Spark |
+| Los scripts de arranque con `docker` y `tmux` reales | Se probaron con sustitutos |
+| `VISION_MODE=live` con el modelo real | El modelo de visión solo está en el Spark. Aquí se probó contra un servidor falso |
+| La velocidad de entrenamiento | La dirá `train_on_spark.sh --speed-test` |

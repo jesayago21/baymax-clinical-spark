@@ -50,5 +50,9 @@ for _ in $(seq 1 120); do curl -sf http://127.0.0.1:8000/health >/dev/null 2>&1 
 curl -sf http://127.0.0.1:8000/health | python3 -m json.tool || { tail -n 20 logs/backend.log; exit 1; }
 start baymax-ui logs/frontend.log "${vars[@]}" uv run --no-sync streamlit run apps/frontend/app.py \
   --server.port 8501 --server.address "${UI_ADDRESS:-127.0.0.1}" --server.headless true
+if [[ "${VISION_MODE:-mock}" != live ]] && curl -sf "${VLM_BASE_URL:-http://127.0.0.1:8081/v1}/models" >/dev/null 2>&1; then
+  echo "[app] AVISO: el modelo de visión está encendido, pero las imágenes siguen simuladas. Para leerlas de verdad:"
+  echo "      sed -i 's/^VISION_MODE=.*/VISION_MODE=live/' .env && ./infra/scripts/04_start_app.sh"
+fi
 echo "[app] Interfaz: http://localhost:8501"
 echo "      Para abrirla desde otro equipo de la red: UI_ADDRESS=0.0.0.0 ./infra/scripts/04_start_app.sh"

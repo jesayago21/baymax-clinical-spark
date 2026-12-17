@@ -31,7 +31,7 @@ spark = [
     "scikit-learn>=1.5.0",
     "sentence-transformers>=3.4.0",
     "spacy>=3.8.0",
-    "streamlit>=1.42.0",
+    "streamlit>=1.50.0",
     "torch>=2.5.0",
     "transformers>=4.49.0",
 ]

@@ -7,6 +7,7 @@ ambos importan ahora este módulo.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -46,6 +47,17 @@ ROLE_LABELS = {
 def format_soap(s: str, o: str, a: str, p: str) -> str:
     parts = {"S": s, "O": o, "A": a, "P": p}
     return "---\n" + SOAP_HEADER + "\n" + "\n".join(f"- {SOAP_LABELS[k]} {v}" for k, v in parts.items())
+
+
+_NOTE_START = re.compile(r"\s*(?:^-{3,}\s*)?^#{1,4}\s*Nota\s+Cl[ií]nica", re.IGNORECASE | re.MULTILINE)
+
+
+def split_soap(text: str) -> tuple[str, str]:
+    """Separa la respuesta para la persona de la nota SOAP para el médico: `(respuesta, nota)`."""
+    match = _NOTE_START.search(text)
+    cut = match.start() if match else len(text)
+    answer, note = (re.sub(r"^\s*-{3,}\s*", "", part).strip() for part in (text[:cut], text[cut:]))
+    return answer, note
 
 
 @dataclass(slots=True)

@@ -80,6 +80,14 @@ def is_small_talk(message: str) -> bool:
     return bool(_SMALL_TALK.search(normalize(message))) and len(message.split()) <= 7
 
 
+_NEW_COMPLAINT = re.compile(r"\b(?:me|le)\s+(?:esta\s+)?(?:duel|dol|ard|pic)\w*|\b(?:tengo|tiene|siento|siente)\s+(?:un\s+|mucho\s+)?(?:dolor|ardor|fiebre|tos|mareos?|nauseas?)\b")
+
+
+def is_new_complaint(message: str) -> bool:
+    """Nombra un síntoma propio: se entiende solo, y mezclarlo con el mensaje anterior desvía la búsqueda."""
+    return bool(_NEW_COMPLAINT.search(normalize(message)))
+
+
 def _drugs_in_study(vision: dict[str, Any] | None) -> list[str]:
     if not vision:
         return []
@@ -199,6 +207,8 @@ def assemble_turn(
         pharmacy.append(result)
 
     hints = _retrieval_hints(message, alerts, drugs, lab, triage)
+    if is_new_complaint(message):
+        previous_message = ""
     if previous_message:  # "¿y cada cuánto?" solo se entiende con la pregunta anterior
         hints = [f"{previous_message[:300]} {message}", *hints]
     if is_small_talk(message) and not vision:

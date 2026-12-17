@@ -579,6 +579,31 @@ def schedule_priority_appointment_impl(
     }
 
 
+def list_appointments_impl(
+    session_token: str,
+    *,
+    db_path: str | Path | None = None,
+    secret: str | None = None,
+) -> dict[str, Any]:
+    """Citas del paciente de la sesión, de la más próxima a la más lejana."""
+    try:
+        claims = verify_session_token(session_token, secret=secret)
+    except SessionAuthError as exc:
+        return _auth_error_response(exc)
+    with _connect(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT confirmation_code, specialty, doctor_name, priority, scheduled_slot, reason_summary, status
+            FROM appointments
+            WHERE patient_id = ?
+            ORDER BY scheduled_slot ASC
+            LIMIT 20
+            """,
+            (claims.patient_id,),
+        ).fetchall()
+    return {"ok": True, "isolation_verified": True, "appointments": [dict(row) for row in rows]}
+
+
 def save_draft_soap_note_impl(
     session_token: str,
     soap_json: dict[str, Any],

@@ -1,0 +1,8 @@
+[client]
+toolbarMode = "minimal"      # Sin menú de desarrollo ni botón «Deploy»
+
+[server]
+maxUploadSize = 15           # MB por foto
+
+[browser]
+gatherUsageStats = false     # Cero salida de datos

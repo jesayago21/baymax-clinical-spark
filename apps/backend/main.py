@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from apps.backend.orchestrator.agent import BaymaxClinicalOrchestrator
 from apps.backend.security.session_auth import (
     SessionAuthError,
+    SessionClaims,
     SessionRole,
     create_session_token,
     verify_session_token,
@@ -26,8 +27,9 @@ from apps.backend.vision.schemas import StudyType
 from apps.mcp_servers.clinica_db.seed_data import resolve_db_path
 from apps.mcp_servers.clinica_db.service import (
     check_pharmacy_availability_impl,
+    get_patient_history_impl,
     get_patient_profile_impl,
-    schedule_priority_appointment_impl,
+    list_appointments_impl,
 )
 
 app = FastAPI(
@@ -54,14 +56,29 @@ class ChatRequest(BaseModel):
 
 class AppointmentRequest(BaseModel):
     specialty: str = Field(..., min_length=3, max_length=80)
-    priority: Literal["CRITICA", "ALTA", "MEDIA", "BAJA"] = "MEDIA"
-    reason_summary: str = Field(..., min_length=5, max_length=500)
+    # Sin valor: la prioridad calculada en la última consulta. Un paciente no puede elegir la suya.
+    priority: Literal["CRITICA", "ALTA", "MEDIA", "BAJA"] | None = None
+    reason_summary: str | None = Field(None, min_length=5, max_length=500)
 
 
 def _extract_bearer(authorization: str | None) -> str:
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(status_code=401, detail="Falta header Authorization: Bearer <session_token>.")
     return authorization.split(" ", 1)[1].strip()
+
+
+def _session(authorization: str | None) -> tuple[str, SessionClaims]:
+    """Token y datos de una sesión válida, o error 401 para que la interfaz pida entrar de nuevo."""
+    token = _extract_bearer(authorization)
+    try:
+        return token, verify_session_token(token)
+    except SessionAuthError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+
+
+def _require_staff(authorization: str | None) -> None:
+    if _session(authorization)[1].role == "patient":
+        raise HTTPException(status_code=403, detail="Solo el personal de la clínica puede ver el registro de actividad.")
 
 
 def _probe_url(url: str) -> bool:
@@ -160,21 +177,32 @@ def book_appointment(
     req: AppointmentRequest,
     authorization: str | None = Header(default=None),
 ) -> dict[str, Any]:
-    token = _extract_bearer(authorization)
-    try:
-        verify_session_token(token)
-    except SessionAuthError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
-    return schedule_priority_appointment_impl(
-        token,
-        specialty=req.specialty,
-        priority=req.priority,
-        reason_summary=req.reason_summary,
-    )
+    token, _ = _session(authorization)
+    return orchestrator.book_appointment(token, req.specialty, priority=req.priority, reason=req.reason_summary)
+
+
+@app.post("/notes/draft")
+def save_note_draft(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """Guarda como borrador sin validar la nota SOAP de la última consulta de la sesión."""
+    token, _ = _session(authorization)
+    return orchestrator.save_last_note(token)
+
+
+@app.get("/patient/summary")
+def patient_summary(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """Ficha, consultas anteriores y citas del paciente de la sesión."""
+    token, _ = _session(authorization)
+    return {
+        "ok": True,
+        "profile": get_patient_profile_impl(token).get("profile"),
+        "records": get_patient_history_impl(token, limit=10).get("records", []),
+        "appointments": list_appointments_impl(token).get("appointments", []),
+    }
 
 
 @app.get("/audit/logs")
-def get_audit_logs(limit: int = 40) -> dict[str, Any]:
+def get_audit_logs(limit: int = 40, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    _require_staff(authorization)
     return {
         "ok": True,
         "entries": orchestrator.audit.read_recent(limit=limit),
@@ -182,7 +210,8 @@ def get_audit_logs(limit: int = 40) -> dict[str, Any]:
 
 
 @app.get("/audit/verify")
-def verify_audit() -> dict[str, Any]:
+def verify_audit(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    _require_staff(authorization)
     return orchestrator.audit.verify_chain()
 
 

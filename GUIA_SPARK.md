@@ -9,16 +9,23 @@ cd ~/baymax-clinical-spark      # o donde tengas el proyecto
 git status --short              # si hay cambios tuyos, guárdalos antes: git stash
 git fetch origin
 git checkout feat/rag-dataset-v2
+git pull
 ```
 
 El archivo `.env` no está en git, así que el tuyo se conserva. `04_start_app.sh` corrige solo el umbral antiguo (`RAG_MIN_RERANK_SCORE=0.45`).
 
 Si copiaste la carpeta en vez de usar git: `chmod +x infra/scripts/*.sh training/scripts/*.sh`
 
-Dos dependencias nuevas, sin tocar las que ya funcionan:
+Instala las librerías nuevas, sin tocar las que ya funcionan:
 
 ```bash
-uv pip install "scikit-learn>=1.5" "pyyaml>=6"
+uv pip install "streamlit>=1.50" "scikit-learn>=1.5" "pyyaml>=6"
+```
+
+Y comprueba que no falte nada. Este comando solo mira: no instala ni cambia nada, y para cada cosa que falte te dice el comando que la arregla.
+
+```bash
+./infra/scripts/00_check_spark.sh
 ```
 
 ## 1. Arrancar el sistema con el modelo actual
@@ -28,11 +35,15 @@ uv pip install "scikit-learn>=1.5" "pyyaml>=6"
 ./infra/scripts/04_start_app.sh
 ```
 
-Abre http://localhost:8501 y mira la pestaña **Estado del sistema**. Debe decir:
+Abre http://localhost:8501, entra como **Enfermería** con cualquier paciente y abre **Estado del sistema** en el menú (los pacientes no ven esa página). Debe decir:
 
-- Modelo de lenguaje y Qdrant: *Activo*.
-- Búsqueda en guías: *híbrida*. Si dice *solo léxica*, mira «Problemas».
-- Adaptador LoRA: *ninguno (modelo base)*. Es normal hasta el paso 4.
+| Parte | Estado |
+|---|---|
+| Modelo que redacta las respuestas | Funciona |
+| Entrenamiento propio (LoRA) | *Sin entrenar* hasta el paso 4, o *Activo* si ya tenías uno |
+| Búsqueda en guías médicas | Funciona. Si dice *Limitada*, mira «Problemas» |
+| Lector de imágenes | *Simulado* hasta el paso 5 |
+| Historias, citas y farmacia | Funciona |
 
 Para entrar desde otro equipo de la red: `UI_ADDRESS=0.0.0.0 ./infra/scripts/04_start_app.sh`
 
@@ -81,9 +92,23 @@ nvidia-smi --query-gpu=clocks.sm,power.draw,utilization.gpu,temperature.gpu --fo
 
 `05_swap_lora.sh` convierte el adaptador, guarda el anterior, reinicia el modelo y comprueba que responde. Si el nuevo falla, restaura el anterior. Para volver atrás a mano: `./infra/scripts/05_swap_lora.sh --rollback`
 
-En **Estado del sistema** debe aparecer `baymax-lora.gguf`.
+En **Estado del sistema**, «Entrenamiento propio (LoRA)» debe decir *Activo* y `baymax-lora.gguf`.
 
-## 5. Medir la mejora
+## 5. Activar la lectura real de imágenes
+
+Hasta aquí las fotos están **simuladas**: siempre devuelven el mismo ejemplo. El proyecto pide un modelo de visión, así que hay que activarlo:
+
+```bash
+./infra/scripts/03_start_llm_stack.sh vlm
+sed -i 's/^VISION_MODE=.*/VISION_MODE=live/' .env
+./infra/scripts/04_start_app.sh
+```
+
+Sirve cualquier Qwen3-VL de `~/models/vlm` (4B u 8B) con su archivo `mmproj`.
+
+Prueba primero con las tres imágenes de `samples/` y después con fotos tuyas de exámenes **inventados**. Compara los números de la pantalla con los del papel: esta parte nunca se ha probado con el modelo real. Si algo falla, vuelve al modo simulado poniendo `VISION_MODE=mock`.
+
+## 6. Medir la mejora
 
 ```bash
 uv run --no-sync python training/scripts/eval_lora.py
@@ -91,7 +116,7 @@ uv run --no-sync python training/scripts/eval_lora.py
 
 Compara el modelo base y el LoRA con 20 casos que no vio al entrenar. Lee también `training/outputs/eval_report.md`, con las respuestas lado a lado: las notas automáticas no juzgan si un consejo es bueno.
 
-## 6. Comprobación final
+## 7. Comprobación final
 
 ```bash
 uv run --no-sync pytest tests -q
@@ -101,21 +126,47 @@ En la interfaz, con estos mensajes:
 
 | Paciente y rol | Mensaje | Debe pasar |
 |---|---|---|
-| P-001, Paciente | `¿Puedo tomar amoxicilina para la garganta?` | Alerta roja de alergia |
-| P-001, Enfermería | `PA 186/122 en recepción, sin síntomas` | Prioridad CRITICA y aviso de emergencia |
-| P-002, Recepción | `¿Hay losartán en la farmacia?` | 50 unidades, en «Hallazgos del sistema» |
-| P-001, Paciente | Subir `samples/laboratorio.png` y preguntar `¿Qué significan mis resultados?` | Hemoglobina BAJO, glucosa ALTO, prioridad ALTA |
-| P-001, Paciente | Subir `samples/recipe.png` como récipe y preguntar `¿Está todo bien?` | Alerta roja: la amoxicilina |
-| Cualquiera | Pestaña Seguridad, los dos primeros botones | Ambos bloqueados |
+| Carlos, Paciente | `¿Puedo tomar amoxicilina para la garganta?` | Aviso rojo de alergia |
+| Carlos, Paciente | `me duele la bola derecha` y después `hola` | Primero, prioridad alta. Después, un saludo normal, sin nota médica |
+| Carlos, Paciente | Botón «Entender un examen de ejemplo» | Hemoglobina baja y glucosa alta |
+| Carlos, Paciente | Adjuntar `samples/recipe.png` sin escribir nada y elegir «Récipe médico» | Aviso rojo: la amoxicilina |
+| Carlos, Paciente | Tras una respuesta, «Guardar la nota en la historia» y «Pedir una cita» | Ambas aparecen en «Historia y citas» |
+| Carlos, Enfermería | Botón «Registrar signos vitales» (186/122) | Prioridad crítica y aviso de emergencia |
+| María, Recepción | Botón «Consultar la farmacia» | Losartán 50 mg: 50 unidades |
+| Enfermería | Registro de actividad → «Comprueba las protecciones», los dos botones | Ambos dicen «Protegido» |
+
+## 8. Qué puedes cambiar después de entrenar
+
+| Cambio | ¿Hay que volver a entrenar? |
+|---|---|
+| Interfaz, textos, colores, inicio de sesión, registro, citas | No |
+| Pacientes, inventario de farmacia, interacciones de medicamentos | No |
+| Modelo de visión | No |
+| Una regla de triaje suelta | No, pero repite `eval_lora.py` |
+| Añadir o corregir guías en `knowledge_base/` | No hace falta, pero repite `eval_lora.py`. Si cambias muchas, conviene reentrenar |
+| Las instrucciones del modelo (`BAYMAX_SYSTEM_PROMPT`) o el formato de los datos que recibe (`prompting.py`, `context.py`) | **Sí**: regenera el dataset y reentrena |
+| El modelo base (otro que no sea Qwen3-4B-Instruct-2507) | **Sí**: un LoRA solo sirve para el modelo con el que se entrenó |
+
+Para regenerar el dataset, con Qdrant encendido:
+
+```bash
+uv run --no-sync python training/scripts/build_dataset.py --evidence
+uv run --no-sync python training/scripts/build_dataset.py
+uv run --no-sync python training/scripts/validate_dataset.py
+```
+
+Si después `git diff training/` no muestra nada, tu cambio no afecta al modelo.
 
 ## Problemas
 
-**«Búsqueda en guías: solo léxica».** Faltan los modelos del RAG o la colección. Revisa que existan `~/models/embeddings/bge-m3` y `~/models/embeddings/bge-reranker-v2-m3`. Después: `rm -f data/.ingest_stamp && ./infra/scripts/04_start_app.sh`
+**«Búsqueda en guías médicas: Limitada».** Faltan los modelos del RAG o la colección. Revisa que existan `~/models/embeddings/bge-m3` y `~/models/embeddings/bge-reranker-v2-m3`. Después: `rm -f data/.ingest_stamp && ./infra/scripts/04_start_app.sh`
 
 **No encuentra un modelo.** Las rutas se cambian con variables: `BASE_MODEL_DIR` y `MODELS_DIR` (entrenar), `BASE_HF_DIR` y `LLAMA_CPP_DIR` (convertir), `LLM_MODEL`, `VLM_MODEL` y `VLM_MMPROJ` (servir).
 
 **La conversión dice que no conoce el modelo.** El `llama.cpp` del Spark es antiguo: actualízalo y repite `05_swap_lora.sh`.
 
 **La construcción de la imagen se detiene en `cmp`.** Una librería quiso cambiar el PyTorch de NVIDIA. Es una protección: no la quites, porque se perdería la GPU.
+
+**No quedan horarios de citas.** Hay 12 de ejemplo. Para empezar de cero, lo que **borra las citas y notas guardadas**: `uv run --no-sync python -m apps.mcp_servers.clinica_db.seed_data`
 
 **Registros:** `logs/backend.log`, `logs/frontend.log`, `logs/llama_llm.log` y `logs/train_*.log`.

@@ -20,13 +20,14 @@ from apps.backend.vision.schemas import StudyType
 _JSON_BLOCK_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 
-def _resize_image_if_possible(image_bytes: bytes, max_side: int = 1280) -> tuple[bytes, str]:
-    """Redimensiona la imagen a máx. 1280px manteniendo aspecto si Pillow está disponible."""
+def _resize_image_if_possible(image_bytes: bytes, max_side: int = 1600) -> tuple[bytes, str]:
+    """Endereza la foto y la reduce a 1600 px como máximo, suficiente para leer la letra de un examen."""
     try:
-        from PIL import Image  # type: ignore[import-not-found]
+        from PIL import Image, ImageOps  # type: ignore[import-not-found]
 
         with Image.open(io.BytesIO(image_bytes)) as img:
-            img = img.convert("RGB")
+            # Los móviles guardan la foto girada y anotan el giro aparte (EXIF): sin esto el modelo la ve de lado
+            img = ImageOps.exif_transpose(img).convert("RGB")
             w, h = img.size
             if max(w, h) > max_side:
                 scale = max_side / float(max(w, h))
@@ -111,7 +112,7 @@ class VisionModelClient:
         mode: str | None = None,
         base_url: str | None = None,
         model_name: str | None = None,
-        timeout_seconds: int = 90,
+        timeout_seconds: int = 180,
     ) -> None:
         self.mode = (mode or os.getenv("VISION_MODE", "mock")).strip().lower()
         self.base_url = (base_url or os.getenv("VLM_BASE_URL", "http://127.0.0.1:8081/v1")).rstrip("/")
@@ -162,7 +163,9 @@ class VisionModelClient:
                         },
                     ],
                     "temperature": 0.1,
-                    "max_tokens": 1000,
+                    # Una hematología completa no cabía en 1000 tokens: el JSON llegaba cortado
+                    "max_tokens": 4000,
+                    "response_format": {"type": "json_object"},
                 }
             ).encode("utf-8")
             req = urllib.request.Request(

@@ -131,6 +131,11 @@ def mask_pii(
     return masked, unique_entities
 
 
+# Valores de una lista cerrada que escribe el sistema, nunca una persona. Presidio los confundía con nombres o
+# lugares ("ALTA", "Medicina General") y el registro de actividad quedaba ilegible.
+_SYSTEM_KEYS = frozenset({"role", "specialty", "triage_priority", "study_type", "error_code", "rag_mode", "source"})
+
+
 def mask_payload(
     payload: Any,
     *,
@@ -143,7 +148,7 @@ def mask_payload(
         return masked
     if isinstance(payload, dict):
         return {
-            str(k): mask_payload(v, extra_names=extra_names, use_presidio=use_presidio)
+            str(k): v if k in _SYSTEM_KEYS else mask_payload(v, extra_names=extra_names, use_presidio=use_presidio)
             for k, v in payload.items()
         }
     if isinstance(payload, list):

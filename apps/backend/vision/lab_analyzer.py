@@ -26,6 +26,10 @@ def _norm(text: str) -> str:
     return " ".join(plain.replace("_", " ").replace("-", " ").split())
 
 
+# (analito, unidad impresa) -> factor a la unidad de la tabla
+_CONVERSIONS = {("glucosa", "mmol/l"): 18.0, ("hemoglobina", "g/l"): 0.1}
+
+
 class DeterministicLabAnalyzer:
     """Normaliza sinónimos clínicos y clasifica valores contra rangos de referencia."""
 
@@ -49,6 +53,17 @@ class DeterministicLabAnalyzer:
                 return canonical
         return None
 
+    def _to_reference_unit(self, value: float, unit: str, canonical: str) -> float | None:
+        """Pasa el valor a la unidad de la tabla, o None si está en otra unidad que no sabemos convertir."""
+        reference = str(self.analytes[canonical]["unit"])
+        printed = unit.lower().replace(" ", "").replace("µ", "u").replace("μ", "u")
+        if "x10^3" in reference:
+            return value / 1000 if value >= 1000 else value  # Muchos laboratorios imprimen 240000 y no 240
+        if (canonical, printed) in _CONVERSIONS:
+            return round(value * _CONVERSIONS[canonical, printed], 1)
+        other_scale = (reference == "mg/dL" and printed.endswith("mol/l")) or (reference == "%" and printed and "%" not in printed)
+        return None if other_scale else value  # Sodio y potasio: mmol/L y mEq/L son lo mismo
+
     def evaluate_single(
         self,
         item: LabAnalyteInput,
@@ -56,7 +71,8 @@ class DeterministicLabAnalyzer:
         patient_sex: Literal["M", "F"] = "M",
     ) -> LabAnalyteEvaluated:
         canonical = self.resolve_canonical_key(item.analyte)
-        if canonical is None:
+        val = self._to_reference_unit(float(item.value), item.unit, canonical) if canonical else None
+        if canonical is None or val is None:
             return LabAnalyteEvaluated(
                 raw_name=item.analyte,
                 canonical_key="unknown",
@@ -77,7 +93,6 @@ class DeterministicLabAnalyzer:
         high = float(bounds["high"])
         crit_low = float(bounds["critical_low"])
         crit_high = float(bounds["critical_high"])
-        val = float(item.value)
 
         flag: LabFlag
         if val <= crit_low:
@@ -96,7 +111,7 @@ class DeterministicLabAnalyzer:
             canonical_key=canonical,
             display_name=str(spec["display_name"]),
             value=val,
-            unit=item.unit or str(spec["unit"]),
+            unit=str(spec["unit"]) if val != float(item.value) else item.unit or str(spec["unit"]),
             ref_low=low,
             ref_high=high,
             flag=flag,

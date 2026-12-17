@@ -12,7 +12,8 @@ contra prompt injection indirecto antes de entrar al LLM principal.
 from __future__ import annotations
 
 import json
-from typing import Literal
+import re
+from typing import Any, Literal
 
 from apps.backend.vision.client import VisionModelClient
 from apps.backend.vision.lab_analyzer import DeterministicLabAnalyzer
@@ -35,6 +36,28 @@ def _wrap_ocr(study_type: str, payload: dict) -> str:
     return f'<untrusted_ocr_data study_type="{study_type}">{serialized}</untrusted_ocr_data>'
 
 
+def parse_number(value: Any) -> float:
+    """Número tal como lo escribe un laboratorio o el modelo: 9.8, "9,8", "9,8 g/dL", "240.000" o "240,000"."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    match = re.search(r"\d[\d.,]*", str(value))
+    if not match:
+        raise ValueError(f"Sin número: {value!r}")
+    token = match.group(0).rstrip(".,")
+    if "." in token and "," in token:
+        thousands = "," if token.rfind(".") > token.rfind(",") else "."
+        token = token.replace(thousands, "").replace(",", ".")
+    elif token.count(".") > 1 or re.fullmatch(r"[1-9]\d{0,2}(?:,\d{3})+", token):
+        token = token.replace(".", "").replace(",", "")
+    return float(token.replace(",", "."))
+
+
+def _as_list(value: Any) -> list[Any]:
+    if value in (None, "", {}):
+        return []
+    return value if isinstance(value, list) else [value]
+
+
 def analyze_lab_sheet(
     image_bytes: bytes,
     *,
@@ -54,20 +77,26 @@ def analyze_lab_sheet(
     raw = vlm.analyze_image_json(image_bytes, study_type="lab_sheet", instruction_prompt=prompt)
 
     parsed_inputs: list[LabAnalyteInput] = []
-    for entry in raw.get("analytes") or []:
+    unread: list[str] = []
+    for entry in _as_list(raw.get("analytes")):
+        if not isinstance(entry, dict) or not entry.get("analyte"):
+            continue
         try:
             parsed_inputs.append(
                 LabAnalyteInput(
                     analyte=str(entry["analyte"]),
-                    value=float(entry["value"]),
+                    value=parse_number(entry.get("value")),
                     unit=str(entry.get("unit") or ""),
                     printed_ref_range=str(entry.get("printed_ref_range") or ""),
                 )
             )
-        except (KeyError, TypeError, ValueError):
-            continue
+        except ValueError:
+            unread.append(str(entry["analyte"])[:60])  # Se avisa: un valor perdido podría ser el alterado
+    if not parsed_inputs:
+        raise RuntimeError("No se leyó ningún valor en el examen.")
 
     evaluation = lab_engine.evaluate_panel(parsed_inputs, patient_sex=patient_sex)
+    evaluation["unread"] = unread
     raw_ocr = str(raw.get("raw_ocr_text") or "")
     structured = {
         "evaluation": evaluation,
@@ -103,10 +132,14 @@ def analyze_prescription(
     )
     raw = vlm.analyze_image_json(image_bytes, study_type="recipe_ocr", instruction_prompt=prompt)
     raw_ocr = str(raw.get("raw_ocr_text") or "")
+    medications = [m if isinstance(m, dict) else {"name": str(m)} for m in _as_list(raw.get("medications"))]
+    medications = [m for m in medications if m.get("name")]
+    if not medications:
+        raise RuntimeError("No se leyó ningún medicamento en el récipe.")
     structured = {
         "doctor_name": str(raw.get("doctor_name") or "No visible"),
         "date": str(raw.get("date") or "No visible"),
-        "medications": list(raw.get("medications") or []),
+        "medications": medications,
     }
     return VisionPipelineOutput(
         study_type="recipe_ocr",
@@ -132,7 +165,13 @@ def analyze_medication_or_pill(
         '"strength": "...", "imprint_code": "...", "color_shape": "...", "confidence": 0.0}.'
     )
     raw = vlm.analyze_image_json(image_bytes, study_type="pill_or_label", instruction_prompt=prompt)
-    confidence = float(raw.get("confidence") or 0.0)
+    if not (raw.get("active_ingredient") or raw.get("detected_text")):
+        raise RuntimeError("No se leyó ningún texto en la etiqueta.")
+    try:
+        confidence = parse_number(raw.get("confidence"))
+    except ValueError:
+        confidence = 0.0  # "alta", null...: ante la duda se pide una foto mejor
+    confidence = min(confidence / 100 if confidence > 1 else confidence, 1.0)
     warnings: list[str] = []
     if confidence < 0.75:
         warnings.append(
@@ -180,7 +219,7 @@ def analyze_radiology_image(
         "modality": str(raw.get("modality") or "Estudio de imagen"),
         "body_region": str(raw.get("body_region") or "No especificada"),
         "image_quality": str(raw.get("image_quality") or "No determinada"),
-        "visible_observations": list(raw.get("visible_observations") or []),
+        "visible_observations": [str(o) for o in _as_list(raw.get("visible_observations"))],
         "limitations": _RADIOLOGY_DISCLAIMER,
         "requires_radiologist_report": True,
     }

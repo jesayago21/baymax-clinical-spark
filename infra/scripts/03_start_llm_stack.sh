@@ -12,8 +12,9 @@ WHAT="${1:-all}"
 LLM_MODEL="${LLM_MODEL:-$HOME/models/llm/Qwen3-4B-Instruct-2507-Q8_0.gguf}"
 LORA_ADAPTER="${LORA_ADAPTER:-$HOME/models/llm/baymax-lora.gguf}"
 LLM_PORT="${LLM_PORT:-8080}"
-VLM_MODEL="${VLM_MODEL:-$HOME/models/vlm/Qwen3-VL-8B-Instruct-Q8_0.gguf}"
-VLM_MMPROJ="${VLM_MMPROJ:-$HOME/models/vlm/mmproj-F16.gguf}"
+# Sirve cualquier Qwen3-VL descargado (4B u 8B); si hay varios, el mayor
+VLM_MODEL="${VLM_MODEL:-$(ls "$HOME"/models/vlm/Qwen3-VL-*.gguf 2>/dev/null | grep -vi mmproj | tail -n 1 || true)}"
+VLM_MMPROJ="${VLM_MMPROJ:-$(ls "$HOME"/models/vlm/*mmproj*.gguf 2>/dev/null | head -n 1 || true)}"
 
 wait_health() { # nombre puerto log sesión
   for _ in $(seq 1 90); do
@@ -52,6 +53,6 @@ if [[ "$WHAT" == all || "$WHAT" == vlm ]]; then
       --alias qwen3-vl-8b --host 127.0.0.1 --port 8081 -ngl 99 -c 16384 -fa on
     wait_health "Modelo de visión" 8081 logs/llama_vlm.log vlm-qwen
   else
-    echo "[infra] AVISO: falta el modelo de visión en $VLM_MODEL. Usa VISION_MODE=mock en .env mientras tanto."
+    echo "[infra] AVISO: falta el modelo de visión o su mmproj en ~/models/vlm. Usa VISION_MODE=mock en .env mientras tanto."
   fi
 fi

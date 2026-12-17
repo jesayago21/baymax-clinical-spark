@@ -20,6 +20,7 @@ Proyecto final de **IA Aplicada (Universidad + Soutec)** corriendo localmente so
 La guía paso a paso, con tiempos y solución de problemas, está en [GUIA_SPARK.md](GUIA_SPARK.md). Resumen:
 
 ```bash
+./infra/scripts/00_check_spark.sh                  # ¿está todo instalado? Solo mira, no cambia nada
 ./infra/scripts/03_start_llm_stack.sh              # modelos: lenguaje :8080 y visión :8081
 ./infra/scripts/04_start_app.sh                    # Qdrant, base clínica, backend :8000 e interfaz :8501
 
@@ -33,6 +34,18 @@ uv run --no-sync python training/scripts/eval_lora.py   # comparar base y LoRA
 
 Pruebas: `uv run --no-sync pytest tests -q`
 
-### Visión real (`Qwen3-VL-8B`)
+### Cómo se usa
 
-Con `~/models/vlm/Qwen3-VL-8B-Instruct-Q8_0.gguf` y `mmproj-F16.gguf` descargados, pon `VISION_MODE=live` en `.env` y repite los dos primeros comandos. Con `VISION_MODE=mock` la lectura de imágenes devuelve siempre el mismo ejemplo.
+1. **Entra.** Elige quién eres (paciente, enfermería, recepción o médico) y un paciente de la lista. No hay contraseña: es una demostración con pacientes inventados.
+2. **Pregunta.** Escribe, adjunta una foto o pulsa uno de los ejemplos.
+3. **Revisa.** Arriba salen los avisos y la prioridad, que calculan reglas fijas; debajo, la respuesta del modelo con sus fuentes. Después puedes pedir una cita o guardar la nota para el médico.
+
+El personal ve además **Registro de actividad** (quién hizo qué, sin datos personales) y **Estado del sistema**.
+
+### Visión real (`Qwen3-VL`)
+
+Con un Qwen3-VL (4B u 8B) y su `mmproj` en `~/models/vlm`, pon `VISION_MODE=live` en `.env` y repite `03_start_llm_stack.sh` y `04_start_app.sh`. Con `VISION_MODE=mock` la lectura de imágenes devuelve siempre el mismo ejemplo.
+
+### Historial
+
+Todos los cambios, con sus motivos, límites y pendientes, están en [BITACORA_CAMBIOS.md](BITACORA_CAMBIOS.md).
